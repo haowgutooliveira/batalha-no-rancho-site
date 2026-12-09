@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 4200 --strictPort",
     "build": "vite-ssg build",
     "preview": "vite preview",
     "test:unit": "vitest run",

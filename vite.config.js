@@ -9,8 +9,9 @@ const slugs = readdirSync(resolve('src/content/blog')).filter((f) => f.endsWith(
 // páginas que ficam fora do Google (noindex) e do sitemap
 const fora = ['/obrigado', '/guia-de-componentes', '/404']
 
-export default defineConfig({
-  base,
+export default defineConfig(({ command }) => ({
+  // no dev local o site abre na raiz (localhost:4200/); o prefixo do GitHub Pages vale só no build
+  base: command === 'serve' ? '/' : base,
   plugins: [vue()],
   ssgOptions: {
     script: 'async',
@@ -40,4 +41,4 @@ export default defineConfig({
     setupFiles: ['./tests/setup.js'],
     coverage: { provider: 'v8', include: ['src/lib/**', 'src/composables/**', 'src/components/**'] },
   },
-})
+}))
