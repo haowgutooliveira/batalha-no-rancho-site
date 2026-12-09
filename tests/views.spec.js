@@ -1,0 +1,167 @@
+import { mount, flushPromises } from '@vue/test-utils'
+import { createRouter, createMemoryHistory } from 'vue-router'
+import { createHead } from '@unhead/vue/client'
+import { vi, beforeEach } from 'vitest'
+import { routes } from '../src/router/routes.js'
+
+async function ir(path) {
+  const router = createRouter({ history: createMemoryHistory(), routes })
+  router.push(path)
+  await router.isReady()
+  const App = { template: '<RouterView />' }
+  const w = mount(App, { global: { plugins: [router, createHead()] } })
+  await flushPromises()
+  return { w, router }
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-10T21:00:00'))
+  window.dataLayer = []
+  sessionStorage.clear()
+})
+
+describe('Landing /reservar', () => {
+  it('CF-10 tem um único H1 e a versão base', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.findAll('h1').length).toBe(1)
+    expect(w.find('h1').text()).toMatch(/Em Campos do Jordão todo mundo olha a paisagem/)
+  })
+  it('CF-10 ?p=casal, turma e familia trocam o H1 e o botão do topo', async () => {
+    const casal = await ir('/reservar?p=casal')
+    expect(casal.w.find('h1').text()).toMatch(/Duelo de casais/)
+    const turma = await ir('/reservar?p=turma')
+    expect(turma.w.find('h1').text()).toMatch(/turma nunca concorda/)
+    const fam = await ir('/reservar?p=familia')
+    expect(fam.w.find('h1').text()).toMatch(/Pais x Filhos/)
+    expect(fam.w.text()).toMatch(/Idade mínima de 8 anos/)
+  })
+  it('CI-06 ?p= inválido usa a versão base sem erro', async () => {
+    const { w } = await ir('/reservar?p=xpto')
+    expect(w.find('h1').text()).toMatch(/todo mundo olha a paisagem/)
+  })
+  it('CF-10 preço e "tudo incluso" estão no topo, antes do vídeo e do FAQ', async () => {
+    const { w } = await ir('/reservar')
+    const topo = w.find('[data-bloco="topo"]').text()
+    expect(topo).toContain('R$ 90')
+    expect(topo).toMatch(/tudo incluso/i)
+    expect(topo).toMatch(/sábados, domingos e feriados/i)
+  })
+  it('CF-10 mostra o próximo dia de jogo calculado (quinta → sábado)', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.find('[data-testid="proximo-jogo"]').text()).toContain('sáb, 12/12')
+  })
+  it('CF-10 não tem menu de navegação (um objetivo só)', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.find('nav').exists()).toBe(false)
+  })
+  it('CF-10 FAQ com pelo menos 8 perguntas em <details>', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.findAll('details').length).toBeGreaterThanOrEqual(8)
+  })
+  it('CF-10 tem o botão de reserva no topo e no final', async () => {
+    const { w } = await ir('/reservar')
+    const botoes = w.findAll('button').filter((b) => /Reservar/.test(b.text()))
+    expect(botoes.length).toBeGreaterThanOrEqual(3)
+  })
+  it('CI-10 sem vídeo e sem depoimentos, esses blocos não aparecem', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.find('[data-bloco="video"]').exists()).toBe(false)
+    expect(w.find('[data-bloco="depoimentos"]').exists()).toBe(false)
+  })
+  it('CF-10 não publica marcadores internos nem promessas indevidas', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.text()).not.toMatch(/CONFIRMAR|\[X\]|sem risco|totalmente seguro/i)
+  })
+  it('CF-10 não tem links mortos (#)', async () => {
+    const { w } = await ir('/reservar')
+    expect(w.findAll('a').filter((a) => a.attributes('href') === '#').length).toBe(0)
+  })
+})
+
+describe('Obrigado', () => {
+  it('CF-11 explica que falta só enviar e oferece copiar a mensagem', async () => {
+    sessionStorage.setItem('bnr_ultima_msg', 'Oi! Quero reservar.')
+    const { w } = await ir('/obrigado')
+    expect(w.find('h1').text()).toMatch(/falta só enviar/i)
+    expect(w.text()).toContain('Oi! Quero reservar.')
+    expect(w.findAll('button').some((b) => /Copiar mensagem/.test(b.text()))).toBe(true)
+    expect(w.text()).toContain('+55 12 99636-7882')
+  })
+  it('CF-11 sem mensagem guardada, ainda mostra o número e o caminho', async () => {
+    const { w } = await ir('/obrigado')
+    expect(w.text()).toContain('+55 12 99636-7882')
+  })
+})
+
+describe('Blog', () => {
+  it('CF-13 o hub lista os 4 artigos', async () => {
+    const { w } = await ir('/blog')
+    expect(w.findAll('[data-testid="post-card"]').length).toBe(4)
+  })
+  it('CF-13 o filtro por pilar reduz a lista e pode ser limpo', async () => {
+    const { w } = await ir('/blog')
+    const chip = w.findAll('.pilar-chip').find((c) => /O Rancho/i.test(c.text()))
+    await chip.trigger('click')
+    expect(w.findAll('[data-testid="post-card"]').length).toBe(1)
+    expect(chip.attributes('aria-pressed')).toBe('true')
+    await w.findAll('.pilar-chip').find((c) => /Todos/.test(c.text())).trigger('click')
+    expect(w.findAll('[data-testid="post-card"]').length).toBe(4)
+  })
+  it('CF-13 o artigo tem H1, sumário, CTA no meio e no fim, e cartão do Batalha', async () => {
+    const { w } = await ir('/blog/roteiro-campos-do-jordao')
+    expect(w.findAll('h1').length).toBe(1)
+    expect(w.find('.sumario').exists()).toBe(true)
+    expect(w.findAll('.bcard').length).toBeGreaterThanOrEqual(2)
+  })
+  it('CF-13 nenhum link do artigo aponta para #', async () => {
+    for (const slug of ['roteiro-campos-do-jordao', 'passeios-em-campos-do-jordao', 'o-que-fazer-no-horto-florestal-campos-do-jordao', 'passeios-de-aventura-campos-do-jordao']) {
+      const { w } = await ir(`/blog/${slug}`)
+      expect(w.findAll('a').filter((a) => a.attributes('href') === '#').length).toBe(0)
+    }
+  })
+  it('CF-13 nenhum player de terceiros carrega sozinho e links externos usam rel=noopener', async () => {
+    const { w } = await ir('/blog/roteiro-campos-do-jordao')
+    expect(w.findAll('iframe').length).toBe(0)
+    const externos = w.findAll('a').filter((a) => /^https?:/.test(a.attributes('href') || ''))
+    expect(externos.length).toBeGreaterThan(0)
+    expect(externos.every((a) => a.attributes('rel') === 'noopener')).toBe(true)
+  })
+  it('CI-08 slug inexistente mostra a página 404 com links úteis', async () => {
+    const { w } = await ir('/blog/nao-existe')
+    expect(w.find('h1').text()).toMatch(/não encontramos/i)
+    expect(w.findAll('a').length).toBeGreaterThan(1)
+  })
+})
+
+describe('Páginas institucionais', () => {
+  it.each(['/', '/preco-e-regras', '/como-chegar', '/sobre', '/privacidade', '/blog', '/guia-de-componentes'])(
+    'CF-12 %s tem um único H1',
+    async (rota) => {
+      const { w } = await ir(rota)
+      expect(w.findAll('h1').length).toBe(1)
+    },
+  )
+  it('CF-12 /preco-e-regras mostra a tabela de preço e idade mínima', async () => {
+    const { w } = await ir('/preco-e-regras')
+    expect(w.text()).toContain('R$ 90')
+    expect(w.text()).toMatch(/8 anos/)
+  })
+  it('CF-12 /como-chegar tem botões de Google Maps e Waze', async () => {
+    const { w } = await ir('/como-chegar')
+    const hrefs = w.findAll('a').map((a) => a.attributes('href'))
+    expect(hrefs.some((h) => /google\.com\/maps/.test(h))).toBe(true)
+    expect(hrefs.some((h) => /waze\.com/.test(h))).toBe(true)
+  })
+  it('CF-12 a Home leva às 3 versões da landing', async () => {
+    const { w } = await ir('/')
+    const hrefs = w.findAll('a').map((a) => a.attributes('href') || '')
+    for (const p of ['casal', 'turma', 'familia']) expect(hrefs.some((h) => h.includes(`reservar?p=${p}`))).toBe(true)
+  })
+  it('CF-12 todas as páginas públicas evitam marcadores internos', async () => {
+    for (const rota of ['/', '/preco-e-regras', '/como-chegar', '/sobre', '/privacidade']) {
+      const { w } = await ir(rota)
+      expect(w.text()).not.toMatch(/CONFIRMAR|\[X\]/)
+    }
+  })
+})

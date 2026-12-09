@@ -1,0 +1,154 @@
+import { mount, flushPromises } from '@vue/test-utils'
+import { beforeEach } from 'vitest'
+import BaseButton from '../src/components/base/BaseButton.vue'
+import ReserveButton from '../src/components/base/ReserveButton.vue'
+import BaseDetails from '../src/components/base/BaseDetails.vue'
+import PriceTable from '../src/components/base/PriceTable.vue'
+import ProofBar from '../src/components/base/ProofBar.vue'
+import BaseAlert from '../src/components/base/BaseAlert.vue'
+import SkipLink from '../src/components/base/SkipLink.vue'
+import ConsentBanner from '../src/components/base/ConsentBanner.vue'
+import VideoFacade from '../src/components/base/VideoFacade.vue'
+import BatalhaCard from '../src/components/base/BatalhaCard.vue'
+import StickyReserveBar from '../src/components/base/StickyReserveBar.vue'
+import { useReserva } from '../src/composables/useReserva.js'
+
+beforeEach(() => {
+  window.dataLayer = []
+  localStorage.clear()
+  useReserva().fechar()
+})
+
+describe('BaseButton', () => {
+  it('CF-07 vira link <a> quando tem href e botão <button type=button> quando não tem', () => {
+    expect(mount(BaseButton, { props: { href: '/x' }, slots: { default: 'Ir' } }).element.tagName).toBe('A')
+    const b = mount(BaseButton, { slots: { default: 'Ok' } })
+    expect(b.element.tagName).toBe('BUTTON')
+    expect(b.attributes('type')).toBe('button')
+  })
+  it('CF-07 aplica a variante e emite click', async () => {
+    const w = mount(BaseButton, { props: { variant: 'secundario' }, slots: { default: 'Ok' } })
+    expect(w.classes()).toContain('btn--secundario')
+    await w.trigger('click')
+    expect(w.emitted('click')).toBeTruthy()
+  })
+  it('CF-07 desabilitado usa o atributo disabled', () => {
+    expect(mount(BaseButton, { props: { disabled: true }, slots: { default: 'Ok' } }).attributes('disabled')).toBeDefined()
+  })
+})
+
+describe('ReserveButton', () => {
+  it('CF-07 usa sempre o texto padrão "Reservar pelo WhatsApp"', () => {
+    expect(mount(ReserveButton, { props: { local: 'topo' } }).text()).toBe('Reservar pelo WhatsApp')
+  })
+  it('CF-07 aceita rótulo específico (variação da landing)', () => {
+    expect(mount(ReserveButton, { props: { local: 'topo', label: 'Reservar o duelo de casais' } }).text()).toContain('duelo de casais')
+  })
+  it('CF-07 o clique registra reserva_iniciada e abre o seletor', async () => {
+    const w = mount(ReserveButton, { props: { local: 'fixo' } })
+    await w.trigger('click')
+    expect(window.dataLayer).toContainEqual(expect.objectContaining({ event: 'reserva_iniciada', local_do_botao: 'fixo' }))
+    expect(useReserva().aberto.value).toBe(true)
+  })
+})
+
+describe('BaseDetails', () => {
+  it('CF-08 usa <details>/<summary> nativo', () => {
+    const w = mount(BaseDetails, { props: { titulo: 'Qual o valor?' }, slots: { default: 'R$ 90' } })
+    expect(w.find('details summary').text()).toBe('Qual o valor?')
+    expect(w.text()).toContain('R$ 90')
+  })
+})
+
+describe('PriceTable', () => {
+  it('CF-08 mostra preço, itens, recarga opcional e exemplos 2/4/8', () => {
+    const t = mount(PriceTable).text()
+    expect(t).toContain('R$ 90')
+    expect(t).toContain('macacão')
+    expect(t).toContain('R$ 30')
+    expect(t).toContain('R$ 180')
+    expect(t).toContain('R$ 360')
+    expect(t).toContain('R$ 720')
+    expect(t).toMatch(/sem pacote/i)
+  })
+  it('CF-08 usa <th> para os cabeçalhos', () => {
+    expect(mount(PriceTable).findAll('th').length).toBeGreaterThan(0)
+  })
+})
+
+describe('ProofBar', () => {
+  it('CF-08 lista os itens recebidos', () => {
+    const w = mount(ProofBar, { props: { itens: ['A', 'B', 'C'] } })
+    expect(w.findAll('li').map((l) => l.text())).toEqual(['A', 'B', 'C'])
+  })
+})
+
+describe('BaseAlert', () => {
+  it('CF-08 informação usa role=status e erro usa role=alert', () => {
+    expect(mount(BaseAlert, { slots: { default: 'ok' } }).attributes('role')).toBe('status')
+    expect(mount(BaseAlert, { props: { tipo: 'erro' }, slots: { default: 'x' } }).attributes('role')).toBe('alert')
+  })
+})
+
+describe('SkipLink', () => {
+  it('CF-08 aponta para o conteúdo principal', () => {
+    const w = mount(SkipLink)
+    expect(w.attributes('href')).toBe('#conteudo')
+    expect(w.text()).toBe('Pular para o conteúdo')
+  })
+})
+
+describe('ConsentBanner', () => {
+  const montar = async () => {
+    const w = mount(ConsentBanner, { global: { stubs: { RouterLink: true } } })
+    await flushPromises()
+    return w
+  }
+  it('CF-08 mostra Aceitar e Recusar com o mesmo destaque', async () => {
+    const w = await montar()
+    const bs = w.findAll('button')
+    const a = bs.find((b) => /aceitar/i.test(b.text()))
+    const r = bs.find((b) => /recusar/i.test(b.text()))
+    expect(a.classes()).toEqual(r.classes())
+  })
+  it('CI-07 recusar grava a escolha, esconde o banner e emite o valor', async () => {
+    const w = await montar()
+    await w.findAll('button').find((b) => /recusar/i.test(b.text())).trigger('click')
+    expect(localStorage.getItem('bnr_consent')).toBe('recusado')
+    expect(w.emitted('escolha')[0]).toEqual(['recusado'])
+    expect(w.find('[role="dialog"]').exists()).toBe(false)
+  })
+  it('CF-08 não aparece se já houve escolha', async () => {
+    localStorage.setItem('bnr_consent', 'aceito')
+    expect((await montar()).find('[role="dialog"]').exists()).toBe(false)
+  })
+})
+
+describe('VideoFacade', () => {
+  it('CF-08 mostra botão de play e só cria o iframe depois do clique', async () => {
+    const w = mount(VideoFacade, { props: { youtubeId: 'abc123', titulo: 'Como é por dentro' } })
+    expect(w.find('iframe').exists()).toBe(false)
+    expect(w.find('button').attributes('aria-label')).toContain('Como é por dentro')
+    await w.find('button').trigger('click')
+    const f = w.find('iframe')
+    expect(f.attributes('src')).toContain('youtube-nocookie.com/embed/abc123')
+    expect(f.attributes('title')).toBe('Como é por dentro')
+  })
+})
+
+describe('BatalhaCard', () => {
+  it('CF-08 usa a fonte única de dados', () => {
+    const t = mount(BatalhaCard).text()
+    expect(t).toContain('R$ 90')
+    expect(t).toContain('9h às 17h')
+    expect(t).toContain('8 anos')
+    expect(t).toMatch(/Reservar pelo WhatsApp/)
+  })
+})
+
+describe('StickyReserveBar', () => {
+  it('CF-08 contém o botão de reserva e some quando oculto', () => {
+    expect(mount(StickyReserveBar).text()).toContain('Reservar pelo WhatsApp')
+    expect(mount(StickyReserveBar, { props: { oculto: true } }).find('.sticky-bar').exists()).toBe(false)
+  })
+})

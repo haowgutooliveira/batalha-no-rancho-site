@@ -1,0 +1,41 @@
+# Batalha no Rancho: site, blog e landing de reserva
+
+Paintball na Fazenda Rancho Santo Antônio, Av. Pedro Paulo, 7997, Campos do Jordão.
+Vue 3 + Vite, pré-renderizado (vite-ssg) e publicado no GitHub Pages.
+
+## Rodar
+
+```bash
+npm install
+npm run dev          # desenvolvimento
+npm run test:unit    # testes
+npm run build        # gera dist/ (HTML pré-renderizado, sitemap, robots, 404)
+```
+
+## Onde mexer
+
+| O quê | Onde |
+|---|---|
+| Preço, horário, idade, lotação, WhatsApp | `src/data/negocio.js` (fonte única) |
+| Feriados e dias sem jogo | `src/data/feriados.js` |
+| Vídeo da landing | `src/data/midia.js` (vazio = bloco oculto) |
+| Depoimentos | `src/data/depoimentos.js` (vazio = bloco oculto) |
+| Novo post do blog | `src/content/blog/<slug>.md` com frontmatter (`titulo`, `seoTitulo`, `resumo`, `pilar`, `data`, `slug`) |
+| Vídeo dentro de um post | `<div class="video-embed" data-yt="ID_DO_YOUTUBE" data-titulo="Título"></div>` (carrega só no toque) |
+| Cores e fontes | `src/assets/main.css` (variáveis em `:root`) |
+
+## Publicação (GitHub Pages)
+
+1. Em **Settings → Pages**, escolha **Source: GitHub Actions**.
+2. Todo push na `main` roda testes, build e deploy (`.github/workflows/deploy.yml`).
+3. Endereço padrão: `https://haowgutooliveira.github.io/batalha-no-rancho-site/`.
+4. Domínio próprio: crie as variáveis de repositório `VITE_BASE=/` e `VITE_SITE_URL=https://seudominio.com.br` e adicione o arquivo `public/CNAME`.
+
+## Rastreio (opcional)
+
+Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. Os scripts só carregam depois que o visitante aceita os cookies. Eventos: `page_view`, `reserva_iniciada`, `seletor_concluido`.
+
+## Documentação
+
+- [`docs/ux/plano-ux-ui-batalha-no-rancho.md`](docs/ux/plano-ux-ui-batalha-no-rancho.md): plano de UX/UI e auditoria.
+- [`docs/specs/site-vue-github-pages.md`](docs/specs/site-vue-github-pages.md): spec de implementação.
