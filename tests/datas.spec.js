@@ -2,6 +2,8 @@ import { proximosDiasAbertos, proximoJogo, formatarRotulo } from '../src/lib/dat
 
 const d = (s) => new Date(s) // horário local: 'YYYY-MM-DDTHH:mm:00'
 
+import { feriados } from '../src/data/feriados.js'
+
 describe('datas: dias de jogo', () => {
   it('CF-02 hoje é quinta: só aparecem sábado e domingo, nunca sexta', () => {
     const dias = proximosDiasAbertos({ hoje: d('2026-12-10T21:00:00'), quantidade: 4 })
@@ -44,5 +46,9 @@ describe('datas: dias de jogo', () => {
   })
   it('formata rótulo curto em português', () => {
     expect(formatarRotulo('2026-12-13')).toBe('dom, 13/12')
+  })
+  it('CF-02 a lista oficial de feriados cobre 2027 e 2028 e entra no cálculo', () => {
+    const dias = proximosDiasAbertos({ hoje: d('2028-04-10T10:00:00'), quantidade: 3, feriados })
+    expect(dias[0]).toMatchObject({ iso: '2028-04-14', nomeFeriado: 'Sexta-feira Santa' })
   })
 })
