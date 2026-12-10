@@ -14,6 +14,8 @@ export default defineConfig(({ command }) => ({
   base: command === 'serve' ? '/' : base,
   plugins: [vue()],
   ssgOptions: {
+    // /reservar/index.html: o GitHub Pages abre tanto /reservar quanto /reservar/
+    dirStyle: 'nested',
     script: 'async',
     formatting: 'minify',
     includedRoutes(paths) {
@@ -28,7 +30,7 @@ export default defineConfig(({ command }) => ({
       const b = base.replace(/\/$/, '')
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rotas
         .filter((r) => !fora.includes(r))
-        .map((r) => `  <url><loc>${site}${b}${r === '/' ? '/' : r}</loc></url>`)
+        .map((r) => `  <url><loc>${site}${b}${r === '/' ? '/' : `${r}/`}</loc></url>`)
         .join('\n')}\n</urlset>\n`
       writeFileSync(resolve('dist/sitemap.xml'), xml)
       writeFileSync(resolve('dist/robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${b}/obrigado\nDisallow: ${b}/guia-de-componentes\n\nSitemap: ${site}${b}/sitemap.xml\n`)

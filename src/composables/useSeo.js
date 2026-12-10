@@ -3,7 +3,7 @@ import { negocio } from '../data/negocio.js'
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://haowgutooliveira.github.io').replace(/\/$/, '')
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
-export const urlDe = (caminho) => `${SITE_URL}${BASE}${caminho === '/' ? '/' : caminho}`
+export const urlDe = (caminho) => `${SITE_URL}${BASE}${caminho === '/' ? '/' : `${caminho}/`}`
 
 export function schemaNegocio() {
   return {
