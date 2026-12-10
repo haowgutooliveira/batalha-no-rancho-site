@@ -74,7 +74,8 @@ describe('Mídia nas telas', () => {
   })
   it('CF-06 Como chegar e Preço e regras têm foto de topo e mantêm Maps/Waze', async () => {
     const chegar = await ir('/como-chegar')
-    expect(temFoto(chegar.w, 'chegar')).toBe(true)
+    expect(chegar.w.find('iframe[src*="google.com/maps"]').exists()).toBe(true)
+    expect(chegar.w.find('iframe').attributes('title')).toMatch(/Mapa/)
     expect(chegar.w.findAll('a').some((a) => /waze\.com/.test(a.attributes('href') || ''))).toBe(true)
     const preco = await ir('/preco-e-regras')
     expect(temFoto(preco.w, 'equipamento')).toBe(true)

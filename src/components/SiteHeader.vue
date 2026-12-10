@@ -15,7 +15,7 @@ const links = [
 <template>
   <header class="topo">
     <div class="container topo__linha">
-      <RouterLink to="/" class="marca" aria-label="Batalha no Rancho, página inicial"><img :src="logo" alt="" width="130" height="43" /></RouterLink>
+      <RouterLink to="/" class="marca" aria-label="Batalha no Rancho, página inicial"><img :src="logo" alt="" width="140" height="46" /></RouterLink>
       <nav class="menu" aria-label="Principal">
         <RouterLink v-for="[to, nome] in links" :key="to" :to="to">{{ nome }}</RouterLink>
       </nav>

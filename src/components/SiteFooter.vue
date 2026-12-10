@@ -1,12 +1,13 @@
 <script setup>
 import { negocio } from '../data/negocio.js'
+import logo from '../assets/icone-horizontal.svg'
 </script>
 
 <template>
   <footer class="rodape">
     <div class="container rodape__grade">
       <div>
-        <h2>Batalha no Rancho</h2>
+        <img class="rodape__logo" :src="logo" alt="Batalha no Rancho" width="156" height="52" />
         <p>{{ negocio.endereco.fazenda }}<br />{{ negocio.endereco.linha }}<br />{{ negocio.endereco.cidade }}</p>
         <p>Sábados, domingos e feriados, das 9h às 17h</p>
       </div>

@@ -11,6 +11,8 @@ import ConsentBanner from '../src/components/base/ConsentBanner.vue'
 import VideoFacade from '../src/components/base/VideoFacade.vue'
 import BatalhaCard from '../src/components/base/BatalhaCard.vue'
 import StickyReserveBar from '../src/components/base/StickyReserveBar.vue'
+import BasePolaroid from '../src/components/base/BasePolaroid.vue'
+import MarqueeBand from '../src/components/base/MarqueeBand.vue'
 import { useReserva } from '../src/composables/useReserva.js'
 
 beforeEach(() => {
@@ -150,5 +152,41 @@ describe('StickyReserveBar', () => {
   it('CF-08 contém o botão de reserva e some quando oculto', () => {
     expect(mount(StickyReserveBar).text()).toContain('Reservar pelo WhatsApp')
     expect(mount(StickyReserveBar, { props: { oculto: true } }).find('.sticky-bar').exists()).toBe(false)
+  })
+})
+
+describe('BasePolaroid', () => {
+  it('CF-09 mostra a foto do manifesto com a legenda manuscrita', () => {
+    const w = mount(BasePolaroid, { props: { id: 'pais-filhos', legenda: 'Pais x Filhos' } })
+    expect(w.find('figure.polaroid').exists()).toBe(true)
+    expect(w.find('figcaption').text()).toBe('Pais x Filhos')
+    expect(w.find('img').attributes('alt')).toMatch(/Criança/)
+  })
+  it('CF-09 decorativa deixa o alt vazio e sem legenda não cria figcaption', () => {
+    const w = mount(BasePolaroid, { props: { id: 'selfie-time', decorativa: true } })
+    expect(w.find('img').attributes('alt')).toBe('')
+    expect(w.find('figcaption').exists()).toBe(false)
+  })
+  it('CI-09 foto inexistente no manifesto não quebra: mostra o espaço vazio', () => {
+    const w = mount(BasePolaroid, { props: { id: 'nao-existe' } })
+    expect(w.find('img').exists()).toBe(false)
+    expect(w.find('.foto--vazia').exists()).toBe(true)
+  })
+})
+
+describe('MarqueeBand', () => {
+  it('CF-09 repete a lista duas vezes para a rolagem contínua e fica oculta para leitor de tela', () => {
+    const w = mount(MarqueeBand, { props: { itens: ['A', 'B', 'C'] } })
+    expect(w.attributes('aria-hidden')).toBe('true')
+    expect(w.findAll('ul').length).toBe(2)
+    expect(w.findAll('li').length).toBe(6)
+  })
+})
+
+describe('BaseButton seta', () => {
+  it('CF-09 a seta é só visual (classe CSS) e não entra no texto do botão', () => {
+    const w = mount(BaseButton, { props: { seta: true }, slots: { default: 'Ir' } })
+    expect(w.classes()).toContain('btn--seta')
+    expect(w.text()).toBe('Ir')
   })
 })

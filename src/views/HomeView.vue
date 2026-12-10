@@ -1,11 +1,15 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { negocio } from '../data/negocio.js'
 import { posts } from '../content/index.js'
 import { nomePilar } from '../data/pilares.js'
+import { feriados, diasFechados } from '../data/feriados.js'
+import { proximoJogo } from '../lib/datas.js'
 import { useSeo, schemaNegocio } from '../composables/useSeo.js'
 import ReserveButton from '../components/base/ReserveButton.vue'
-import BatalhaCard from '../components/base/BatalhaCard.vue'
 import BasePhoto from '../components/base/BasePhoto.vue'
+import BasePolaroid from '../components/base/BasePolaroid.vue'
+import MarqueeBand from '../components/base/MarqueeBand.vue'
 import { capas } from '../data/capas.js'
 import { RouterLink } from 'vue-router'
 
@@ -16,79 +20,127 @@ useSeo({
   jsonld: [schemaNegocio()],
 })
 const destaques = posts.slice(0, 3)
+const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
+const faixa = [...negocio.inclui, 'Sábados, domingos e feriados', `${h(negocio.horario.abre)} às ${h(negocio.horario.fecha)}`, `Idade mínima de ${negocio.idadeMinima} anos`]
+
+// o selo "Próximo jogo" depende da data de quem acessa, então só aparece depois que a página carrega
+const proximo = ref(null)
+onMounted(() => {
+  proximo.value = proximoJogo({ hoje: new Date(), feriados, fechados: diasFechados })
+})
 </script>
 
 <template>
   <div>
-    <section class="secao secao--verde hero hero--foto">
+    <section class="hero">
       <div class="container hero__grade">
         <div>
-          <p class="eyebrow">Campos do Jordão · Caminho do Horto Florestal</p>
-          <h1>Paintball em time, no meio da mata de araucárias.</h1>
+          <p class="etiqueta">Campos do Jordão · Caminho do Horto Florestal</p>
+          <h1>Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
           <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. R$ 90 por pessoa, com tudo incluso para jogar.</p>
-          <div class="hero__acoes"><ReserveButton local="topo" block /></div>
+          <div class="hero__acoes"><ReserveButton local="topo" /></div>
           <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
         </div>
-        <div class="moldura moldura--4x3"><BasePhoto id="topo-time" eager sizes="(min-width: 900px) 45vw, 100vw" /></div>
-      </div>
-    </section>
-
-    <section class="secao">
-      <div class="container">
-        <h2>Escolha o seu jogo</h2>
-        <div class="cartoes cartoes--3">
-          <div class="cartao cartao--link cartao--foto"><div class="cartao__foto"><BasePhoto id="jogo-casal" decorativa sizes="(min-width: 760px) 30vw, 100vw" /></div><h3><RouterLink class="cartao__link" to="/reservar?p=casal">Casal</RouterLink></h3><p>Duelo de casais: dois casais, dois times.</p></div>
-          <div class="cartao cartao--link cartao--foto"><div class="cartao__foto"><BasePhoto id="jogo-turma" decorativa sizes="(min-width: 760px) 30vw, 100vw" /></div><h3><RouterLink class="cartao__link" to="/reservar?p=turma">Turma de amigos</RouterLink></h3><p>De 2 a 10 pessoas por jogo, 5 contra 5.</p></div>
-          <div class="cartao cartao--link cartao--foto"><div class="cartao__foto"><BasePhoto id="jogo-familia" decorativa sizes="(min-width: 760px) 30vw, 100vw" /></div><h3><RouterLink class="cartao__link" to="/reservar?p=familia">Família</RouterLink></h3><p>Pais x Filhos. Idade mínima de {{ negocio.idadeMinima }} anos.</p></div>
+        <div class="colagem">
+          <div class="colagem__principal"><BasePhoto id="topo-time" eager sizes="(min-width: 900px) 40vw, 90vw" /></div>
+          <BasePolaroid id="pais-filhos" legenda="Pais x Filhos" decorativa class="polaroid--a" sizes="(min-width: 900px) 18vw, 38vw" />
+          <BasePolaroid id="selfie-time" decorativa class="polaroid--b" sizes="(min-width: 900px) 12vw, 28vw" />
+          <div v-if="proximo" class="selo-proximo" data-testid="proximo-jogo-home"><div><span>Próximo jogo</span><strong>{{ proximo.rotulo }}</strong></div></div>
         </div>
       </div>
     </section>
 
-    <section class="secao secao--clara">
+    <MarqueeBand :itens="faixa" />
+
+    <section class="secao" style="padding-top: clamp(64px, 9vw, 120px)">
       <div class="container">
-        <h2>Quanto custa e o que está incluso</h2>
-        <div class="dividido">
-          <div>
-            <BatalhaCard local="meio" />
-            <p><RouterLink to="/preco-e-regras">Ver preço e regras completos</RouterLink></p>
+        <div class="secao-titulo"><h2>Escolha o seu jogo</h2></div>
+        <div class="jogos">
+          <article class="jogo cartao--link">
+            <BasePhoto id="jogo-casal" decorativa sizes="(min-width: 900px) 30vw, 100vw" />
+            <span class="jogo__selo">casais</span>
+            <div class="jogo__texto"><div><h3><RouterLink class="cartao__link" to="/reservar?p=casal">Casal</RouterLink></h3><p>Duelo de casais: dois casais, dois times.</p></div><span class="jogo__seta" aria-hidden="true">→</span></div>
+          </article>
+          <article class="jogo cartao--link">
+            <BasePhoto id="jogo-turma" decorativa sizes="(min-width: 900px) 30vw, 100vw" />
+            <span class="jogo__selo">5 contra 5</span>
+            <div class="jogo__texto"><div><h3><RouterLink class="cartao__link" to="/reservar?p=turma">Turma de amigos</RouterLink></h3><p>De {{ negocio.pessoas.min }} a {{ negocio.pessoas.max }} pessoas por jogo, 5 contra 5.</p></div><span class="jogo__seta" aria-hidden="true">→</span></div>
+          </article>
+          <article class="jogo cartao--link">
+            <BasePhoto id="jogo-familia" decorativa sizes="(min-width: 900px) 30vw, 100vw" />
+            <span class="jogo__selo">Pais x Filhos</span>
+            <div class="jogo__texto"><div><h3><RouterLink class="cartao__link" to="/reservar?p=familia">Família</RouterLink></h3><p>Pais x Filhos. Idade mínima de {{ negocio.idadeMinima }} anos.</p></div><span class="jogo__seta" aria-hidden="true">→</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao--clara" aria-labelledby="preco-titulo">
+      <div class="preco-painel">
+        <div>
+          <h2 id="preco-titulo">Quanto custa e o que está incluso</h2>
+          <p class="preco-painel__marca">Batalha no Rancho · Campos do Jordão</p>
+          <p class="preco-grande"><strong>R$ {{ negocio.preco }}</strong><span>por pessoa, tudo incluso para jogar</span></p>
+          <ul class="pilulas" aria-label="Está incluso"><li v-for="i in negocio.inclui" :key="i">{{ i }}</li></ul>
+          <ul class="pontos">
+            <li>Aberto aos {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
+            <li>Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores</li>
+            <li>Sem estacionamento ou entrada à parte. Sem sinal.</li>
+          </ul>
+          <div class="preco-painel__acoes">
+            <ReserveButton local="meio" variant="escuro" />
+            <RouterLink class="link-forte" to="/preco-e-regras">Ver preço e regras completos</RouterLink>
           </div>
-          <div class="moldura moldura--4x3"><BasePhoto id="equipamento" sizes="(min-width: 900px) 45vw, 100vw" /></div>
+        </div>
+        <div class="preco-painel__foto">
+          <div class="moldura"><BasePhoto id="equipamento" sizes="(min-width: 900px) 40vw, 100vw" /></div>
+          <BasePolaroid id="jogo-familia" legenda="máscara, colete, macacão" decorativa sizes="(min-width: 900px) 18vw, 40vw" />
         </div>
       </div>
     </section>
 
-    <section class="secao">
+    <section class="secao" style="padding-top: clamp(72px, 10vw, 140px)">
       <div class="container">
-        <h2>O campo: barricadas no meio da mata</h2>
-        <p class="lead">Troncos, barricadas de madeira e araucárias fazem a cobertura do jogo.</p>
-        <div class="faixa">
-          <div class="moldura moldura--4x3"><BasePhoto id="mata-1" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura moldura--4x3"><BasePhoto id="mata-2" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura moldura--4x3"><BasePhoto id="mata-3" sizes="(min-width: 760px) 33vw, 100vw" /></div>
+        <div class="secao-titulo secao-titulo--dividido">
+          <h2>O campo: barricadas no meio da mata</h2>
+          <p class="lead">Troncos, barricadas de madeira e araucárias fazem a cobertura do jogo.</p>
+        </div>
+        <div class="mosaico">
+          <div class="moldura"><BasePhoto id="campo-1" sizes="(min-width: 760px) 33vw, 100vw" /></div>
+          <div class="moldura"><BasePhoto id="campo-2" sizes="(min-width: 760px) 33vw, 100vw" /></div>
+          <div class="moldura"><BasePhoto id="conta" sizes="(min-width: 760px) 33vw, 100vw" /></div>
+          <div class="moldura"><BasePhoto id="mata-1" sizes="(min-width: 760px) 33vw, 100vw" /></div>
+          <div class="moldura"><BasePhoto id="passo-chegada" sizes="(min-width: 760px) 33vw, 100vw" /></div>
+          <div class="moldura"><BasePhoto id="capa-passeios" sizes="(min-width: 760px) 33vw, 100vw" /></div>
         </div>
       </div>
     </section>
 
-    <section class="secao">
+    <section class="secao--escura secao--cola-topo" aria-labelledby="blog-titulo" style="padding: clamp(56px, 8vw, 110px) 0">
       <div class="container">
-        <h2>Para quem está planejando a viagem</h2>
-        <div class="cartoes cartoes--3">
-          <article v-for="p in destaques" :key="p.slug" class="cartao post-card cartao--foto cartao--link">
+        <div class="cabeca-linha">
+          <h2 id="blog-titulo">Para quem está planejando a viagem</h2>
+          <RouterLink class="btn-borda" to="/blog">Ver todos os artigos <span aria-hidden="true">→</span></RouterLink>
+        </div>
+        <div class="posts-escuros">
+          <article v-for="p in destaques" :key="p.slug" class="post-escuro">
             <div class="cartao__foto"><BasePhoto :id="capas[p.slug]" decorativa sizes="(min-width: 760px) 30vw, 100vw" /></div>
             <p class="tag">{{ nomePilar(p.pilar) }}</p>
-            <h3><RouterLink class="cartao__link" :to="`/blog/${p.slug}`">{{ p.titulo }}</RouterLink></h3>
+            <h3><RouterLink :to="`/blog/${p.slug}`">{{ p.titulo }}</RouterLink></h3>
             <p class="meta">{{ p.leitura }} min de leitura</p>
           </article>
         </div>
-        <p><RouterLink to="/blog">Ver todos os artigos</RouterLink></p>
       </div>
     </section>
 
-    <section class="secao secao--verde">
-      <div class="container texto">
-        <h2>Como chegar</h2>
-        <p>{{ negocio.endereco.linha }}, {{ negocio.endereco.cidade }}. Estacionamento sem cobrança.</p>
-        <div class="hero__acoes"><RouterLink class="btn btn--secundario" to="/como-chegar">Ver mapa e rotas</RouterLink></div>
+    <section class="secao--escura secao--junta" aria-labelledby="chegar-titulo" style="margin-top: 0; padding: 0 var(--gutter) var(--gutter)">
+      <div class="chegar-home" style="max-width: var(--max); margin: 0 auto">
+        <div class="chegar-home__texto">
+          <h2 id="chegar-titulo">Como chegar</h2>
+          <p>{{ negocio.endereco.linha }}, {{ negocio.endereco.cidade }}. Estacionamento sem cobrança.</p>
+          <RouterLink class="btn btn--escuro btn--seta" to="/como-chegar">Ver mapa e rotas</RouterLink>
+        </div>
+        <div class="chegar-home__foto"><BasePhoto id="passo-chegada" decorativa sizes="(min-width: 860px) 50vw, 100vw" /></div>
       </div>
     </section>
   </div>

@@ -89,34 +89,42 @@ function aoClicar(e) {
 
 <template>
   <NotFoundView v-if="!post" />
-  <article v-else class="secao">
-    <div class="container artigo" @click="aoClicar">
-      <p class="crumb"><RouterLink to="/blog">Blog</RouterLink> · {{ nomePilar(post.pilar) }}</p>
+  <article v-else @click="aoClicar">
+    <header class="container artigo-topo">
+      <p class="crumb"><RouterLink to="/blog">Blog</RouterLink><span aria-hidden="true">·</span><span class="tag" style="background: var(--amarelo)">{{ nomePilar(post.pilar) }}</span></p>
       <h1>{{ post.titulo }}</h1>
       <p class="meta">Atualizado em {{ fmt(post.data) }} · {{ post.leitura }} min de leitura</p>
+    </header>
 
-      <div class="moldura moldura--wide artigo__capa"><BasePhoto :id="capas[post.slug]" eager sizes="(min-width: 760px) 720px, 100vw" /></div>
+    <div class="artigo-capa"><div class="moldura"><BasePhoto :id="capas[post.slug]" eager sizes="(min-width: 1280px) 1240px, 100vw" /></div></div>
 
-      <details v-if="post.secoes.length" class="sumario">
-        <summary>Neste artigo</summary>
-        <ol>
-          <li v-for="s in post.secoes.filter((x) => x.nivel === 2)" :key="s.id"><a :href="`#${s.id}`">{{ s.titulo }}</a></li>
-        </ol>
-      </details>
+    <div class="artigo-grade">
+      <aside v-if="post.secoes.length" class="artigo-lateral">
+        <details class="sumario" open>
+          <summary>Neste artigo</summary>
+          <ol>
+            <li v-for="s in post.secoes.filter((x) => x.nivel === 2)" :key="s.id"><a :href="`#${s.id}`">{{ s.titulo }}</a></li>
+          </ol>
+        </details>
+      </aside>
 
-      <div class="artigo__corpo" v-html="partes[0]" />
-      <template v-if="partes[1]">
-        <p class="eyebrow">Neste dia, tem aventura</p>
+      <div class="artigo">
+        <div class="artigo__corpo" v-html="partes[0]" />
+        <template v-if="partes[1]">
+          <p class="artigo__aviso">Neste dia, tem aventura</p>
+          <BatalhaCard local="blog" />
+          <div class="artigo__corpo" v-html="partes[1]" />
+        </template>
+
         <BatalhaCard local="blog" />
-        <div class="artigo__corpo" v-html="partes[1]" />
-      </template>
 
-      <BatalhaCard local="blog" />
-
-      <h2>Leia também</h2>
-      <ul class="lista-simples">
-        <li v-for="p in relacionados" :key="p.slug"><RouterLink :to="`/blog/${p.slug}`">{{ p.titulo }}</RouterLink></li>
-      </ul>
+        <div class="leia-tambem">
+          <h2>Leia também</h2>
+          <ul class="lista-simples">
+            <li v-for="p in relacionados" :key="p.slug"><RouterLink class="link-forte" :to="`/blog/${p.slug}`">{{ p.titulo }}</RouterLink></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </article>
 </template>

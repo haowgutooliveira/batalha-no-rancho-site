@@ -1,8 +1,30 @@
 // Gerado por scripts/otimizar-midia.py. Não edite à mão.
 export const fotos = {
   "topo-time": {
-    "origem": "I-43",
-    "alt": "Time de jogadores equipados posando entre as araucárias do campo",
+    "origem": "I-40",
+    "alt": "Grupo de jogadores equipados posando entre as araucárias",
+    "w": 1600,
+    "h": 1200,
+    "larguras": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "jogo-casal": {
+    "origem": "IG-36",
+    "alt": "Dupla de casais equipados com macacão e colete no campo, entre as árvores",
+    "w": 1080,
+    "h": 1351,
+    "larguras": [
+      480,
+      960,
+      1080
+    ]
+  },
+  "jogo-turma": {
+    "origem": "I-64",
+    "alt": "Turma de amigos equipados agachados e em pé, posando no campo",
     "w": 1280,
     "h": 960,
     "larguras": [
@@ -11,34 +33,57 @@ export const fotos = {
       1280
     ]
   },
-  "jogo-casal": {
-    "origem": "IG-59",
-    "alt": "Casal equipado com macacão e colete, sorrindo no campo",
-    "w": 810,
-    "h": 1012,
-    "larguras": [
-      480,
-      810
-    ]
-  },
-  "jogo-turma": {
-    "origem": "IG-48",
-    "alt": "Turma grande de amigos equipados no campo, com um cachorro",
-    "w": 918,
-    "h": 918,
-    "larguras": [
-      480,
-      918
-    ]
-  },
   "jogo-familia": {
-    "origem": "I-04",
-    "alt": "Criança de colete vermelho mirando atrás de uma barricada de madeira",
+    "origem": "I-65",
+    "alt": "Adulto e crianças equipados com máscara, colete e marcador",
     "w": 960,
     "h": 1280,
     "larguras": [
       480,
       960
+    ]
+  },
+  "pais-filhos": {
+    "origem": "I-04",
+    "alt": "Criança de colete mirando atrás de um tronco",
+    "w": 960,
+    "h": 1280,
+    "larguras": [
+      480,
+      960
+    ]
+  },
+  "selfie-time": {
+    "origem": "I-61",
+    "alt": "Jogador sorrindo em selfie, com o time equipado atrás dele",
+    "w": 1280,
+    "h": 960,
+    "larguras": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "campo-1": {
+    "origem": "I-45",
+    "alt": "Barricadas de madeira entre as árvores",
+    "w": 1280,
+    "h": 960,
+    "larguras": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "campo-2": {
+    "origem": "I-05",
+    "alt": "Time reunido sob a luz da mata",
+    "w": 963,
+    "h": 1280,
+    "larguras": [
+      480,
+      960,
+      963
     ]
   },
   "equipamento": {

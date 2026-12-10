@@ -9,7 +9,7 @@ import json, os, subprocess, sys
 from PIL import Image, ImageOps
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROJ = os.path.dirname(RAIZ)
+PROJ = os.path.join(os.path.dirname(RAIZ), 'Assets')
 PASTAS = {
     'I': os.path.join(PROJ, 'Fotos enviadas pelo Iago', 'WhatsApp Unknown 2026-12-10 at 09.25.03'),
     'IG': os.path.join(PROJ, 'Fotos instagram'),
@@ -20,10 +20,14 @@ FF = os.environ.get('FFMPEG', 'ffmpeg')
 
 # id: (origem, alt)
 FOTOS = {
-    'topo-time': ('I-43', 'Time de jogadores equipados posando entre as araucárias do campo'),
-    'jogo-casal': ('IG-59', 'Casal equipado com macacão e colete, sorrindo no campo'),
-    'jogo-turma': ('IG-48', 'Turma grande de amigos equipados no campo, com um cachorro'),
-    'jogo-familia': ('I-04', 'Criança de colete vermelho mirando atrás de uma barricada de madeira'),
+    'topo-time': ('I-40', 'Grupo de jogadores equipados posando entre as araucárias'),
+    'jogo-casal': ('IG-36', 'Dupla de casais equipados com macacão e colete no campo, entre as árvores'),
+    'jogo-turma': ('I-64', 'Turma de amigos equipados agachados e em pé, posando no campo'),
+    'jogo-familia': ('I-65', 'Adulto e crianças equipados com máscara, colete e marcador'),
+    'pais-filhos': ('I-04', 'Criança de colete mirando atrás de um tronco'),
+    'selfie-time': ('I-61', 'Jogador sorrindo em selfie, com o time equipado atrás dele'),
+    'campo-1': ('I-45', 'Barricadas de madeira entre as árvores'),
+    'campo-2': ('I-05', 'Time reunido sob a luz da mata'),
     'equipamento': ('I-60', 'Três jogadores com máscara, colete e macacão no campo'),
     'mata-1': ('I-46', 'Campo com barricadas de madeira sob as árvores'),
     'mata-2': ('I-49', 'Barricadas e troncos no campo, em meio à mata'),
@@ -65,6 +69,8 @@ def fotos():
         for l in larguras:
             r = im if l == w else im.resize((l, round(h * l / w)), Image.LANCZOS)
             q = 50 if l >= 1100 else 58 if l >= 960 else 64
+            if id_ == 'topo-time':
+                q -= 12  # foto de topo: orçamento de 150 KB no mobile
             r.save(os.path.join(out, f'{id_}-{l}.webp'), 'WEBP', quality=q, method=6)
         manifesto[id_] = {'origem': origem, 'alt': alt, 'w': w, 'h': h, 'larguras': larguras}
     return manifesto
@@ -76,6 +82,11 @@ def ff(*args):
 
 def videos():
     out = os.path.join(RAIZ, 'public', 'media')
+    if os.environ.get('SKIP_VIDEOS'):
+        return {
+            'pov-jogo': {'arquivo': 'media/pov-jogo.mp4', 'poster': 'media/pov-jogo.jpg', 'titulo': 'Veja de dentro do jogo', 'w': 848, 'h': 478},
+            'loop-campo': {'arquivo': 'media/loop-campo.mp4', 'poster': 'media/loop-campo.jpg', 'titulo': 'O campo no meio da mata', 'w': 848, 'h': 478},
+        }
     os.makedirs(out, exist_ok=True)
     pasta = PASTAS['I']
     longo = os.path.join(pasta, 'WhatsApp Video 2026-12-10 at 08.49.40.mp4')

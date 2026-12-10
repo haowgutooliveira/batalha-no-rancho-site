@@ -1,5 +1,5 @@
 <script setup>
-import { negocio } from '../data/negocio.js'
+import { negocio, fmtReais } from '../data/negocio.js'
 import { useSeo } from '../composables/useSeo.js'
 import PriceTable from '../components/base/PriceTable.vue'
 import ReserveButton from '../components/base/ReserveButton.vue'
@@ -10,29 +10,73 @@ useSeo({
   descricao: 'Quanto custa jogar paintball no Batalha no Rancho: R$ 90 por pessoa com tudo incluso, idade mínima, horários, lotação e como reservar.',
   caminho: '/preco-e-regras',
 })
+
+const indice = [
+  ['#preco', 'Preço'],
+  ['#idade', 'Idade mínima'],
+  ['#horarios', 'Dias e horários'],
+  ['#lotacao', 'Quantas pessoas por jogo'],
+  ['#roupa', 'O que vestir'],
+  ['#chuva', 'Chuva, frio e remarcação'],
+  ['#pagamento', 'Pagamento'],
+]
 </script>
 
 <template>
-  <section class="secao">
-    <div class="container texto">
+  <div>
+    <div class="container pagina-topo pagina-topo--dividido">
       <h1>Preço e regras</h1>
       <p class="lead">Tudo o que costuma ser perguntado antes de reservar, em um lugar só.</p>
-      <div class="moldura moldura--wide"><BasePhoto id="equipamento" eager sizes="(min-width: 760px) 720px, 100vw" /></div>
-      <h2 id="preco">Preço</h2>
-      <PriceTable />
-      <h2 id="idade">Idade mínima</h2>
-      <p>A idade mínima é de {{ negocio.idadeMinima }} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Informe a idade de cada participante na reserva.</p>
-      <h2 id="horarios">Dias e horários</h2>
-      <p>Abrimos aos {{ negocio.diasTexto }}, das 9h às 17h. Temos até {{ negocio.jogosPorDia }} jogos por dia.</p>
-      <h2 id="lotacao">Quantas pessoas por jogo</h2>
-      <p>Cada jogo reúne de {{ negocio.pessoas.min }} a {{ negocio.pessoas.max }} pessoas, 5 de cada lado. Grupos pequenos podem jogar junto com outro grupo, mas só se todos aceitarem. Para mais de {{ negocio.pessoas.max }} pessoas, a equipe divide em dois jogos.</p>
-      <h2 id="roupa">O que vestir</h2>
-      <p>Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.</p>
-      <h2 id="chuva">Chuva, frio e remarcação</h2>
-      <p>Combinados com a equipe pelo WhatsApp no momento da reserva.</p>
-      <h2 id="pagamento">Pagamento</h2>
-      <p>Não pedimos sinal para reservar. As formas de pagamento no local são informadas pela equipe na confirmação.</p>
-      <ReserveButton local="pagina" />
     </div>
-  </section>
+
+    <div class="faixa-foto"><div class="moldura"><BasePhoto id="equipamento" eager sizes="(min-width: 1280px) 1240px, 100vw" /></div></div>
+
+    <nav class="container indice" aria-label="Nesta página">
+      <a v-for="[href, nome] in indice" :key="href" :href="href">{{ nome }}</a>
+    </nav>
+
+    <section id="preco" class="container preco-pagina" aria-labelledby="preco-titulo">
+      <div>
+        <h2 id="preco-titulo">Preço</h2>
+        <p class="preco-grande"><strong>{{ fmtReais(negocio.preco) }}</strong><span>por pessoa</span></p>
+      </div>
+      <PriceTable sem-valor />
+    </section>
+
+    <section class="container" style="padding-bottom: clamp(56px, 8vw, 100px)" aria-label="Regras">
+      <div class="regras">
+        <article id="idade" class="regra regra--amarela">
+          <span class="regra__destaque">{{ negocio.idadeMinima }} anos</span>
+          <h2>Idade mínima</h2>
+          <p>A idade mínima é de {{ negocio.idadeMinima }} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Informe a idade de cada participante na reserva.</p>
+        </article>
+        <article id="horarios" class="regra regra--verde">
+          <span class="regra__destaque">9h às 17h</span>
+          <h2>Dias e horários</h2>
+          <p>Abrimos aos {{ negocio.diasTexto }}, das 9h às 17h. Temos até {{ negocio.jogosPorDia }} jogos por dia.</p>
+        </article>
+        <article id="lotacao" class="regra regra--pessego">
+          <span class="regra__destaque">5 x 5</span>
+          <h2>Quantas pessoas por jogo</h2>
+          <p>Cada jogo reúne de {{ negocio.pessoas.min }} a {{ negocio.pessoas.max }} pessoas, 5 de cada lado. Grupos pequenos podem jogar junto com outro grupo, mas só se todos aceitarem. Para mais de {{ negocio.pessoas.max }} pessoas, a equipe divide em dois jogos.</p>
+        </article>
+        <article id="roupa" class="regra regra--areia">
+          <span class="regra__destaque">Sapato fechado</span>
+          <h2>O que vestir</h2>
+          <p>Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.</p>
+        </article>
+        <article id="chuva" class="regra regra--musgo">
+          <span class="regra__destaque">Pelo WhatsApp</span>
+          <h2>Chuva, frio e remarcação</h2>
+          <p>Combinados com a equipe pelo WhatsApp no momento da reserva.</p>
+        </article>
+        <article id="pagamento" class="regra regra--creme">
+          <span class="regra__destaque">Sem sinal</span>
+          <h2>Pagamento</h2>
+          <p>Não pedimos sinal para reservar. As formas de pagamento no local são informadas pela equipe na confirmação.</p>
+        </article>
+      </div>
+      <div class="cta-centro"><ReserveButton local="pagina" /></div>
+    </section>
+  </div>
 </template>

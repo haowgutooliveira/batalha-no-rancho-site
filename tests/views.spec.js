@@ -55,6 +55,15 @@ describe('Landing /reservar', () => {
     const { w } = await ir('/reservar')
     expect(w.find('nav').exists()).toBe(false)
   })
+  it('CF-10 tem botão Voltar e o logo também volta; sem histórico, leva à home', async () => {
+    const { w, router } = await ir('/reservar')
+    const voltar = w.findAll('button').find((b) => /Voltar/.test(b.text()))
+    expect(voltar).toBeTruthy()
+    const logo = w.find('a.marca')
+    expect(logo.exists()).toBe(true)
+    await logo.trigger('click')
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'))
+  })
   it('CF-10 FAQ com pelo menos 8 perguntas em <details>', async () => {
     const { w } = await ir('/reservar')
     expect(w.findAll('details').length).toBeGreaterThanOrEqual(8)
