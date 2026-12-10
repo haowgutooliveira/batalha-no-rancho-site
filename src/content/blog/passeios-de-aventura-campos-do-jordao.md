@@ -158,7 +158,7 @@ A equipe trabalha com ecoturismo desde 1999. O Aventura no Rancho tem nota 4,8 e
 
 ### O que confirmar com a operação
 
-No Batalha, o jogo custa R$ 90 por pessoa e inclui 100 bolinhas, máscara, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. A recarga de 100 bolinhas custa R$ 30. Valores informados pela operação em dezembro de 2026. Funciona aos sábados, domingos e feriados, das 9h às 17h. Idade mínima, regras de segurança, o que mais está incluído e a disponibilidade de datas devem ser confirmados diretamente com a equipe do Rancho antes de reservar. O endereço informado no Google é Avenida Pedro Paulo, 7997.
+No Batalha, o jogo já inclui 100 bolinhas, máscara, colete, marcador e macacão, para jogar protegido, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de bolinhas é cobrada à parte. Funciona aos sábados, domingos e feriados, das 9h às 17h. Idade mínima, regras de segurança, o que mais está incluído e a disponibilidade de datas devem ser confirmados diretamente com a equipe do Rancho antes de reservar. O endereço informado no Google é Avenida Pedro Paulo, 7997.
 
 ## Como se preparar para um passeio de aventura
 

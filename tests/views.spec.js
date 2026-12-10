@@ -40,10 +40,10 @@ describe('Landing /reservar', () => {
     const { w } = await ir('/reservar?p=xpto')
     expect(w.find('h1').text()).toMatch(/todo mundo olha a paisagem/)
   })
-  it('CF-10 preço e "tudo incluso" estão no topo, antes do vídeo e do FAQ', async () => {
+  it('CF-05 "tudo incluso" está no topo, antes do vídeo e do FAQ', async () => {
     const { w } = await ir('/reservar')
     const topo = w.find('[data-bloco="topo"]').text()
-    expect(topo).toContain('R$ 90')
+    expect(topo).not.toContain('R$')
     expect(topo).toMatch(/tudo incluso/i)
     expect(topo).toMatch(/sábados, domingos e feriados/i)
   })
@@ -144,17 +144,43 @@ describe('Blog', () => {
 })
 
 describe('Páginas institucionais', () => {
-  it.each(['/', '/preco-e-regras', '/como-chegar', '/sobre', '/privacidade', '/blog', '/guia-de-componentes'])(
+  it.each(['/', '/incluso-e-regras', '/como-chegar', '/sobre', '/privacidade', '/blog', '/guia-de-componentes'])(
     'CF-12 %s tem um único H1',
     async (rota) => {
       const { w } = await ir(rota)
       expect(w.findAll('h1').length).toBe(1)
     },
   )
-  it('CF-12 /preco-e-regras mostra a tabela de preço e idade mínima', async () => {
-    const { w } = await ir('/preco-e-regras')
-    expect(w.text()).toContain('R$ 90')
+  it('CF-04 /incluso-e-regras mostra o que está incluso, a idade mínima e nenhum valor', async () => {
+    const { w } = await ir('/incluso-e-regras')
+    expect(w.find('h1').text()).toMatch(/incluso e regras/i)
     expect(w.text()).toMatch(/8 anos/)
+    expect(w.text()).toMatch(/cobrada à parte/i)
+    expect(w.text()).not.toContain('R$')
+  })
+  it('CF-04 a rota antiga /preco-e-regras redireciona para /incluso-e-regras', async () => {
+    const { router } = await ir('/preco-e-regras')
+    expect(router.currentRoute.value.path).toBe('/incluso-e-regras')
+  })
+  it('CF-04 menu e rodapé apontam para a página nova', async () => {
+    const { default: SiteFooter } = await import('../src/components/SiteFooter.vue')
+    const w = mount(SiteFooter, { global: { stubs: { RouterLink: { props: ['to'], template: '<a :href="to"><slot /></a>' } } } })
+    const hrefs = w.findAll('a').map((a) => a.attributes('href'))
+    expect(hrefs).toContain('/incluso-e-regras')
+    expect(hrefs).not.toContain('/preco-e-regras')
+  })
+  it('CI-01 nenhuma página pública cita valor em reais nem tempo livre', async () => {
+    for (const rota of ['/', '/incluso-e-regras', '/como-chegar', '/sobre', '/privacidade', '/reservar', '/reservar?p=casal', '/reservar?p=turma', '/reservar?p=familia', '/blog', '/obrigado']) {
+      const { w } = await ir(rota)
+      expect(w.text(), rota).not.toMatch(/R\$ ?\d/)
+      expect(w.text(), rota).not.toMatch(/tempo (é )?livre|livre até|tempo aberto|sem outro jogo/i)
+    }
+  })
+  it('CF-05 o FAQ responde "quanto custa" mandando falar com a equipe pelo WhatsApp', async () => {
+    const { w } = await ir('/reservar')
+    const faq = w.find('[data-bloco="faq"]').text()
+    expect(faq).toMatch(/Quanto custa/i)
+    expect(faq).toMatch(/passado pela equipe no WhatsApp/i)
   })
   it('CF-12 /como-chegar tem botões de Google Maps e Waze', async () => {
     const { w } = await ir('/como-chegar')
@@ -168,7 +194,7 @@ describe('Páginas institucionais', () => {
     for (const p of ['casal', 'turma', 'familia']) expect(hrefs.some((h) => h.includes(`reservar?p=${p}`))).toBe(true)
   })
   it('CF-12 todas as páginas públicas evitam marcadores internos', async () => {
-    for (const rota of ['/', '/preco-e-regras', '/como-chegar', '/sobre', '/privacidade']) {
+    for (const rota of ['/', '/incluso-e-regras', '/como-chegar', '/sobre', '/privacidade']) {
       const { w } = await ir(rota)
       expect(w.text()).not.toMatch(/CONFIRMAR|\[X\]/)
     }

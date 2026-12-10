@@ -26,7 +26,7 @@ export default defineConfig(({ command }) => ({
       // GitHub Pages serve /404.html para qualquer rota desconhecida
       const from = resolve('dist/404/index.html')
       if (existsSync(from)) copyFileSync(from, resolve('dist/404.html'))
-      const rotas = ['/', '/reservar', '/preco-e-regras', '/como-chegar', '/sobre', '/blog', '/privacidade', ...slugs.map((s) => `/blog/${s}`)]
+      const rotas = ['/', '/reservar', '/incluso-e-regras', '/como-chegar', '/sobre', '/blog', '/privacidade', ...slugs.map((s) => `/blog/${s}`)]
       const b = base.replace(/\/$/, '')
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rotas
         .filter((r) => !fora.includes(r))

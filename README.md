@@ -16,7 +16,7 @@ npm run build        # gera dist/ (HTML pré-renderizado, sitemap, robots, 404)
 
 | O quê | Onde |
 |---|---|
-| Preço, horário, idade, lotação, WhatsApp | `src/data/negocio.js` (fonte única) |
+| Horário, idade, lotação, itens inclusos, WhatsApp (o valor do jogo não é divulgado no site) | `src/data/negocio.js` (fonte única) |
 | Feriados e dias sem jogo | `src/data/feriados.js` |
 | Vídeo da landing | `src/data/midia.js` (vazio = bloco oculto) |
 | Depoimentos | `src/data/depoimentos.js` (vazio = bloco oculto) |

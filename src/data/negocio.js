@@ -1,11 +1,18 @@
-// Fonte única dos dados do negócio. Valores oficiais da operação (Iago, dez/2026).
+// Fonte única dos dados do negócio (operação: Iago, dez/2026).
+// O valor do jogo NÃO é divulgado no site: é passado pela equipe no WhatsApp. Não reintroduza preço aqui.
 // Para trocar o WhatsApp pelo número business, altere só `whatsapp`.
 export const negocio = {
   nome: 'Batalha no Rancho',
-  preco: 90,
-  recarga: { valor: 30, bolinhas: 100 },
+  recarga: { bolinhas: 100 },
   bolinhasInclusas: 100,
   inclui: ['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão'],
+  beneficios: [
+    { item: '100 bolinhas', texto: 'Munição para jogar a batalha inteira sem se preocupar.' },
+    { item: 'máscara', texto: 'Protege o rosto, os olhos e as orelhas durante todo o jogo.' },
+    { item: 'colete', texto: 'Protege o tronco e permite se mover com facilidade.' },
+    { item: 'marcador', texto: 'Entregue pronto para jogar, com a pressão ajustada para os menores.' },
+    { item: 'macacão', texto: 'Cobre o corpo e a roupa, para você jogar sem medo de sujar.' },
+  ],
   duracaoMin: 30,
   horario: { abre: '09:00', fecha: '17:00' },
   diasTexto: 'sábados, domingos e feriados',
@@ -27,6 +34,3 @@ export const negocio = {
   },
 }
 
-export const valorGrupo = (pessoas) => pessoas * negocio.preco
-
-export const fmtReais = (v) => `R$ ${v.toLocaleString('pt-BR')}`

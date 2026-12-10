@@ -21,6 +21,7 @@ const maior = computed(() => arquivo(foto.value.larguras[foto.value.larguras.len
     <img
       :src="maior"
       :alt="decorativa ? '' : foto.alt"
+      :data-foto="id"
       :width="foto.w"
       :height="foto.h"
       :loading="eager ? 'eager' : 'lazy'"

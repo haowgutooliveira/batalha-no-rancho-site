@@ -33,7 +33,7 @@ useSeo({
     <section class="secao--escura" aria-label="História">
       <div class="historia">
         <p class="historia__destaque">O campo fica no meio das araucárias, em uma fazenda de mais de 2 milhões de m². A equipe do Rancho trabalha com ecoturismo desde 1999.</p>
-        <p class="historia__texto">A ideia é simples: em uma cidade onde quase tudo é para olhar, aqui o grupo vira time e vive uma história junto. Um preço por pessoa, equipamento incluso, sem pacote nem taxa escondida.</p>
+        <p class="historia__texto">A ideia é simples: em uma cidade onde quase tudo é para olhar, aqui o grupo vira time e vive uma história junto. Equipamento de proteção incluso e uma equipe que cuida de cada detalhe para o grupo só se preocupar em jogar.</p>
       </div>
     </section>
 

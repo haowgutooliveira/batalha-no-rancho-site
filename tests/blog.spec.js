@@ -66,3 +66,14 @@ describe('blog', () => {
     expect(extrairFaq('## Só isso\n\ntexto')).toEqual([])
   })
 })
+
+describe('Artigos: sem valores do Batalha nem tempo livre', () => {
+  it('CI-01 nenhum artigo cita R$ 90, recarga com valor ou tempo livre/aberto', async () => {
+    const { posts } = await import('../src/content/index.js')
+    for (const p of posts) {
+      const t = `${p.titulo} ${p.resumo} ${p.html}`.replace(/<[^>]+>/g, ' ')
+      expect(t, p.slug).not.toMatch(/R\$ ?90|90 reais|R\$ ?30|valor do jogo/i)
+      expect(t, p.slug).not.toMatch(/tempo (é )?livre|livre até|tempo aberto|sem outro jogo/i)
+    }
+  })
+})

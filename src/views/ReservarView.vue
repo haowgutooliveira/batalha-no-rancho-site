@@ -4,12 +4,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { useSeo, schemaNegocio } from '../composables/useSeo.js'
 import { lerOrigem, normalizarOrigem } from '../lib/origem.js'
 import { proximoJogo } from '../lib/datas.js'
-import { negocio, fmtReais, valorGrupo } from '../data/negocio.js'
+import { negocio } from '../data/negocio.js'
 import { feriados, diasFechados } from '../data/feriados.js'
 import { depoimentos } from '../data/depoimentos.js'
 import ReserveButton from '../components/base/ReserveButton.vue'
 import ProofBar from '../components/base/ProofBar.vue'
-import PriceTable from '../components/base/PriceTable.vue'
+import IncludedList from '../components/base/IncludedList.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
 import BasePhoto from '../components/base/BasePhoto.vue'
 import BaseVideo from '../components/base/BaseVideo.vue'
@@ -36,25 +36,25 @@ const versoes = {
   base: {
     etiqueta: 'Campos do Jordão · Caminho do Horto Florestal',
     h1: 'Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela.',
-    sub: 'Vocês viram dois times no meio da mata de araucárias. Sem fila de parque e sem conta surpresa: R$ 90 por pessoa com tudo incluso para jogar, sem estacionamento nem entrada à parte.',
+    sub: 'Vocês viram dois times no meio da mata de araucárias. Sem fila de parque: máscara, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança, sem estacionamento nem entrada à parte.',
     botao: 'Reservar pelo WhatsApp',
   },
   casal: {
     etiqueta: 'Para casais · Campos do Jordão',
     h1: 'Fondue todo casal faz. Duelo de casais, só aqui.',
-    sub: 'Dois casais, dois times, uma mata de araucárias. A viagem que vocês vão contar no próximo aniversário. R$ 90 por pessoa com tudo incluso para jogar.',
+    sub: 'Dois casais, dois times, uma mata de araucárias. A viagem que vocês vão contar no próximo aniversário. Tudo incluso para jogar com segurança.',
     botao: 'Reservar o duelo de casais',
   },
   turma: {
     etiqueta: 'Para a turma · Campos do Jordão',
     h1: 'A turma nunca concorda em nada. Menos nisso.',
-    sub: 'Duas equipes, uma missão e revanche marcada. O programa de Campos do Jordão que junta todo mundo no mesmo time. R$ 90 por pessoa com tudo incluso para jogar.',
+    sub: 'Duas equipes, uma missão e revanche marcada. O programa de Campos do Jordão que junta todo mundo no mesmo time. Tudo incluso para jogar com segurança.',
     botao: 'Reservar o horário da turma',
   },
   familia: {
     etiqueta: 'Para a família · Campos do Jordão',
     h1: 'Pais x Filhos: quem ganha a batalha?',
-    sub: 'Por algumas horas, a família inteira vira time no meio das araucárias. A história que as crianças vão contar na volta. R$ 90 por pessoa com tudo incluso para jogar.',
+    sub: 'Por algumas horas, a família inteira vira time no meio das araucárias. A história que as crianças vão contar na volta. Tudo incluso para jogar com segurança.',
     botao: 'Reservar o horário da família',
   },
 }
@@ -63,29 +63,30 @@ const v = computed(() => versoes[chave.value])
 const fotoTopo = computed(() => ({ casal: 'jogo-casal', turma: 'jogo-turma', familia: 'jogo-familia' })[chave.value] || 'topo-time')
 
 const prova = [
-  'R$ 90 por pessoa · tudo incluso para jogar',
+  'Tudo incluso para jogar: máscara, colete, macacão, marcador e bolinhas',
   '★ 4,8 no Google (315 avaliações do Aventura no Rancho)',
   'Equipe no ecoturismo desde 1999',
   'Mais de 2 milhões de m² de mata e fazenda',
 ]
 
 const faq = [
-  ['Qual o valor e o que está incluso?', 'O jogo custa R$ 90 por pessoa. Estão incluídos 100 bolinhas, máscara, colete, marcador e macacão. Não cobramos estacionamento nem entrada no Rancho. A recarga de 100 bolinhas custa R$ 30.'],
+  ['O que está incluso?', 'Estão incluídos 100 bolinhas, máscara, colete, marcador e macacão, para você jogar protegido e sem se preocupar. Não cobramos estacionamento nem entrada no Rancho. Se quiser continuar jogando, a recarga de bolinhas é cobrada à parte.'],
+  ['Quanto custa?', 'O valor é passado pela equipe no WhatsApp, junto com os horários disponíveis. É só tocar em Reservar pelo WhatsApp.'],
   ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Na reserva, informe a idade de cada participante.`],
   ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, colete e macacão estão no preço, e a pressão do marcador é ajustada para os menores.'],
   ['Nunca joguei. Posso ir mesmo assim?', 'Pode. Avise na reserva que é a primeira vez do grupo.'],
   ['Que roupa devo usar?', 'Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.'],
   ['E se chover ou fizer muito frio?', 'A política de chuva e remarcação é combinada com a equipe pelo WhatsApp na hora da reserva.'],
   ['Quais dias e horários vocês abrem?', 'Aos sábados, domingos e feriados, das 9h às 17h. Reservas pelo WhatsApp.'],
-  ['Quanto tempo dura?', 'O jogo dura cerca de 30 minutos. Se não houver outro jogo na sequência, o tempo é livre até acabarem as bolinhas de todos.'],
+  ['Quanto tempo dura?', 'Cada jogo dura cerca de 30 minutos.'],
   ['Como chego? Preciso de carro?', 'O Batalha fica na Av. Pedro Paulo, 7997, no caminho do Horto Florestal. O estacionamento não é cobrado. Veja o mapa na página Como chegar.'],
-  ['Preciso pagar para entrar no Rancho?', 'Não. Não cobramos entrada no Rancho nem estacionamento. O que você paga é o jogo, R$ 90 por pessoa.'],
+  ['Preciso pagar para entrar no Rancho?', 'Não. Não cobramos entrada no Rancho nem estacionamento.'],
   ['Quantas pessoas precisam ir?', 'Cada jogo reúne de 2 a 10 pessoas, 5 de cada lado, e temos até 8 jogos por dia. Se o seu grupo for pequeno, a equipe pode sugerir jogar junto com outro grupo, mas só se todos concordarem.'],
 ]
 
 useSeo({
   titulo: 'Batalha no Rancho: paintball em time em Campos do Jordão',
-  descricao: 'Paintball em time na mata de araucárias, em Campos do Jordão. R$ 90 por pessoa com tudo incluso para jogar. Reserve o horário da sua turma, casal ou família.',
+  descricao: 'Paintball em time na mata de araucárias, em Campos do Jordão. Tudo incluso para jogar com segurança. Reserve o horário da sua turma, casal ou família.',
   caminho: '/reservar',
   jsonld: [
     schemaNegocio(),
@@ -140,7 +141,7 @@ useSeo({
           <li><strong>Chegada.</strong> Fica na Av. Pedro Paulo, 7997, no caminho do Horto Florestal. Estacionamento e entrada no Rancho: sem cobrança à parte.<div class="passo__foto"><BasePhoto id="passo-chegada" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
           <li><strong>Equipamento.</strong> Você recebe máscara, colete, marcador e macacão, tudo incluso.<div class="passo__foto"><BasePhoto id="equipamento" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
           <li><strong>Times.</strong> Vocês se dividem em duas equipes, 5 contra 5, e recebem a missão do jogo.<div class="passo__foto"><BasePhoto id="passo-times" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
-          <li><strong>Batalha.</strong> Cada pessoa joga com 100 bolinhas. O jogo dura cerca de 30 minutos, e se não houver outro jogo na sequência o tempo é livre até acabarem as bolinhas de todos. Tudo dentro da mata de araucárias da Fazenda Rancho Santo Antônio.<div class="passo__foto"><BasePhoto id="passo-batalha" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
+          <li><strong>Batalha.</strong> Cada pessoa joga com 100 bolinhas. O jogo dura cerca de 30 minutos. Tudo dentro da mata de araucárias da Fazenda Rancho Santo Antônio.<div class="passo__foto"><BasePhoto id="passo-batalha" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
         </ol>
         <p><strong>Quando e quantos:</strong> abrimos aos <strong>sábados, domingos e feriados, das 9h às 17h</strong>. Cada jogo reúne <strong>de 2 a 10 pessoas</strong>, e temos <strong>até 8 jogos por dia</strong>. Se o seu grupo for pequeno, a equipe pode propor jogar junto com outro grupo, mas só acontece se todos aceitarem.</p>
       </div>
@@ -148,12 +149,11 @@ useSeo({
 
     <section class="secao secao--clara" id="preco" data-bloco="preco">
       <div class="container">
-        <h2>Sem surpresa na conta</h2>
-        <p class="lead">Um preço por pessoa. Tudo o que você precisa para jogar já está nele.</p>
+        <h2>Tudo o que você precisa para jogar, já incluso</h2>
+        <p class="lead">Equipamento de proteção completo e munição para a batalha. Você chega, se equipa e joga.</p>
         <div class="dividido">
           <div>
-            <PriceTable />
-            <p>Sem pacote nem taxa extra. A única coisa que você paga a mais é a recarga, se quiser continuar jogando.</p>
+            <IncludedList />
             <ReserveButton local="meio" />
           </div>
           <div class="moldura moldura--4x3"><BasePhoto id="conta" sizes="(min-width: 900px) 40vw, 100vw" /></div>
@@ -175,7 +175,7 @@ useSeo({
     <section class="secao secao--clara" data-bloco="seguranca">
       <div class="container texto">
         <h2>Quem cuida de vocês</h2>
-        <p>A equipe do Rancho trabalha com ecoturismo desde 1999. O equipamento de proteção (máscara, colete e macacão) já está no preço. A idade mínima é de {{ negocio.idadeMinima }} anos e, para os menores, a pressão do marcador é ajustada.</p>
+        <p>A equipe do Rancho trabalha com ecoturismo desde 1999. O equipamento de proteção (máscara, colete e macacão) já está incluso. A idade mínima é de {{ negocio.idadeMinima }} anos e, para os menores, a pressão do marcador é ajustada.</p>
       </div>
     </section>
 
@@ -204,7 +204,6 @@ useSeo({
         <p class="lead">O fim de semana tem poucos horários. Reserve o seu agora. Até {{ negocio.jogosPorDia }} jogos por dia, de {{ negocio.pessoas.min }} a {{ negocio.pessoas.max }} pessoas por jogo.</p>
         <div class="hero__acoes"><ReserveButton local="final" block /></div>
         <p class="apoio">Av. Pedro Paulo, 7997 · Caminho do Horto Florestal · Campos do Jordão, SP</p>
-        <p class="apoio">Exemplo: 4 pessoas jogam por {{ fmtReais(valorGrupo(4)) }}, tudo incluso.</p>
       </div>
     </section>
 

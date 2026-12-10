@@ -36,6 +36,8 @@ img, svg { max-width: 100%; height: auto; }
 /* base das fotos: vem antes das regras de cada moldura, que preenchem o contêiner (height: 100%) */
 .foto { display: block; }
 .foto img { display: block; width: 100%; height: auto; }
+/* ponto focal: a cabeça fica no topo da foto vertical, então o recorte (cover) parte de cima */
+.foto img[data-foto="jogo-familia"], .foto img[data-foto="pais-filhos"] { object-position: 50% 0%; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 0.6em; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 6.4vw, 5rem); line-height: 1.04; }
 h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
@@ -193,8 +195,8 @@ main:focus, main:focus-visible { outline: none; }
 .preco-painel h2 { margin-bottom: 1.3rem; font-size: clamp(2rem, 4vw, 3.2rem); }
 .preco-painel__marca { margin: 0 0 8px; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
 .preco-grande { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 1.5rem; }
-.preco-grande strong { font-weight: 800; font-size: clamp(4rem, 9vw, 7rem); line-height: .85; letter-spacing: -.03em; color: var(--laranja); }
-.preco-grande span { font-size: 1.125rem; line-height: 1.35; font-weight: 600; max-width: 16ch; }
+.preco-grande strong { font-weight: 800; font-size: clamp(3rem, 7vw, 5.2rem); line-height: .85; letter-spacing: -.03em; color: var(--laranja); }
+.preco-grande span { font-size: 1.125rem; line-height: 1.35; font-weight: 600; max-width: 24ch; }
 .pilulas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.6rem; padding: 0; list-style: none; }
 .pilulas li { background: #fff; border: 1px solid #ddd2bc; border-radius: var(--raio); padding: 9px 16px; font-weight: 600; font-size: .95rem; }
 .pontos { display: grid; gap: 12px; margin: 0 0 1.9rem; padding: 0; list-style: none; line-height: 1.5; color: #2f3529; }
@@ -217,10 +219,11 @@ main:focus, main:focus-visible { outline: none; }
 .price th, .price td { text-align: left; padding: 1rem 1.25rem; border-bottom: 1px solid #efe8d9; vertical-align: top; }
 .price th { width: 38%; font-weight: 700; }
 .price td { color: var(--tinta-suave); }
-.price__big { font-weight: 800; font-size: 2rem; letter-spacing: -.03em; color: var(--acao); }
-.price__exemplos { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.price__exemplos li { background: var(--amarelo); border-radius: var(--raio); padding: .8rem .5rem; text-align: center; font-size: .85rem; font-weight: 600; color: var(--tinta); }
-.price__exemplos strong { display: block; font-weight: 800; font-size: 1.5rem; letter-spacing: -.03em; }
+.incluso__itens { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.incluso__itens strong { color: var(--tinta); text-transform: capitalize; }
+
+
+
 @media (max-width: 520px) { .price th, .price td { display: block; width: 100%; } .price th { border-bottom: 0; padding-bottom: .25rem; } .price td { padding-top: 0; } }
 
 /* Preço e regras */
@@ -236,7 +239,7 @@ main:focus, main:focus-visible { outline: none; }
 .preco-pagina { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(40px, 6vw, 72px) 0; }
 @media (min-width: 900px) { .preco-pagina { grid-template-columns: 1fr 1.25fr; } }
 .preco-pagina h2 { margin-bottom: .4em; }
-.preco-pagina .preco-grande strong { font-size: clamp(4.4rem, 11vw, 8.5rem); }
+.preco-pagina .preco-grande strong { font-size: clamp(3.4rem, 8vw, 6rem); }
 .regras { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .regra { border-radius: var(--raio); padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px; background: var(--areia); }
 .regra__destaque { font-weight: 800; font-size: clamp(2.2rem, 4vw, 3.1rem); letter-spacing: -.03em; line-height: 1.08; }

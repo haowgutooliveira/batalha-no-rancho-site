@@ -3,7 +3,7 @@ import { useSeo } from '../composables/useSeo.js'
 import BaseButton from '../components/base/BaseButton.vue'
 import ReserveButton from '../components/base/ReserveButton.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
-import PriceTable from '../components/base/PriceTable.vue'
+import IncludedList from '../components/base/IncludedList.vue'
 import ProofBar from '../components/base/ProofBar.vue'
 import BaseAlert from '../components/base/BaseAlert.vue'
 import VideoFacade from '../components/base/VideoFacade.vue'
@@ -26,7 +26,7 @@ useSeo({ titulo: 'Guia de componentes | Batalha no Rancho', descricao: 'Guia int
       <div class="guia-bloco"><h2>BaseAlert</h2><BaseAlert>Informação</BaseAlert><BaseAlert tipo="erro">Erro</BaseAlert><BaseAlert tipo="sucesso">Sucesso</BaseAlert></div>
       <div class="guia-bloco"><h2>BaseDetails</h2><BaseDetails titulo="Pergunta de exemplo"><p>Resposta de exemplo.</p></BaseDetails></div>
       <div class="guia-bloco"><h2>ProofBar</h2><ProofBar :itens="['Item um', 'Item dois']" /></div>
-      <div class="guia-bloco"><h2>PriceTable</h2><PriceTable /></div>
+      <div class="guia-bloco"><h2>IncludedList</h2><IncludedList /></div>
       <div class="guia-bloco"><h2>BatalhaCard</h2><BatalhaCard local="guia" /></div>
       <div class="guia-bloco"><h2>BasePolaroid</h2><div style="position: relative; max-width: 260px"><BasePolaroid id="pais-filhos" legenda="Pais x Filhos" class="polaroid--solto" sizes="260px" /></div></div>
       <div class="guia-bloco"><h2>MarqueeBand</h2><MarqueeBand :itens="['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão']" /></div>

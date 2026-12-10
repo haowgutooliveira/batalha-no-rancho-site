@@ -14,7 +14,7 @@ import logo from '../assets/icone-horizontal.svg'
       <div>
         <h2>Site</h2>
         <ul>
-          <li><RouterLink to="/preco-e-regras">Preço e regras</RouterLink></li>
+          <li><RouterLink to="/incluso-e-regras">Incluso e regras</RouterLink></li>
           <li><RouterLink to="/como-chegar">Como chegar</RouterLink></li>
           <li><RouterLink to="/blog">Blog</RouterLink></li>
           <li><RouterLink to="/sobre">Sobre</RouterLink></li>
