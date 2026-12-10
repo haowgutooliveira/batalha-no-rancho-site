@@ -43,3 +43,50 @@ describe('tracking', () => {
     expect(document.head.querySelectorAll('script').length).toBe(antes)
   })
 })
+
+describe('Meta Pixel: eventos', () => {
+  beforeEach(() => {
+    window.dataLayer = undefined
+    window.fbq = undefined
+  })
+  afterEach(() => {
+    window.fbq = undefined
+  })
+
+  it('CF-01 reserva_iniciada dispara Lead no Pixel', () => {
+    window.fbq = vi.fn()
+    track('reserva_iniciada', { origem: 'casal', local_do_botao: 'topo' })
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', expect.objectContaining({ content_name: 'reserva' }))
+  })
+  it('CF-01 seletor_concluido dispara Lead com content_name seletor', () => {
+    window.fbq = vi.fn()
+    track('seletor_concluido', { pessoas: 6 })
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', expect.objectContaining({ content_name: 'seletor' }))
+  })
+  it('CF-02 page_view de navegação dispara PageView no Pixel', () => {
+    window.fbq = vi.fn()
+    track('page_view', { pagina: '/blog' })
+    expect(window.fbq).toHaveBeenCalledWith('track', 'PageView')
+  })
+  it('CI-01 sem fbq (sem consentimento ou sem ID) track não quebra e usa só o dataLayer', () => {
+    expect(() => track('reserva_iniciada', { origem: 'x' })).not.toThrow()
+    expect(window.dataLayer).toContainEqual({ event: 'reserva_iniciada', origem: 'x' })
+  })
+  it('CI-01 evento sem mapeamento não chama o Pixel', () => {
+    window.fbq = vi.fn()
+    track('evento_qualquer', {})
+    expect(window.fbq).not.toHaveBeenCalled()
+  })
+  it('CI-02 ID de Pixel inválido não injeta script', () => {
+    document.head.innerHTML = ''
+    const r = carregarTerceiros({ pixelId: `1');alert('x`, consentimento: 'aceito', doc: document })
+    expect(r).toEqual([])
+    expect(document.head.querySelectorAll('script').length).toBe(0)
+  })
+  it('CF-01 o ID numérico do Pixel é aceito e vai no init', () => {
+    document.head.innerHTML = ''
+    const r = carregarTerceiros({ pixelId: '1195574716351683', consentimento: 'aceito', doc: document })
+    expect(r).toEqual(['meta-pixel'])
+    expect(document.getElementById('bnr-meta-pixel').textContent).toContain("'init','1195574716351683'")
+  })
+})

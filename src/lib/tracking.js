@@ -4,7 +4,18 @@ export function track(evento, params = {}) {
   if (typeof window === 'undefined') return
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event: evento, ...params })
+  pixel(evento)
 }
+
+// eventos do site -> Pixel da Meta (só dispara se o Pixel já carregou, ou seja, com consentimento)
+function pixel(evento) {
+  if (typeof window.fbq !== 'function') return
+  if (evento === 'page_view') window.fbq('track', 'PageView')
+  else if (evento === 'reserva_iniciada') window.fbq('track', 'Lead', { content_name: 'reserva' })
+  else if (evento === 'seletor_concluido') window.fbq('track', 'Lead', { content_name: 'seletor' })
+}
+
+const ID_PIXEL = /^\d{1,20}$/
 
 export function lerConsentimento(storage) {
   try {
@@ -35,7 +46,7 @@ function injetar(doc, id, src, inline) {
 export function carregarTerceiros({ pixelId, ga4Id, consentimento, doc }) {
   const carregados = []
   if (consentimento !== 'aceito' || !doc) return carregados
-  if (pixelId) {
+  if (pixelId && ID_PIXEL.test(String(pixelId))) {
     injetar(
       doc,
       'bnr-meta-pixel',

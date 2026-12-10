@@ -4,3 +4,6 @@ dist/
 .env
 .env.local
 coverage/
+
+# credenciais da Marketing API do Meta (nunca commitar)
+.env.meta

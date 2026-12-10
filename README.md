@@ -35,6 +35,17 @@ npm run build        # gera dist/ (HTML pré-renderizado, sitemap, robots, 404)
 
 Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. Os scripts só carregam depois que o visitante aceita os cookies. Eventos: `page_view`, `reserva_iniciada`, `seletor_concluido`.
 
+O Pixel da Meta recebe `PageView` (a cada rota), `Lead` em `reserva_iniciada` (`content_name: reserva`) e `Lead` em `seletor_concluido` (`content_name: seletor`). O ID do Pixel é numérico; qualquer outro valor é ignorado.
+
+### Relatórios do Meta Ads (Marketing API, somente leitura)
+
+Crie o arquivo `.env.meta` na raiz (já está no `.gitignore`) com `META_ACCESS_TOKEN` (token de usuário do sistema com `ads_read`) e `META_AD_ACCOUNT_ID` (`act_...`). Depois:
+
+```bash
+node scripts/meta-ads.mjs pixels
+node scripts/meta-ads.mjs relatorio last_30d campaign
+```
+
 ## Documentação
 
 - [`docs/ux/plano-ux-ui-batalha-no-rancho.md`](docs/ux/plano-ux-ui-batalha-no-rancho.md): plano de UX/UI e auditoria.
