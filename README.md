@@ -39,3 +39,13 @@ Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. Os sc
 
 - [`docs/ux/plano-ux-ui-batalha-no-rancho.md`](docs/ux/plano-ux-ui-batalha-no-rancho.md): plano de UX/UI e auditoria.
 - [`docs/specs/site-vue-github-pages.md`](docs/specs/site-vue-github-pages.md): spec de implementação.
+
+## Fotos e vídeos
+
+As imagens do site são geradas a partir das originais (que ficam fora do repositório) por `scripts/otimizar-midia.py`. Ele cria os WebP em `public/img`, os vídeos leves em `public/media` e o manifesto `src/data/fotos.js` (com o texto `alt` de cada foto). Para trocar ou incluir uma foto, edite a lista `FOTOS` do script e rode:
+
+```bash
+FFMPEG=/caminho/do/ffmpeg python3 scripts/otimizar-midia.py
+```
+
+Depois associe a foto às telas (artigos: `src/data/capas.js`). Os testes bloqueiam foto sem `alt`, foto fora do orçamento de peso e imagens marcadas como proibidas no script.
