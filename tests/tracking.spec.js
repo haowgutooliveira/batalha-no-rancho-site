@@ -87,6 +87,25 @@ describe('Meta Pixel: eventos', () => {
     document.head.innerHTML = ''
     const r = carregarTerceiros({ pixelId: '1195574716351683', consentimento: 'aceito', doc: document })
     expect(r).toEqual(['meta-pixel'])
-    expect(document.getElementById('bnr-meta-pixel').textContent).toContain("'init','1195574716351683'")
+    const inline = document.getElementById('bnr-meta-pixel')
+    expect(inline.textContent).toContain("'init','1195574716351683'")
+    expect(inline.getAttribute('src')).toBeNull() // script com src ignora o código inline
+  })
+  it('CF-01 o fbevents.js vem em um script separado, depois do init', () => {
+    document.head.innerHTML = ''
+    carregarTerceiros({ pixelId: '1195574716351683', consentimento: 'aceito', doc: document })
+    const scripts = [...document.head.querySelectorAll('script')]
+    const lib = scripts.find((x) => (x.getAttribute('src') || '').includes('connect.facebook.net/en_US/fbevents.js'))
+    expect(lib).toBeTruthy()
+    expect(lib.textContent).toBe('')
+    expect(scripts.indexOf(document.getElementById('bnr-meta-pixel'))).toBeLessThan(scripts.indexOf(lib))
+  })
+  it('CF-01 executar o script inline cria window.fbq e enfileira init e PageView', () => {
+    document.head.innerHTML = ''
+    window.fbq = undefined
+    carregarTerceiros({ pixelId: '1195574716351683', consentimento: 'aceito', doc: document })
+    new Function(document.getElementById('bnr-meta-pixel').textContent)()
+    expect(typeof window.fbq).toBe('function')
+    expect([...window.fbq.queue].map((a) => [...a])).toEqual([['init', '1195574716351683'], ['track', 'PageView']])
   })
 })
