@@ -6,13 +6,13 @@ import { lerOrigem, normalizarOrigem } from '../lib/origem.js'
 import { proximoJogo } from '../lib/datas.js'
 import { negocio, fmtReais, valorGrupo } from '../data/negocio.js'
 import { feriados, diasFechados } from '../data/feriados.js'
-import { video } from '../data/midia.js'
 import { depoimentos } from '../data/depoimentos.js'
 import ReserveButton from '../components/base/ReserveButton.vue'
 import ProofBar from '../components/base/ProofBar.vue'
 import PriceTable from '../components/base/PriceTable.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
-import VideoFacade from '../components/base/VideoFacade.vue'
+import BasePhoto from '../components/base/BasePhoto.vue'
+import BaseVideo from '../components/base/BaseVideo.vue'
 import logo from '../assets/icone-horizontal.svg'
 
 const route = useRoute()
@@ -51,7 +51,9 @@ const versoes = {
     botao: 'Reservar o horário da família',
   },
 }
-const v = computed(() => versoes[origem.value || origemRota.value || 'base'])
+const chave = computed(() => origem.value || origemRota.value || 'base')
+const v = computed(() => versoes[chave.value])
+const fotoTopo = computed(() => ({ casal: 'jogo-casal', turma: 'jogo-turma', familia: 'jogo-familia' })[chave.value] || 'topo-time')
 
 const prova = [
   'R$ 90 por pessoa · tudo incluso para jogar',
@@ -94,24 +96,31 @@ useSeo({
       </div>
     </header>
 
-    <section class="secao secao--verde hero" data-bloco="topo">
-      <div class="container">
-        <p class="eyebrow">{{ v.etiqueta }}</p>
-        <h1>{{ v.h1 }}</h1>
-        <p class="lead">{{ v.sub }}</p>
-        <div class="hero__acoes">
-          <ReserveButton local="topo" :label="v.botao" block />
+    <section class="secao secao--verde hero hero--foto" data-bloco="topo">
+      <div class="container hero__grade">
+        <div>
+          <p class="eyebrow">{{ v.etiqueta }}</p>
+          <h1>{{ v.h1 }}</h1>
+          <p class="lead">{{ v.sub }}</p>
+          <div class="hero__acoes">
+            <ReserveButton local="topo" :label="v.botao" block />
+          </div>
+          <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
+          <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
+          <ProofBar :itens="prova" />
         </div>
-        <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
-        <p v-if="(origem || origemRota) === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
-        <ProofBar :itens="prova" />
+        <div class="moldura moldura--4x3 moldura--hero">
+          <BasePhoto :id="fotoTopo" eager sizes="(min-width: 900px) 45vw, 100vw" />
+          <BaseVideo v-if="chave === 'base'" id="loop-campo" modo="loop" />
+        </div>
       </div>
     </section>
 
-    <section v-if="video" class="secao" data-bloco="video">
+    <section class="secao" data-bloco="video">
       <div class="container">
-        <h2>Veja como é por dentro</h2>
-        <VideoFacade :youtube-id="video.youtubeId" :titulo="video.titulo" />
+        <h2>Veja de dentro do jogo</h2>
+        <p class="lead">Imagens reais do campo, gravadas por quem jogou.</p>
+        <BaseVideo id="pov-jogo" />
       </div>
     </section>
 
@@ -119,10 +128,10 @@ useSeo({
       <div class="container texto">
         <h2>Do portão ao fim do jogo, sem mistério</h2>
         <ol class="passos">
-          <li><strong>Chegada.</strong> Fica na Av. Pedro Paulo, 7997, no caminho do Horto Florestal. Estacionamento e entrada no Rancho: sem cobrança à parte.</li>
-          <li><strong>Equipamento.</strong> Você recebe máscara, colete, marcador e macacão, tudo incluso.</li>
-          <li><strong>Times.</strong> Vocês se dividem em duas equipes, 5 contra 5, e recebem a missão do jogo.</li>
-          <li><strong>Batalha.</strong> Cada pessoa joga com 100 bolinhas. O jogo dura cerca de 30 minutos, e se não houver outro jogo na sequência o tempo é livre até acabarem as bolinhas de todos. Tudo dentro da mata de araucárias da Fazenda Rancho Santo Antônio.</li>
+          <li><strong>Chegada.</strong> Fica na Av. Pedro Paulo, 7997, no caminho do Horto Florestal. Estacionamento e entrada no Rancho: sem cobrança à parte.<div class="passo__foto"><BasePhoto id="passo-chegada" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
+          <li><strong>Equipamento.</strong> Você recebe máscara, colete, marcador e macacão, tudo incluso.<div class="passo__foto"><BasePhoto id="equipamento" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
+          <li><strong>Times.</strong> Vocês se dividem em duas equipes, 5 contra 5, e recebem a missão do jogo.<div class="passo__foto"><BasePhoto id="passo-times" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
+          <li><strong>Batalha.</strong> Cada pessoa joga com 100 bolinhas. O jogo dura cerca de 30 minutos, e se não houver outro jogo na sequência o tempo é livre até acabarem as bolinhas de todos. Tudo dentro da mata de araucárias da Fazenda Rancho Santo Antônio.<div class="passo__foto"><BasePhoto id="passo-batalha" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
         </ol>
         <p><strong>Quando e quantos:</strong> abrimos aos <strong>sábados, domingos e feriados, das 9h às 17h</strong>. Cada jogo reúne <strong>de 2 a 10 pessoas</strong>, e temos <strong>até 8 jogos por dia</strong>. Se o seu grupo for pequeno, a equipe pode propor jogar junto com outro grupo, mas só acontece se todos aceitarem.</p>
       </div>
@@ -132,9 +141,14 @@ useSeo({
       <div class="container">
         <h2>Sem surpresa na conta</h2>
         <p class="lead">Um preço por pessoa. Tudo o que você precisa para jogar já está nele.</p>
-        <PriceTable />
-        <p>Sem pacote nem taxa extra. A única coisa que você paga a mais é a recarga, se quiser continuar jogando.</p>
-        <ReserveButton local="meio" />
+        <div class="dividido">
+          <div>
+            <PriceTable />
+            <p>Sem pacote nem taxa extra. A única coisa que você paga a mais é a recarga, se quiser continuar jogando.</p>
+            <ReserveButton local="meio" />
+          </div>
+          <div class="moldura moldura--4x3"><BasePhoto id="conta" sizes="(min-width: 900px) 40vw, 100vw" /></div>
+        </div>
       </div>
     </section>
 

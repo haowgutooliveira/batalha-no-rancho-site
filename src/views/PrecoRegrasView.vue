@@ -3,6 +3,7 @@ import { negocio } from '../data/negocio.js'
 import { useSeo } from '../composables/useSeo.js'
 import PriceTable from '../components/base/PriceTable.vue'
 import ReserveButton from '../components/base/ReserveButton.vue'
+import BasePhoto from '../components/base/BasePhoto.vue'
 
 useSeo({
   titulo: 'Preço e regras do paintball | Batalha no Rancho',
@@ -16,6 +17,7 @@ useSeo({
     <div class="container texto">
       <h1>Preço e regras</h1>
       <p class="lead">Tudo o que costuma ser perguntado antes de reservar, em um lugar só.</p>
+      <div class="moldura moldura--wide"><BasePhoto id="equipamento" eager sizes="(min-width: 760px) 720px, 100vw" /></div>
       <h2 id="preco">Preço</h2>
       <PriceTable />
       <h2 id="idade">Idade mínima</h2>
