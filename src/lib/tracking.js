@@ -47,12 +47,14 @@ export function carregarTerceiros({ pixelId, ga4Id, consentimento, doc }) {
   const carregados = []
   if (consentimento !== 'aceito' || !doc) return carregados
   if (pixelId && ID_PIXEL.test(String(pixelId))) {
+    // um <script> com src ignora o código inline: o init vai num script e a biblioteca em outro
     injetar(
       doc,
       'bnr-meta-pixel',
-      'https://connect.facebook.net/en_US/fbevents.js',
-      `window.fbq=window.fbq||function(){(window.fbq.q=window.fbq.q||[]).push(arguments)};window.fbq('init','${pixelId}');window.fbq('track','PageView');`,
+      null,
+      `if(!window.fbq){var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}window.fbq('init','${pixelId}');window.fbq('track','PageView');`,
     )
+    injetar(doc, 'bnr-meta-pixel-lib', 'https://connect.facebook.net/en_US/fbevents.js')
     carregados.push('meta-pixel')
   }
   if (ga4Id) {
