@@ -13,6 +13,7 @@ export function schemaNegocio() {
     description: 'Paintball em time na mata de araucárias, em Campos do Jordão.',
     url: urlDe('/'),
     telephone: `+${negocio.whatsapp}`,
+    sameAs: [negocio.instagram],
     priceRange: `R$ ${negocio.preco} por pessoa`,
     address: {
       '@type': 'PostalAddress',

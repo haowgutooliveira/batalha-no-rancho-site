@@ -22,7 +22,10 @@ import { negocio } from '../data/negocio.js'
       <div>
         <h2>Contato</h2>
         <p>WhatsApp: {{ negocio.whatsappTexto }}</p>
-        <ul><li><RouterLink to="/privacidade">Privacidade</RouterLink></li></ul>
+        <ul>
+          <li><a :href="negocio.instagram" target="_blank" rel="noopener">Instagram @batalha_no_rancho</a></li>
+          <li><RouterLink to="/privacidade">Privacidade</RouterLink></li>
+        </ul>
       </div>
     </div>
   </footer>

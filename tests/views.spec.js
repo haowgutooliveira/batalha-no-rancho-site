@@ -165,3 +165,18 @@ describe('Páginas institucionais', () => {
     }
   })
 })
+
+describe('Instagram', () => {
+  const href = 'https://www.instagram.com/batalha_no_rancho/'
+  it('a landing tem link para o Instagram com rel=noopener', async () => {
+    const { w } = await ir('/reservar')
+    const a = w.findAll('a').find((x) => x.attributes('href') === href)
+    expect(a?.attributes('rel')).toBe('noopener')
+  })
+  it('o rodapé do site (todas as outras páginas) tem link para o Instagram com rel=noopener', async () => {
+    const { default: SiteFooter } = await import('../src/components/SiteFooter.vue')
+    const w = mount(SiteFooter, { global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } })
+    const a = w.findAll('a').find((x) => x.attributes('href') === href)
+    expect(a?.attributes('rel')).toBe('noopener')
+  })
+})

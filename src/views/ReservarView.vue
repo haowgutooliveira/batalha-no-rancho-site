@@ -202,7 +202,7 @@ useSeo({
     <footer class="rodape-lp">
       <div class="container">
         <p>Batalha no Rancho · {{ negocio.endereco.fazenda }} · {{ negocio.endereco.cidade }}</p>
-        <p><RouterLink to="/privacidade">Privacidade</RouterLink></p>
+        <p><a :href="negocio.instagram" target="_blank" rel="noopener">Instagram @batalha_no_rancho</a> · <RouterLink to="/privacidade">Privacidade</RouterLink></p>
       </div>
     </footer>
   </div>
