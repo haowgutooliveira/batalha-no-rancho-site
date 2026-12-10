@@ -64,9 +64,9 @@ describe('Landing /reservar', () => {
     const botoes = w.findAll('button').filter((b) => /Reservar/.test(b.text()))
     expect(botoes.length).toBeGreaterThanOrEqual(3)
   })
-  it('CI-10 sem vídeo e sem depoimentos, esses blocos não aparecem', async () => {
+  it('CI-10 sem depoimentos cadastrados, o bloco de depoimentos não aparece (o vídeo agora é real)', async () => {
     const { w } = await ir('/reservar')
-    expect(w.find('[data-bloco="video"]').exists()).toBe(false)
+    expect(w.find('[data-bloco="video"]').exists()).toBe(true)
     expect(w.find('[data-bloco="depoimentos"]').exists()).toBe(false)
   })
   it('CF-10 não publica marcadores internos nem promessas indevidas', async () => {

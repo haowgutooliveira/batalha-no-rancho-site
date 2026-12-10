@@ -5,6 +5,8 @@ import { buscarPost, posts } from '../content/index.js'
 import { nomePilar } from '../data/pilares.js'
 import { useSeo, urlDe } from '../composables/useSeo.js'
 import BatalhaCard from '../components/base/BatalhaCard.vue'
+import BasePhoto from '../components/base/BasePhoto.vue'
+import { capas } from '../data/capas.js'
 import NotFoundView from './NotFoundView.vue'
 
 const route = useRoute()
@@ -92,6 +94,8 @@ function aoClicar(e) {
       <p class="crumb"><RouterLink to="/blog">Blog</RouterLink> · {{ nomePilar(post.pilar) }}</p>
       <h1>{{ post.titulo }}</h1>
       <p class="meta">Atualizado em {{ fmt(post.data) }} · {{ post.leitura }} min de leitura</p>
+
+      <div class="moldura moldura--wide artigo__capa"><BasePhoto :id="capas[post.slug]" eager sizes="(min-width: 760px) 720px, 100vw" /></div>
 
       <details v-if="post.secoes.length" class="sumario">
         <summary>Neste artigo</summary>

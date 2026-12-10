@@ -1,6 +1,7 @@
 <script setup>
 import { negocio } from '../data/negocio.js'
 import { useSeo } from '../composables/useSeo.js'
+import BasePhoto from '../components/base/BasePhoto.vue'
 
 useSeo({
   titulo: 'Como chegar ao Batalha no Rancho, em Campos do Jordão',
@@ -14,6 +15,7 @@ useSeo({
     <div class="container texto">
       <h1>Como chegar</h1>
       <p class="lead">{{ negocio.endereco.linha }}, {{ negocio.endereco.cidade }}.</p>
+      <div class="moldura moldura--wide"><BasePhoto id="chegar" eager sizes="(min-width: 760px) 720px, 100vw" /></div>
       <p>O Batalha fica na {{ negocio.endereco.fazenda }}, no caminho do Horto Florestal. O estacionamento não é cobrado, e não há cobrança de entrada no Rancho.</p>
       <div class="hero__acoes">
         <a class="btn btn--primario" :href="negocio.mapas.google" rel="noopener" target="_blank">Abrir no Google Maps</a>
