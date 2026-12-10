@@ -23,7 +23,7 @@ beforeEach(() => {
 })
 
 describe('Mídia nas telas', () => {
-  it('CF-04 Home: foto de topo prioritária, fotos nos 3 cartões de jogo e no preço', async () => {
+  it('CF-04 Home: foto de topo prioritária, fotos nos 3 cartões de jogo e no que está incluso', async () => {
     const { w } = await ir('/')
     const topo = w.find('.hero img')
     expect(topo.attributes('src')).toContain('/topo-time-')
@@ -77,7 +77,7 @@ describe('Mídia nas telas', () => {
     expect(chegar.w.find('iframe[src*="google.com/maps"]').exists()).toBe(true)
     expect(chegar.w.find('iframe').attributes('title')).toMatch(/Mapa/)
     expect(chegar.w.findAll('a').some((a) => /waze\.com/.test(a.attributes('href') || ''))).toBe(true)
-    const preco = await ir('/preco-e-regras')
+    const preco = await ir('/incluso-e-regras')
     expect(temFoto(preco.w, 'equipamento')).toBe(true)
   })
   it('CF-07 Blog: cada cartão tem capa e o link do artigo', async () => {
@@ -96,7 +96,7 @@ describe('Mídia nas telas', () => {
     expect(capa.attributes('fetchpriority')).toBe('high')
   })
   it('CI-01 toda imagem renderizada nas telas tem atributo alt (decorativa = vazio)', async () => {
-    for (const rota of ['/', '/reservar', '/sobre', '/como-chegar', '/preco-e-regras', '/blog', '/blog/roteiro-campos-do-jordao']) {
+    for (const rota of ['/', '/reservar', '/sobre', '/como-chegar', '/incluso-e-regras', '/blog', '/blog/roteiro-campos-do-jordao']) {
       const { w } = await ir(rota)
       for (const i of w.findAll('img')) expect(i.attributes('alt'), `${rota} ${i.attributes('src')}`).toBeDefined()
     }

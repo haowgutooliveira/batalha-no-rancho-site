@@ -14,7 +14,6 @@ export function schemaNegocio() {
     url: urlDe('/'),
     telephone: `+${negocio.whatsapp}`,
     sameAs: [negocio.instagram],
-    priceRange: `R$ ${negocio.preco} por pessoa`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Av. Pedro Paulo, 7997',

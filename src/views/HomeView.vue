@@ -15,7 +15,7 @@ import { RouterLink } from 'vue-router'
 
 useSeo({
   titulo: 'Batalha no Rancho: paintball em Campos do Jordão',
-  descricao: 'Paintball em time na mata de araucárias, em Campos do Jordão. R$ 90 por pessoa com tudo incluso. Sábados, domingos e feriados, das 9h às 17h.',
+  descricao: 'Paintball em time na mata de araucárias, em Campos do Jordão. Tudo incluso para jogar, com equipamento de proteção. Sábados, domingos e feriados, das 9h às 17h.',
   caminho: '/',
   jsonld: [schemaNegocio()],
 })
@@ -37,7 +37,7 @@ onMounted(() => {
         <div>
           <p class="etiqueta">Campos do Jordão · Caminho do Horto Florestal</p>
           <h1>Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
-          <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. R$ 90 por pessoa, com tudo incluso para jogar.</p>
+          <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
           <div class="hero__acoes"><ReserveButton local="topo" /></div>
           <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
         </div>
@@ -75,13 +75,16 @@ onMounted(() => {
       </div>
     </section>
 
-    <section class="secao--clara" aria-labelledby="preco-titulo">
+    <section class="secao--clara" aria-labelledby="incluso-titulo">
       <div class="preco-painel">
         <div>
-          <h2 id="preco-titulo">Quanto custa e o que está incluso</h2>
+          <h2 id="incluso-titulo">O que está incluso no jogo</h2>
           <p class="preco-painel__marca">Batalha no Rancho · Campos do Jordão</p>
-          <p class="preco-grande"><strong>R$ {{ negocio.preco }}</strong><span>por pessoa, tudo incluso para jogar</span></p>
+          <p class="preco-grande"><strong>Tudo incluso</strong><span>equipamento de proteção para jogar com tranquilidade</span></p>
           <ul class="pilulas" aria-label="Está incluso"><li v-for="i in negocio.inclui" :key="i">{{ i }}</li></ul>
+          <ul class="pontos">
+            <li v-for="b in negocio.beneficios.slice(1, 4)" :key="b.item"><span><strong>{{ b.item }}:</strong> {{ b.texto }}</span></li>
+          </ul>
           <ul class="pontos">
             <li>Aberto aos {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
             <li>Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores</li>
@@ -89,12 +92,12 @@ onMounted(() => {
           </ul>
           <div class="preco-painel__acoes">
             <ReserveButton local="meio" variant="escuro" />
-            <RouterLink class="link-forte" to="/preco-e-regras">Ver preço e regras completos</RouterLink>
+            <RouterLink class="link-forte" to="/incluso-e-regras">Ver o que está incluso e as regras</RouterLink>
           </div>
         </div>
         <div class="preco-painel__foto">
           <div class="moldura"><BasePhoto id="equipamento" sizes="(min-width: 900px) 40vw, 100vw" /></div>
-          <BasePolaroid id="jogo-familia" legenda="máscara, colete, macacão" decorativa sizes="(min-width: 900px) 18vw, 40vw" />
+          <BasePolaroid id="jogo-familia" legenda="máscara, colete e macacão" decorativa sizes="(min-width: 900px) 18vw, 40vw" />
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import { beforeEach } from 'vitest'
 import BaseButton from '../src/components/base/BaseButton.vue'
 import ReserveButton from '../src/components/base/ReserveButton.vue'
 import BaseDetails from '../src/components/base/BaseDetails.vue'
-import PriceTable from '../src/components/base/PriceTable.vue'
+import IncludedList from '../src/components/base/IncludedList.vue'
 import ProofBar from '../src/components/base/ProofBar.vue'
 import BaseAlert from '../src/components/base/BaseAlert.vue'
 import SkipLink from '../src/components/base/SkipLink.vue'
@@ -56,25 +56,31 @@ describe('ReserveButton', () => {
 
 describe('BaseDetails', () => {
   it('CF-08 usa <details>/<summary> nativo', () => {
-    const w = mount(BaseDetails, { props: { titulo: 'Qual o valor?' }, slots: { default: 'R$ 90' } })
+    const w = mount(BaseDetails, { props: { titulo: 'Qual o valor?' }, slots: { default: 'Resposta' } })
     expect(w.find('details summary').text()).toBe('Qual o valor?')
-    expect(w.text()).toContain('R$ 90')
+    expect(w.text()).toContain('Resposta')
   })
 })
 
-describe('PriceTable', () => {
-  it('CF-08 mostra preço, itens, recarga opcional e exemplos 2/4/8', () => {
-    const t = mount(PriceTable).text()
-    expect(t).toContain('R$ 90')
-    expect(t).toContain('macacão')
-    expect(t).toContain('R$ 30')
-    expect(t).toContain('R$ 180')
-    expect(t).toContain('R$ 360')
-    expect(t).toContain('R$ 720')
-    expect(t).toMatch(/sem pacote/i)
+describe('IncludedList', () => {
+  it('CF-02 mostra cada item incluso com seu benefício e a segurança, sem nenhum valor', () => {
+    const t = mount(IncludedList).text()
+    for (const i of ['bolinhas', 'máscara', 'colete', 'marcador', 'macacão']) expect(t).toContain(i)
+    expect(t).toMatch(/proteg/i)
+    expect(t).not.toContain('R$')
   })
-  it('CF-08 usa <th> para os cabeçalhos', () => {
-    expect(mount(PriceTable).findAll('th').length).toBeGreaterThan(0)
+  it('CF-02 recarga aparece como cobrada à parte, sem valor', () => {
+    const t = mount(IncludedList).text()
+    expect(t).toMatch(/recarga/i)
+    expect(t).toMatch(/cobrada à parte/i)
+  })
+  it('CI-01 não diz que o tempo fica livre ou aberto', () => {
+    const t = mount(IncludedList).text()
+    expect(t).not.toMatch(/livre|tempo aberto|sem outro jogo/i)
+    expect(t).toMatch(/30 minutos/)
+  })
+  it('CF-02 usa <th> para os cabeçalhos', () => {
+    expect(mount(IncludedList).findAll('th').length).toBeGreaterThan(0)
   })
 })
 
@@ -141,7 +147,8 @@ describe('VideoFacade', () => {
 describe('BatalhaCard', () => {
   it('CF-08 usa a fonte única de dados', () => {
     const t = mount(BatalhaCard).text()
-    expect(t).toContain('R$ 90')
+    expect(t).not.toContain('R$')
+    expect(t).toMatch(/tudo incluso/i)
     expect(t).toContain('9h às 17h')
     expect(t).toContain('8 anos')
     expect(t).toMatch(/Reservar pelo WhatsApp/)
@@ -166,6 +173,10 @@ describe('BasePolaroid', () => {
     const w = mount(BasePolaroid, { props: { id: 'selfie-time', decorativa: true } })
     expect(w.find('img').attributes('alt')).toBe('')
     expect(w.find('figcaption').exists()).toBe(false)
+  })
+  it('CF-09 marca a foto com o id para o CSS manter a cabeça enquadrada nas fotos verticais', () => {
+    const w = mount(BasePolaroid, { props: { id: 'jogo-familia', decorativa: true } })
+    expect(w.find('img').attributes('data-foto')).toBe('jogo-familia')
   })
   it('CI-09 foto inexistente no manifesto não quebra: mostra o espaço vazio', () => {
     const w = mount(BasePolaroid, { props: { id: 'nao-existe' } })

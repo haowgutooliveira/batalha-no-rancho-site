@@ -1,18 +1,18 @@
 <script setup>
-import { negocio, fmtReais } from '../data/negocio.js'
+import { negocio } from '../data/negocio.js'
 import { useSeo } from '../composables/useSeo.js'
-import PriceTable from '../components/base/PriceTable.vue'
+import IncludedList from '../components/base/IncludedList.vue'
 import ReserveButton from '../components/base/ReserveButton.vue'
 import BasePhoto from '../components/base/BasePhoto.vue'
 
 useSeo({
-  titulo: 'Preço e regras do paintball | Batalha no Rancho',
-  descricao: 'Quanto custa jogar paintball no Batalha no Rancho: R$ 90 por pessoa com tudo incluso, idade mínima, horários, lotação e como reservar.',
-  caminho: '/preco-e-regras',
+  titulo: 'O que está incluso e regras do paintball | Batalha no Rancho',
+  descricao: 'O que está incluso no paintball do Batalha no Rancho: máscara, colete, macacão, marcador e bolinhas, com idade mínima, horários, lotação e como reservar.',
+  caminho: '/incluso-e-regras',
 })
 
 const indice = [
-  ['#preco', 'Preço'],
+  ['#incluso', 'O que está incluso'],
   ['#idade', 'Idade mínima'],
   ['#horarios', 'Dias e horários'],
   ['#lotacao', 'Quantas pessoas por jogo'],
@@ -25,7 +25,7 @@ const indice = [
 <template>
   <div>
     <div class="container pagina-topo pagina-topo--dividido">
-      <h1>Preço e regras</h1>
+      <h1>O que está incluso e regras</h1>
       <p class="lead">Tudo o que costuma ser perguntado antes de reservar, em um lugar só.</p>
     </div>
 
@@ -35,12 +35,12 @@ const indice = [
       <a v-for="[href, nome] in indice" :key="href" :href="href">{{ nome }}</a>
     </nav>
 
-    <section id="preco" class="container preco-pagina" aria-labelledby="preco-titulo">
+    <section id="incluso" class="container preco-pagina" aria-labelledby="incluso-titulo">
       <div>
-        <h2 id="preco-titulo">Preço</h2>
-        <p class="preco-grande"><strong>{{ fmtReais(negocio.preco) }}</strong><span>por pessoa</span></p>
+        <h2 id="incluso-titulo">Incluso no jogo</h2>
+        <p class="preco-grande"><strong>Tudo incluso</strong><span>para jogar protegido e sem preocupação</span></p>
       </div>
-      <PriceTable sem-valor />
+      <IncludedList />
     </section>
 
     <section class="container" style="padding-bottom: clamp(56px, 8vw, 100px)" aria-label="Regras">

@@ -54,7 +54,7 @@ async function copiar() {
       <textarea v-if="manual" readonly rows="4" class="manual" :value="msg" @focus="$event.target.select()" />
 
       <h2>Enquanto isso</h2>
-      <p>Veja <RouterLink to="/preco-e-regras">preço e regras</RouterLink> e <RouterLink to="/como-chegar">como chegar</RouterLink>. O Rancho também tem tirolesa, cavalos e almoço caseiro: pergunte à equipe como combinar com o jogo.</p>
+      <p>Veja <RouterLink to="/incluso-e-regras">o que está incluso e as regras</RouterLink> e <RouterLink to="/como-chegar">como chegar</RouterLink>. O Rancho também tem tirolesa, cavalos e almoço caseiro: pergunte à equipe como combinar com o jogo.</p>
     </div>
   </section>
 </template>

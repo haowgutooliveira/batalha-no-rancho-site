@@ -5,7 +5,7 @@ import logo from '../assets/icone-horizontal.svg'
 
 const aberto = ref(false)
 const links = [
-  ['/preco-e-regras', 'Preço e regras'],
+  ['/incluso-e-regras', 'Incluso e regras'],
   ['/como-chegar', 'Como chegar'],
   ['/blog', 'Blog'],
   ['/sobre', 'Sobre'],
