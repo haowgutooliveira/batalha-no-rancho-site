@@ -21,7 +21,7 @@ npm run build        # gera dist/ (HTML pré-renderizado, sitemap, robots, 404)
 | Vídeo da landing | `src/data/midia.js` (vazio = bloco oculto) |
 | Depoimentos | `src/data/depoimentos.js` (vazio = bloco oculto) |
 | Novo post do blog | `src/content/blog/<slug>.md` com frontmatter (`titulo`, `seoTitulo`, `resumo`, `pilar`, `data`, `slug`) |
-| Vídeo dentro de um post | `<div class="video-embed" data-yt="ID_DO_YOUTUBE" data-titulo="Título"></div>` (carrega só no toque) |
+| Vídeo dentro de um post | Parágrafo só com `[Assista: Título (Canal)](https://www.youtube.com/watch?v=ID)`; vira o player do YouTube direto no artigo |
 | Cores e fontes | `src/assets/main.css` (variáveis em `:root`) |
 
 ## Publicação (GitHub Pages)
