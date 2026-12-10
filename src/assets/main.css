@@ -319,7 +319,11 @@ main:focus, main:focus-visible { outline: none; }
 .faq__corpo { padding: 0 0 1.2rem; color: var(--tinta-suave); max-width: 62ch; }
 
 /* cartão do Batalha (blog) */
-.bcard { background: var(--tinta); color: var(--papel); border-radius: var(--raio); padding: clamp(22px, 3vw, 32px); margin: 2.4rem 0; max-width: var(--leitura); }
+.bcard { background: var(--tinta); color: var(--papel); border-radius: var(--raio); margin: 2.4rem 0; max-width: var(--leitura); overflow: hidden; }
+.bcard__corpo { padding: clamp(22px, 3vw, 32px); }
+.bcard--foto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.bcard__foto { position: relative; min-height: 280px; }
+.bcard__foto .foto, .bcard__foto .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .bcard__etiqueta { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #aeb7a2; margin-bottom: .5rem; }
 .bcard__preco { font-size: 1.1rem; margin-bottom: .9rem; }
 .bcard__preco strong { font-weight: 800; font-size: 2.1rem; letter-spacing: -.03em; color: var(--amarelo); }
@@ -348,6 +352,11 @@ main:focus, main:focus-visible { outline: none; }
 .video__play { background: var(--verde); color: #fff; cursor: pointer; display: grid; place-content: center; gap: .6rem; text-align: center; font: 600 1rem var(--texto); padding: 1rem; }
 .video__play > span:first-child { font-size: 2.2rem; }
 .video__play:hover { background: var(--tinta); }
+.video-bloco { margin: 1.5rem 0; }
+.video-bloco .video { margin: 0 0 .4rem; }
+.video-bloco figcaption { font-size: .9rem; }
+.video-bloco figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.video__titulo { max-width: 34rem; }
 
 /* seletor de reserva */
 .seletor { border: 0; border-radius: var(--raio); padding: 0; width: min(100% - 1rem, 560px); max-height: calc(100dvh - 1rem); background: var(--papel); color: var(--tinta); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); overflow: auto; }
@@ -435,6 +444,13 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .crumb { font-size: .9rem; margin-bottom: 1rem; }
 .leia-tambem { margin: 2.4em 0 0; padding-top: 2em; border-top: 1px solid var(--areia-escura); }
 .leia-tambem h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+.leia-tambem__lista { display: grid; gap: .65rem; margin-top: 1rem; }
+.leia-tambem__item { display: flex; align-items: center; gap: 1rem; background: #fff; border-radius: var(--raio); padding: .6rem 1.1rem .6rem .6rem; text-decoration: none; color: var(--tinta); font-weight: 600; line-height: 1.35; box-shadow: 0 1px 0 var(--areia-escura); transition: box-shadow .2s; }
+.leia-tambem__item:hover { box-shadow: 0 14px 30px -18px rgba(29, 36, 24, .5); }
+.leia-tambem__capa { flex: none; width: 84px; height: 64px; border-radius: var(--raio); overflow: hidden; display: block; }
+.leia-tambem__capa .foto, .leia-tambem__capa .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.leia-tambem__titulo { flex: 1; }
+.leia-tambem__seta { flex: none; color: var(--acao); font-size: 1.25rem; }
 
 /* páginas de texto */
 .texto { max-width: var(--leitura); }

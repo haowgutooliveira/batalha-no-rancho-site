@@ -112,7 +112,7 @@ function aoClicar(e) {
         <div class="artigo__corpo" v-html="partes[0]" />
         <template v-if="partes[1]">
           <p class="artigo__aviso">Neste dia, tem aventura</p>
-          <BatalhaCard local="blog" />
+          <BatalhaCard local="blog" foto="pais-filhos" />
           <div class="artigo__corpo" v-html="partes[1]" />
         </template>
 
@@ -120,9 +120,13 @@ function aoClicar(e) {
 
         <div class="leia-tambem">
           <h2>Leia também</h2>
-          <ul class="lista-simples">
-            <li v-for="p in relacionados" :key="p.slug"><RouterLink class="link-forte" :to="`/blog/${p.slug}`">{{ p.titulo }}</RouterLink></li>
-          </ul>
+          <div class="leia-tambem__lista">
+            <RouterLink v-for="p in relacionados" :key="p.slug" class="leia-tambem__item" :to="`/blog/${p.slug}`">
+              <span class="leia-tambem__capa"><BasePhoto :id="capas[p.slug]" decorativa sizes="84px" /></span>
+              <span class="leia-tambem__titulo">{{ p.titulo }}</span>
+              <span class="leia-tambem__seta" aria-hidden="true">→</span>
+            </RouterLink>
+          </div>
         </div>
       </div>
     </div>

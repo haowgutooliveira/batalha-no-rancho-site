@@ -49,6 +49,41 @@ describe('blog', () => {
     expect(html).toContain('data-yt="abc123"')
     expect(html).toContain('aria-label="Reproduzir vídeo: Veja o jogo"')
   })
+  it('CF-01 parágrafo só com link "Assista:" do YouTube vira o player do YouTube com o id e o título do vídeo', () => {
+    const { html } = renderMarkdown('[Assista: 6 lugares imperdíveis (Vamos Fugir Blog)](https://www.youtube.com/watch?v=LRbQ5T61uec)')
+    expect(html).toContain('<iframe src="https://www.youtube-nocookie.com/embed/LRbQ5T61uec')
+    expect(html).toContain('title="6 lugares imperdíveis (Vamos Fugir Blog)"')
+    expect(html).toContain('loading="lazy"')
+    expect(html).not.toContain('Assista:')
+  })
+  it('CF-02 mantém o link para abrir no YouTube numa legenda', () => {
+    const { html } = renderMarkdown('[Assista: Tarundu (Viajar em Família)](https://www.youtube.com/watch?v=eHjmluAQVno)')
+    expect(html).toMatch(/<a [^>]*href="https:\/\/www\.youtube\.com\/watch\?v=eHjmluAQVno"[^>]*rel="noopener"[^>]*>Abrir no YouTube<\/a>/)
+  })
+  it('CF-03 aceita youtu.be e parâmetros extras na URL', () => {
+    expect(renderMarkdown('[Assista: A](https://youtu.be/abc_DEF-123)').html).toContain('/embed/abc_DEF-123')
+    expect(renderMarkdown('[Assista: B](https://www.youtube.com/watch?v=xyz987&t=30s)').html).toContain('/embed/xyz987')
+  })
+  it('CF-04 os artigos do blog trocam todos os links "Assista:" pelo player direto', () => {
+    const arquivos = import.meta.glob('../src/content/blog/*.md', { query: '?raw', import: 'default', eager: true })
+    const posts = montarPosts(arquivos)
+    const players = posts.reduce((n, p) => n + (p.html.match(/<iframe /g) || []).length, 0)
+    expect(players).toBe(10)
+    for (const p of posts) {
+      expect(p.html).not.toContain('Assista:')
+    }
+  })
+  it('CI-01 link do YouTube no meio de um texto continua sendo link', () => {
+    const { html } = renderMarkdown('Veja [este vídeo](https://www.youtube.com/watch?v=abc123) depois.')
+    expect(html).not.toContain('<iframe')
+    expect(html).toContain('<a href="https://www.youtube.com/watch?v=abc123"')
+  })
+  it('CI-02 "Assista:" de outro domínio continua sendo link', () => {
+    const { html } = renderMarkdown('[Assista: Algo](https://exemplo.com/watch?v=abc123)')
+    expect(html).not.toContain('<iframe')
+    expect(html).toContain('href="https://exemplo.com/watch?v=abc123"')
+  })
+
   it('CF-13 links internos recebem a base do site e abertura no mesmo site', () => {
     const { html } = renderMarkdown('[Reservar](/reservar) e [fora](https://exemplo.com)')
     expect(html).toContain('href="/reservar"')

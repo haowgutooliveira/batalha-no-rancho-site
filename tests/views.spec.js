@@ -117,6 +117,31 @@ describe('Blog', () => {
     await w.findAll('.pilar-chip').find((c) => /Todos/.test(c.text())).trigger('click')
     expect(w.findAll('[data-testid="post-card"]').length).toBe(4)
   })
+  it('CF-15 o artigo mostra o player do YouTube direto, sem botão intermediário', async () => {
+    const { w } = await ir('/blog/roteiro-campos-do-jordao')
+    expect(w.findAll('.video__play').length).toBe(0)
+    const fs = w.findAll('iframe[src*="youtube-nocookie.com/embed/"]')
+    expect(fs.length).toBe(2)
+    expect(fs[0].attributes('title')).toBeTruthy()
+  })
+  it('CF-16 só o cartão do meio do artigo tem a foto do garoto; o do fim fica compacto', async () => {
+    const { w } = await ir('/blog/roteiro-campos-do-jordao')
+    const cartoes = w.findAll('.bcard')
+    expect(cartoes.length).toBe(2)
+    expect(cartoes[0].find('img[data-foto="pais-filhos"]').exists()).toBe(true)
+    expect(cartoes[1].find('img').exists()).toBe(false)
+  })
+  it('CF-17 "Leia também" mostra 3 artigos com a capa em miniatura, link e título', async () => {
+    const { w } = await ir('/blog/roteiro-campos-do-jordao')
+    const itens = w.findAll('.leia-tambem a')
+    expect(itens.length).toBe(3)
+    for (const a of itens) {
+      expect(a.attributes('href')).toMatch(/\/blog\//)
+      expect(a.find('img[data-foto^="capa-"]').exists()).toBe(true)
+      expect(a.find('img').attributes('alt')).toBe('')
+      expect(a.text().length).toBeGreaterThan(10)
+    }
+  })
   it('CF-13 o artigo tem H1, sumário, CTA no meio e no fim, e cartão do Batalha', async () => {
     const { w } = await ir('/blog/roteiro-campos-do-jordao')
     expect(w.findAll('h1').length).toBe(1)
@@ -129,9 +154,8 @@ describe('Blog', () => {
       expect(w.findAll('a').filter((a) => a.attributes('href') === '#').length).toBe(0)
     }
   })
-  it('CF-13 nenhum player de terceiros carrega sozinho e links externos usam rel=noopener', async () => {
+  it('CF-13 links externos do artigo usam rel=noopener', async () => {
     const { w } = await ir('/blog/roteiro-campos-do-jordao')
-    expect(w.findAll('iframe').length).toBe(0)
     const externos = w.findAll('a').filter((a) => /^https?:/.test(a.attributes('href') || ''))
     expect(externos.length).toBeGreaterThan(0)
     expect(externos.every((a) => a.attributes('rel') === 'noopener')).toBe(true)
