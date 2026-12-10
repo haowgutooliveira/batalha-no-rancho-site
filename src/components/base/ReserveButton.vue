@@ -9,6 +9,7 @@ const props = defineProps({
   label: { type: String, default: 'Reservar pelo WhatsApp' },
   variant: { type: String, default: 'primario' },
   block: { type: Boolean, default: false },
+  seta: { type: Boolean, default: true },
 })
 
 const { abrir } = useReserva()
@@ -22,5 +23,5 @@ function aoClicar() {
 </script>
 
 <template>
-  <BaseButton :variant="variant" :block="block" @click="aoClicar">{{ label }}</BaseButton>
+  <BaseButton :variant="variant" :block="block" :seta="seta" @click="aoClicar">{{ label }}</BaseButton>
 </template>

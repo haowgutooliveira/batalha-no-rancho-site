@@ -10,6 +10,7 @@ import { negocio } from '../data/negocio.js'
 import { feriados, diasFechados } from '../data/feriados.js'
 import BaseButton from './base/BaseButton.vue'
 import BaseAlert from './base/BaseAlert.vue'
+import BasePhoto from './base/BasePhoto.vue'
 
 const router = useRouter()
 const { aberto, fechar } = useReserva()
@@ -117,6 +118,7 @@ async function copiar() {
 
 <template>
   <dialog ref="dlg" class="seletor" aria-labelledby="seletor-titulo" @close="aoFechar">
+    <div class="seletor__capa" aria-hidden="true"><BasePhoto id="jogo-turma" decorativa sizes="560px" /></div>
     <form method="dialog" class="seletor__form" @submit.prevent>
       <header class="seletor__topo">
         <h2 id="seletor-titulo">Reservar pelo WhatsApp</h2>

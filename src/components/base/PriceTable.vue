@@ -1,5 +1,6 @@
 <script setup>
 import { negocio, valorGrupo, fmtReais } from '../../data/negocio.js'
+defineProps({ semValor: { type: Boolean, default: false } }) // esconde a linha "Valor" quando o preço já aparece em destaque ao lado
 const exemplos = [2, 4, 8]
 </script>
 
@@ -7,7 +8,7 @@ const exemplos = [2, 4, 8]
   <table class="price">
     <caption class="sr-only">Quanto custa e o que está incluso</caption>
     <tbody>
-      <tr><th scope="row">Valor</th><td><strong class="price__big">{{ fmtReais(negocio.preco) }}</strong> por pessoa</td></tr>
+      <tr v-if="!semValor"><th scope="row">Valor</th><td><strong class="price__big">{{ fmtReais(negocio.preco) }}</strong> por pessoa</td></tr>
       <tr><th scope="row">Está incluso</th><td>{{ negocio.inclui.join(', ') }}</td></tr>
       <tr><th scope="row">Duração</th><td>Cerca de {{ negocio.duracaoMin }} minutos. Se não houver outro jogo na sequência, o tempo é livre até acabarem as bolinhas de todos.</td></tr>
       <tr><th scope="row">Estacionamento e entrada</th><td>Sem cobrança</td></tr>

@@ -21,6 +21,7 @@ export const negocio = {
   whatsappTexto: '+55 12 99636-7882',
   instagram: 'https://www.instagram.com/batalha_no_rancho/',
   mapas: {
+    embed: 'https://www.google.com/maps?q=Av.+Pedro+Paulo+7997+Campos+do+Jord%C3%A3o&output=embed',
     google: 'https://www.google.com/maps/search/?api=1&query=Av.+Pedro+Paulo+7997+Campos+do+Jord%C3%A3o',
     waze: 'https://waze.com/ul?q=Av.%20Pedro%20Paulo%207997%20Campos%20do%20Jord%C3%A3o&navigate=yes',
   },

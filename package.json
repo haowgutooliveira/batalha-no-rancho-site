@@ -11,8 +11,10 @@
     "test:unit:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/alfa-slab-one": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "@unhead/vue": "^2.1.19",
     "markdown-it": "^15.0.3",
     "vue": "^3.5.47",

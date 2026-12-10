@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useSeo, schemaNegocio } from '../composables/useSeo.js'
 import { lerOrigem, normalizarOrigem } from '../lib/origem.js'
 import { proximoJogo } from '../lib/datas.js'
@@ -16,6 +16,13 @@ import BaseVideo from '../components/base/BaseVideo.vue'
 import logo from '../assets/icone-horizontal.svg'
 
 const route = useRoute()
+const router = useRouter()
+
+// volta para a página de onde a pessoa veio; se abriu a landing direto (anúncio), vai para a home
+function voltar() {
+  if (window.history.state?.back) router.back()
+  else router.push('/')
+}
 const origemRota = computed(() => normalizarOrigem(route.query.p))
 const origem = ref(origemRota.value)
 const proximo = ref(null)
@@ -89,32 +96,34 @@ useSeo({
 
 <template>
   <div>
-    <header class="topo">
-      <div class="container topo__linha">
-        <span class="marca"><img :src="logo" alt="Batalha no Rancho" width="130" height="43" /></span>
-        <p v-if="proximo" class="selo-dia" data-testid="proximo-jogo">Próximo jogo: {{ proximo.rotulo }}</p>
-      </div>
-    </header>
-
-    <section class="secao secao--verde hero hero--foto" data-bloco="topo">
-      <div class="container hero__grade">
-        <div>
-          <p class="eyebrow">{{ v.etiqueta }}</p>
-          <h1>{{ v.h1 }}</h1>
-          <p class="lead">{{ v.sub }}</p>
-          <div class="hero__acoes">
-            <ReserveButton local="topo" :label="v.botao" block />
+    <div class="lp-topo">
+      <section class="lp-hero" data-bloco="topo">
+        <div class="lp-hero__barra">
+          <div class="lp-hero__nav">
+            <button type="button" class="lp-voltar" @click="voltar"><span aria-hidden="true">←</span> Voltar</button>
+            <RouterLink to="/" class="marca" aria-label="Batalha no Rancho, voltar" @click.prevent="voltar"><img :src="logo" alt="" width="134" height="44" /></RouterLink>
           </div>
-          <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
-          <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
-          <ProofBar :itens="prova" />
+          <p v-if="proximo" class="selo-dia" data-testid="proximo-jogo">Próximo jogo: {{ proximo.rotulo }}</p>
         </div>
-        <div class="moldura moldura--4x3 moldura--hero">
-          <BasePhoto :id="fotoTopo" eager sizes="(min-width: 900px) 45vw, 100vw" />
-          <BaseVideo v-if="chave === 'base'" id="loop-campo" modo="loop" />
+        <div class="lp-hero__grade">
+          <div>
+            <p class="etiqueta">{{ v.etiqueta }}</p>
+            <h1>{{ v.h1 }}</h1>
+            <p class="lead">{{ v.sub }}</p>
+            <div class="hero__acoes">
+              <ReserveButton local="topo" :label="v.botao" />
+            </div>
+            <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
+            <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
+            <ProofBar :itens="prova" />
+          </div>
+          <div class="moldura moldura--hero">
+            <BasePhoto :id="fotoTopo" eager sizes="(min-width: 900px) 45vw, 100vw" />
+            <BaseVideo v-if="chave === 'base'" id="loop-campo" modo="loop" />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="secao" data-bloco="video">
       <div class="container">
@@ -155,7 +164,7 @@ useSeo({
     <section class="secao" data-bloco="diferenciais">
       <div class="container">
         <h2>Campos do Jordão vende paisagem. Aqui vocês jogam dentro dela.</h2>
-        <div class="cartoes cartoes--3">
+        <div class="cartoes cartoes--3 cartoes--cores">
           <div class="cartao"><h3>Um jogo, não uma foto.</h3><p>A maior parte das atrações da cidade pede que você olhe e fotografe. Aqui, a turma, o casal ou a família vira time e vive a história junta.</p></div>
           <div class="cartao"><h3>Mata de verdade.</h3><p>O campo fica dentro de uma fazenda de mais de 2 milhões de m², no meio das araucárias. As árvores são a cobertura do jogo.</p></div>
           <div class="cartao"><h3>Tudo no mesmo lugar.</h3><p>O Rancho tem tirolesa de 800 metros, cavalos, Zoom Bike Park e almoço caseiro. Pergunte à equipe como combinar com o jogo. Menos trânsito, menos fila, mais tempo para vocês.</p></div>
@@ -189,7 +198,7 @@ useSeo({
       </div>
     </section>
 
-    <section class="secao secao--verde" data-bloco="final">
+    <section class="secao secao--escura" data-bloco="final">
       <div class="container texto">
         <h2>Quem escolhe o horário primeiro, joga primeiro.</h2>
         <p class="lead">O fim de semana tem poucos horários. Reserve o seu agora. Até {{ negocio.jogosPorDia }} jogos por dia, de {{ negocio.pessoas.min }} a {{ negocio.pessoas.max }} pessoas por jogo.</p>
