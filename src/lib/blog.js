@@ -21,6 +21,12 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const facade = (_, id, titulo) =>
   `<div class="video"><button type="button" class="video__play" data-yt="${id}" data-titulo="${esc(titulo)}" aria-label="Reproduzir vídeo: ${esc(titulo)}"><span aria-hidden="true">▶</span><span class="video__titulo">${esc(titulo)}</span></button></div>`
 
+// Parágrafo só com "[Assista: título (canal)](link do YouTube)" vira o player do YouTube direto no artigo.
+// href e título já saem escapados do markdown-it.
+const VIDEO_YT = /<p><a href="(https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?(?:[^"]*?&amp;)?v=|youtu\.be\/)([\w-]+)[^"]*)"[^>]*>Assista:\s*([^<]+?)<\/a><\/p>/g
+const player = (_, href, id, titulo) =>
+  `<figure class="video-bloco"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${titulo}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="${href}" rel="noopener">Abrir no YouTube</a></figcaption></figure>`
+
 export const slugify = (t) =>
   t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -48,6 +54,7 @@ export function renderMarkdown(corpo) {
   })
   const html = md.renderer
     .render(tokens, md.options, {})
+    .replace(VIDEO_YT, player)
     .replace(/<div class="video-embed" data-yt="([\w-]+)" data-titulo="([^"]*)"><\/div>/g, facade)
   return { html, secoes }
 }

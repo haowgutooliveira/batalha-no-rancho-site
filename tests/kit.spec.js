@@ -153,6 +153,19 @@ describe('BatalhaCard', () => {
     expect(t).toContain('8 anos')
     expect(t).toMatch(/Reservar pelo WhatsApp/)
   })
+  it('CF-16 sem foto o cartão fica compacto, sem imagem', () => {
+    const w = mount(BatalhaCard)
+    expect(w.find('img').exists()).toBe(false)
+    expect(w.find('.bcard--foto').exists()).toBe(false)
+  })
+  it('CF-16 com foto mostra a imagem ao lado do texto, decorativa para leitores de tela', () => {
+    const w = mount(BatalhaCard, { props: { foto: 'pais-filhos' } })
+    expect(w.find('.bcard--foto').exists()).toBe(true)
+    const img = w.find('img[data-foto="pais-filhos"]')
+    expect(img.exists()).toBe(true)
+    expect(img.attributes('alt')).toBe('')
+    expect(w.text()).toMatch(/Reservar pelo WhatsApp/)
+  })
 })
 
 describe('StickyReserveBar', () => {
