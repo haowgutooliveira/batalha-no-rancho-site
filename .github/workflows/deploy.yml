@@ -31,6 +31,8 @@ jobs:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://haowgutooliveira.github.io' }}
           VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
           VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

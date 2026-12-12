@@ -175,6 +175,14 @@ describe('Páginas institucionais', () => {
       expect(w.findAll('h1').length).toBe(1)
     },
   )
+  it('CF-07 a política de privacidade cita nome e telefone, a finalidade da reserva e o Supabase', async () => {
+    const { w } = await ir('/privacidade')
+    expect(w.text()).toMatch(/nome/i)
+    expect(w.text()).toMatch(/telefone|WhatsApp/i)
+    expect(w.text()).toMatch(/reserva/i)
+    expect(w.text()).toMatch(/Supabase/)
+    expect(w.text()).not.toMatch(/não tem cadastro nem formulário|Nada do que você escolhe é guardado/)
+  })
   it('CF-04 /incluso-e-regras mostra o que está incluso, a idade mínima e nenhum valor', async () => {
     const { w } = await ir('/incluso-e-regras')
     expect(w.find('h1').text()).toMatch(/incluso e regras/i)

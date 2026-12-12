@@ -33,9 +33,17 @@ npm run build        # gera dist/ (HTML pré-renderizado, sitemap, robots, 404)
 
 ## Rastreio (opcional)
 
-Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. Os scripts só carregam depois que o visitante aceita os cookies. Eventos: `page_view`, `reserva_iniciada`, `seletor_concluido`.
+Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. O Google Tag Manager (GTM-PXCBVSC2, fixo no `index.html`) carrega em toda visita; o Pixel e o GA4 só carregam depois que o visitante aceita os cookies. Eventos: `page_view`, `reserva_iniciada`, `seletor_concluido`.
 
 O Pixel da Meta recebe `PageView` (a cada rota), `Lead` em `reserva_iniciada` (`content_name: reserva`) e `Lead` em `seletor_concluido` (`content_name: seletor`). O ID do Pixel é numérico; qualquer outro valor é ignorado.
+
+## Leads (Supabase)
+
+O seletor de reserva grava cada lead na tabela `public.leads` do Supabase **antes** de abrir o WhatsApp (se não gravar, o WhatsApp não abre). O esquema está em `supabase/migrations/`. A chave pública (anon) só consegue inserir; a leitura é pelo painel do Supabase (Table Editor).
+
+Defina as variáveis de repositório `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (Settings → Secrets and variables → Actions → Variables). Nunca coloque a chave `service_role` no site nem no repositório.
+
+**Ping semanal:** o plano gratuito pausa o projeto após 7 dias sem uso. O workflow `.github/workflows/supabase-ping.yml` chama a função `public.ping()` toda segunda e quinta (e pode ser disparado à mão em Actions). Se o GitHub desativar o agendamento por falta de commits (60 dias), reative na aba Actions.
 
 ### Relatórios do Meta Ads (Marketing API, somente leitura)
 

@@ -9,7 +9,7 @@ import { montarMensagem, montarUrl } from '../src/lib/whatsapp.js'
 async function montar() {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: '/', component: { template: '<div/>' } }, { path: '/obrigado', component: { template: '<div/>' } }],
+    routes: [{ path: '/', component: { template: '<div/>' } }, { path: '/obrigado', component: { template: '<div/>' } }, { path: '/privacidade', component: { template: '<div/>' } }],
   })
   router.push('/')
   await router.isReady()
@@ -22,6 +22,19 @@ async function montar() {
 const dias = (w) => w.findAll('input[name="dia"]')
 const pessoas = (w) => w.findAll('input[name="pessoas"]')
 const btnAbrir = (w) => w.findAll('button').find((b) => b.text() === 'Abrir WhatsApp')
+const campo = (w, nome) => w.find(`input[name="${nome}"]`)
+const preencherContato = async (w, { nome = 'Maria Silva', whatsapp = '(12) 99636-7882', aceite = true } = {}) => {
+  await campo(w, 'nome').setValue(nome)
+  await campo(w, 'whatsapp').setValue(whatsapp)
+  if (aceite) await campo(w, 'aceite').setValue(true)
+}
+const preencherTudo = async (w, idxPessoas = 2) => {
+  await escolher(w, dias, 0)
+  await escolher(w, pessoas, idxPessoas)
+  await preencherContato(w)
+}
+const abaFalsa = () => ({ location: { href: '' }, close: vi.fn(), opener: {} })
+const supabaseOk = () => vi.fn().mockResolvedValue({ ok: true, status: 201 })
 const escolher = async (w, grupo, idx) => {
   const el = grupo(w)[idx]
   await el.setValue(true)
@@ -31,11 +44,16 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-10T21:00:00'))
   window.dataLayer = []
-  window.open = vi.fn()
+  window.open = vi.fn(() => abaFalsa())
+  vi.stubEnv('VITE_SUPABASE_URL', 'https://abc.supabase.co')
+  vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon-teste')
+  vi.stubGlobal('fetch', supabaseOk())
   sessionStorage.clear()
   useReserva().fechar()
 })
 afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
   vi.useRealTimers()
   document.body.innerHTML = ''
 })
@@ -64,18 +82,53 @@ describe('ReservaSeletor', () => {
     const { w } = await montar()
     expect(btnAbrir(w).attributes('disabled')).toBeDefined()
   })
-  it('CF-09 fluxo completo: abre o WhatsApp com a mensagem esperada e vai para /obrigado', async () => {
+  it('CF-06 fluxo completo: abre a aba no clique, salva o lead e só então manda para o WhatsApp e /obrigado', async () => {
     const { w, router } = await montar()
+    const aba = abaFalsa()
+    window.open = vi.fn(() => aba)
     await escolher(w, dias, 0)
     await escolher(w, pessoas, 2) // 4 pessoas
     expect(w.text()).toContain('Dia: sáb, 12/12')
+    expect(btnAbrir(w).attributes('disabled')).toBeDefined() // falta contato
+    await preencherContato(w)
     expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
     await btnAbrir(w).trigger('click')
     await flushPromises()
     const msg = montarMensagem({ origem: null, dia: 'sáb, 12/12', pessoas: 4, temMenor: false, idades: '' })
-    expect(window.open).toHaveBeenCalledWith(montarUrl(msg), '_blank', 'noopener')
+    expect(window.open).toHaveBeenCalledWith('about:blank', '_blank')
+    expect(aba.opener).toBeNull()
+    expect(aba.location.href).toBe(montarUrl(msg))
     expect(router.currentRoute.value.path).toBe('/obrigado')
     expect(window.dataLayer).toContainEqual(expect.objectContaining({ event: 'seletor_concluido', pessoas: 4, tem_menor: false }))
+  })
+  it('CF-06 grava o lead no Supabase com contato, reserva, mensagem e consentimento antes do redirecionamento', async () => {
+    const f = supabaseOk()
+    vi.stubGlobal('fetch', f)
+    const aba = abaFalsa()
+    window.open = vi.fn(() => aba)
+    sessionStorage.setItem('bnr_origem', 'turma')
+    const { w } = await montar()
+    await preencherTudo(w)
+    f.mockImplementationOnce(async () => {
+      expect(aba.location.href).toBe('') // ainda não redirecionou
+      return { ok: true, status: 201 }
+    })
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    expect(f).toHaveBeenCalledTimes(1)
+    const [url, init] = f.mock.calls[0]
+    expect(url).toBe('https://abc.supabase.co/rest/v1/leads')
+    const lead = JSON.parse(init.body)
+    expect(lead).toMatchObject({ nome: 'Maria Silva', whatsapp: '12996367882', dia: '2026-12-12', pessoas: 4, tem_menor: false, origem: 'turma', pagina: '/' })
+    expect(lead.mensagem).toContain('anúncio da turma')
+    expect(new Date(lead.consentimento_em).getTime()).not.toBeNaN()
+  })
+  it('CF-05 mostra Nome, WhatsApp e o aceite obrigatório', async () => {
+    const { w } = await montar()
+    expect(campo(w, 'nome').exists()).toBe(true)
+    expect(campo(w, 'whatsapp').attributes('type')).toBe('tel')
+    expect(campo(w, 'aceite').attributes('type')).toBe('checkbox')
+    expect(w.text()).toMatch(/privacidade/i)
   })
   it('CF-09 a prévia mostra a mensagem que será enviada', async () => {
     const { w } = await montar()
@@ -84,15 +137,9 @@ describe('ReservaSeletor', () => {
     expect(w.find('[data-testid="previa"]').text()).toContain('dom, 13/12')
     expect(w.find('[data-testid="previa"]').text()).toContain('2 pessoas')
   })
-  it('CF-09 "Prefiro só abrir o WhatsApp" abre direto com a mensagem padrão', async () => {
+  it('CI-07 o atalho "Prefiro só abrir o WhatsApp" não existe mais', async () => {
     const { w } = await montar()
-    const link = w.findAll('button').find((b) => /Prefiro só abrir o WhatsApp/.test(b.text()))
-    await link.trigger('click')
-    expect(window.open).toHaveBeenCalledWith(
-      montarUrl(montarMensagem({ origem: null })),
-      '_blank',
-      'noopener',
-    )
+    expect(w.findAll('button').some((b) => /Prefiro só abrir/.test(b.text()))).toBe(false)
   })
   it('CF-09 a origem do anúncio (?p=) vai na mensagem', async () => {
     sessionStorage.setItem('bnr_origem', 'casal')
@@ -126,9 +173,13 @@ describe('ReservaSeletor', () => {
     expect(w.find('[role="alert"]').text()).toMatch(/idade/i)
     expect(btnAbrir(w).attributes('disabled')).toBeDefined()
     await w.find('input[name="idades"]').setValue('9 e 12')
+    await preencherContato(w)
     expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
+    const aba = abaFalsa()
+    window.open = vi.fn(() => aba)
     await btnAbrir(w).trigger('click')
-    expect(window.open.mock.calls[0][0]).toContain(encodeURIComponent('9 e 12'))
+    await flushPromises()
+    expect(aba.location.href).toContain(encodeURIComponent('9 e 12'))
   })
   it('CI-04 após abrir, oferece copiar a mensagem e mostra o número em texto', async () => {
     const { w } = await montar()
@@ -144,6 +195,103 @@ describe('ReservaSeletor', () => {
     await flushPromises()
     expect(w.find('[role="status"]').text()).toMatch(/selecione o texto/i)
     expect(w.find('textarea[readonly]').exists()).toBe(true)
+  })
+  it('CI-04 contato inválido mostra erro inline por campo e mantém o botão desabilitado', async () => {
+    const { w } = await montar()
+    await escolher(w, dias, 0)
+    await escolher(w, pessoas, 2)
+    await preencherContato(w, { nome: 'A', whatsapp: '99636-7882', aceite: false })
+    expect(w.find('[data-erro="nome"]').exists()).toBe(true)
+    expect(w.find('[data-erro="whatsapp"]').text()).toMatch(/DDD/)
+    expect(btnAbrir(w).attributes('disabled')).toBeDefined()
+    await campo(w, 'nome').setValue('Maria')
+    await campo(w, 'whatsapp').setValue('12996367882')
+    expect(btnAbrir(w).attributes('disabled')).toBeDefined() // falta o aceite
+    await campo(w, 'aceite').setValue(true)
+    expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
+  })
+  it('CF-06 enquanto salva o botão mostra "Salvando…" e fica desabilitado', async () => {
+    let liberar
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((res) => { liberar = res })))
+    const { w } = await montar()
+    await preencherTudo(w)
+    await btnAbrir(w).trigger('click')
+    const salvando = w.findAll('button').find((b) => /Salvando/.test(b.text()))
+    expect(salvando.attributes('disabled')).toBeDefined()
+    liberar({ ok: true, status: 201 })
+    await flushPromises()
+  })
+  it('CI-03 clique duplo ou simultâneo grava um único lead e abre uma única aba', async () => {
+    let liberar
+    const f = vi.fn(() => new Promise((res) => { liberar = res }))
+    vi.stubGlobal('fetch', f)
+    const { w } = await montar()
+    await preencherTudo(w)
+    const b = btnAbrir(w)
+    await b.trigger('click')
+    await b.trigger('click')
+    liberar({ ok: true, status: 201 })
+    await flushPromises()
+    expect(f).toHaveBeenCalledTimes(1)
+    expect(window.open).toHaveBeenCalledTimes(1)
+  })
+  it('CI-01 falha no Supabase: não abre o WhatsApp, fecha a aba, mostra erro com o telefone e preserva os campos', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }))
+    const aba = abaFalsa()
+    window.open = vi.fn(() => aba)
+    const { w, router } = await montar()
+    await preencherTudo(w)
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    expect(aba.location.href).toBe('')
+    expect(aba.close).toHaveBeenCalled()
+    expect(router.currentRoute.value.path).toBe('/')
+    expect(window.dataLayer.some((e) => e.event === 'seletor_concluido')).toBe(false)
+    expect(w.find('[role="alert"]').text()).toMatch(/não conseguimos salvar/i)
+    expect(w.find('[role="alert"]').text()).toContain('+55 12 99636-7882')
+    expect(campo(w, 'nome').element.value).toBe('Maria Silva')
+    expect(w.findAll('button').some((b) => /Tentar de novo/.test(b.text()))).toBe(true)
+  })
+  it('CI-01 "Tentar de novo" salva de novo e, dando certo, segue para o WhatsApp', async () => {
+    const f = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValue({ ok: true, status: 201 })
+    vi.stubGlobal('fetch', f)
+    const { w, router } = await montar()
+    await preencherTudo(w)
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    await w.findAll('button').find((b) => /Tentar de novo/.test(b.text())).trigger('click')
+    await flushPromises()
+    expect(f).toHaveBeenCalledTimes(2)
+    expect(router.currentRoute.value.path).toBe('/obrigado')
+  })
+  it('CI-05 popup bloqueado: salva, não navega e oferece o link do WhatsApp', async () => {
+    window.open = vi.fn(() => null)
+    const f = supabaseOk()
+    vi.stubGlobal('fetch', f)
+    const { w, router } = await montar()
+    await preencherTudo(w)
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    expect(f).toHaveBeenCalledTimes(1)
+    expect(router.currentRoute.value.path).toBe('/')
+    const link = w.find('a[data-testid="link-whatsapp"]')
+    expect(link.attributes('href')).toMatch(/^https:\/\/wa\.me\/5512996367882\?text=/)
+  })
+  it('CI-06 sem as variáveis do Supabase mostra erro e não abre o WhatsApp', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', '')
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', '')
+    const f = vi.fn()
+    vi.stubGlobal('fetch', f)
+    const aba = abaFalsa()
+    window.open = vi.fn(() => aba)
+    const { w, router } = await montar()
+    await preencherTudo(w)
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    expect(f).not.toHaveBeenCalled()
+    expect(aba.location.href).toBe('')
+    expect(router.currentRoute.value.path).toBe('/')
+    expect(w.find('[role="alert"]').text()).toMatch(/não conseguimos salvar/i)
   })
   it('CF-09 com clipboard disponível confirma que copiou', async () => {
     const writeText = vi.fn().mockResolvedValue()
