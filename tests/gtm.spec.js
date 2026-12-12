@@ -23,3 +23,14 @@ describe('Google Tag Manager', () => {
     expect(html).not.toMatch(/gtag\(/)
   })
 })
+
+describe('Política de privacidade e o GTM', () => {
+  const texto = readFileSync('src/views/PrivacidadeView.vue', 'utf8')
+  it('CF-05 informa que o Google Tag Manager carrega em toda visita', () => {
+    expect(texto).toContain('Google Tag Manager')
+    expect(texto).toMatch(/Google Tag Manager[^<]*(sempre|todas as visitas|em toda visita)/)
+  })
+  it('CI-03 não afirma mais que nenhum script de terceiros carrega se recusar', () => {
+    expect(texto).not.toContain('nenhum script de terceiros é carregado')
+  })
+})

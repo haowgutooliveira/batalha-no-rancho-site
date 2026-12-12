@@ -19,3 +19,4 @@ Visitante abre qualquer rota; o GTM carrega no `<head>` de todas as páginas, an
 - [x] [CF-02] `<noscript>` com iframe `ns.html?id=GTM-PXCBVSC2` logo após `<body>` — Testes: aparece depois de `<body>` e antes de `#app`
 - [x] [CI-01] Snippet não depende de consentimento nem de variável de ambiente — Testes: ID literal no HTML, sem placeholders
 - [x] [CI-02] Snippet não duplica `gtag('config')` (GA4 segue só no código) — Testes: index.html não contém `gtag(`
+- [x] [CF-05] Política de privacidade informa que o GTM carrega em toda visita — Testes: texto cita o GTM e não afirma mais "nenhum script de terceiros"
