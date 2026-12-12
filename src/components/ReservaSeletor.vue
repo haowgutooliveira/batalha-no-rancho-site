@@ -6,11 +6,14 @@ import { proximosDiasAbertos, formatarRotulo } from '../lib/datas.js'
 import { montarMensagem, montarUrl, validarReserva } from '../lib/whatsapp.js'
 import { lerOrigem } from '../lib/origem.js'
 import { track } from '../lib/tracking.js'
+import { montarLead, salvarLead, validarContato } from '../lib/leads.js'
 import { negocio } from '../data/negocio.js'
 import { feriados, diasFechados } from '../data/feriados.js'
 import BaseButton from './base/BaseButton.vue'
 import BaseAlert from './base/BaseAlert.vue'
 import BasePhoto from './base/BasePhoto.vue'
+import BaseField from './base/BaseField.vue'
+import BaseCheckbox from './base/BaseCheckbox.vue'
 
 const router = useRouter()
 const { aberto, fechar } = useReserva()
@@ -24,6 +27,14 @@ const idades = ref('')
 const origem = ref(null)
 const aviso = ref('')
 const copiaManual = ref(false)
+const nome = ref('')
+const whatsapp = ref('')
+const aceite = ref(false)
+const tocou = ref({ nome: false, whatsapp: false, aceite: false })
+const salvando = ref(false)
+const salvo = ref(false)
+const falhou = ref(false)
+const linkManual = ref('')
 let gatilho = null
 
 const opcoesPessoas = [...Array(negocio.pessoas.max - negocio.pessoas.min + 1)].map((_, i) => negocio.pessoas.min + i)
@@ -47,6 +58,11 @@ const errosVisiveis = computed(() => {
   return lista
 })
 
+const contato = computed(() => validarContato({ nome: nome.value, whatsapp: whatsapp.value, aceite: aceite.value }))
+// erro de campo só aparece depois que a pessoa mexeu nele
+const erroCampo = (campo) => (tocou.value[campo] || (campo !== 'aceite' && !!{ nome: nome.value, whatsapp: whatsapp.value }[campo]) ? contato.value.erros[campo] || '' : '')
+const podeEnviar = computed(() => validacao.value.ok && contato.value.ok && !salvando.value && !salvo.value)
+
 const mensagem = computed(() =>
   montarMensagem({
     origem: origem.value,
@@ -64,6 +80,9 @@ watch(
       gatilho = typeof document !== 'undefined' ? document.activeElement : null
       aviso.value = ''
       copiaManual.value = false
+      falhou.value = false
+      salvo.value = false
+      linkManual.value = ''
       await nextTick()
       const el = dlg.value
       if (el && !el.open) (el.showModal ? el.showModal() : el.setAttribute('open', ''))
@@ -79,28 +98,56 @@ function aoFechar() {
   if (gatilho && typeof gatilho.focus === 'function') gatilho.focus()
 }
 
-function irParaWhatsApp(msg) {
-  window.open(montarUrl(msg), '_blank', 'noopener')
+async function abrir() {
+  if (!podeEnviar.value) return
+  salvando.value = true
+  falhou.value = false
+  // a aba abre já no clique (o Safari bloqueia janelas abertas depois de um await)
+  const aba = window.open('about:blank', '_blank')
+  if (aba) {
+    try {
+      aba.opener = null
+    } catch {
+      /* ignora */
+    }
+  }
+  const msg = mensagem.value
+  const lead = montarLead({
+    nome: nome.value,
+    whatsapp: whatsapp.value,
+    dia: dia.value,
+    pessoas: pessoasNum.value,
+    temMenor: temMenor.value,
+    idades: idades.value,
+    origem: origem.value,
+    mensagem: msg,
+    search: window.location.search,
+    pagina: router.currentRoute.value.path,
+  })
+  const r = await salvarLead(lead)
+  if (!r.ok) {
+    aba?.close()
+    falhou.value = true
+    salvando.value = false
+    return
+  }
+  track('seletor_concluido', { pessoas: pessoasNum.value, tem_menor: temMenor.value, dia: dia.value, origem: origem.value || 'direto' })
   try {
     window.sessionStorage.setItem('bnr_ultima_msg', msg)
   } catch {
     /* sem storage */
   }
-}
-
-function abrir() {
-  if (!validacao.value.ok) return
-  track('seletor_concluido', { pessoas: pessoasNum.value, tem_menor: temMenor.value, dia: dia.value, origem: origem.value || 'direto' })
-  irParaWhatsApp(mensagem.value)
-  fechar()
-  router.push('/obrigado')
-}
-
-function abrirDireto() {
-  track('seletor_concluido', { pessoas: null, tem_menor: false, dia: '', origem: origem.value || 'direto', atalho: true })
-  irParaWhatsApp(montarMensagem({ origem: origem.value }))
-  fechar()
-  router.push('/obrigado')
+  salvando.value = false
+  salvo.value = true
+  const url = montarUrl(msg)
+  if (aba) {
+    aba.location.href = url
+    fechar()
+    router.push('/obrigado')
+  } else {
+    // popup bloqueado: o lead já está salvo, então só oferecemos o link
+    linkManual.value = url
+  }
 }
 
 async function copiar() {
@@ -124,7 +171,7 @@ async function copiar() {
         <h2 id="seletor-titulo">Reservar pelo WhatsApp</h2>
         <button type="button" class="seletor__fechar" aria-label="Fechar" @click="dlg.close()">×</button>
       </header>
-      <p class="seletor__lead">Dois toques e a mensagem sai pronta. O horário é confirmado pelo WhatsApp. Sem sinal.</p>
+      <p class="seletor__lead">Escolha, deixe seu contato e a mensagem sai pronta. O horário é confirmado pelo WhatsApp. Sem sinal.</p>
 
       <fieldset class="chips">
         <legend>Qual dia?</legend>
@@ -159,13 +206,29 @@ async function copiar() {
 
       <BaseAlert v-for="e in errosVisiveis" :key="e" tipo="erro">{{ e }}</BaseAlert>
 
+      <fieldset class="contato">
+        <legend>Seus dados</legend>
+        <BaseField id="nome" v-model="nome" label="Seu nome" autocomplete="name" maxlength="80" :erro="erroCampo('nome')" @blur="tocou.nome = true" />
+        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" type="tel" inputmode="tel" autocomplete="tel" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
+        <BaseCheckbox id="aceite" v-model="aceite" :erro="erroCampo('aceite')" @update:model-value="tocou.aceite = true">
+          Autorizo a equipe a guardar meu nome e WhatsApp para falar sobre esta reserva. Veja a <RouterLink to="/privacidade" @click="fechar">política de privacidade</RouterLink>.
+        </BaseCheckbox>
+      </fieldset>
+
       <div class="previa" data-testid="previa">
         <p class="previa__rotulo">Sua mensagem</p>
         <p>{{ mensagem }}</p>
       </div>
 
-      <BaseButton block :disabled="!validacao.ok" @click="abrir">Abrir WhatsApp</BaseButton>
-      <button type="button" class="link" @click="abrirDireto">Prefiro só abrir o WhatsApp</button>
+      <BaseAlert v-if="falhou" tipo="erro">
+        Não conseguimos salvar sua reserva agora. Seus dados continuam aqui: tente de novo ou chame a equipe no WhatsApp {{ negocio.whatsappTexto }}.
+        <BaseButton variant="secundario" @click="abrir">Tentar de novo</BaseButton>
+      </BaseAlert>
+      <BaseAlert v-if="linkManual" tipo="sucesso">
+        Reserva salva! Seu navegador bloqueou a nova aba: <a :href="linkManual" target="_blank" rel="noopener" data-testid="link-whatsapp">abrir o WhatsApp</a>.
+      </BaseAlert>
+
+      <BaseButton block :disabled="!podeEnviar" @click="abrir">{{ salvando ? 'Salvando…' : 'Abrir WhatsApp' }}</BaseButton>
 
       <div class="ajuda">
         <p>Se o WhatsApp não abrir, copie a mensagem e envie para <strong>{{ negocio.whatsappTexto }}</strong>.</p>

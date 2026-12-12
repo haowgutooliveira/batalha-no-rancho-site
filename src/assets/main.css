@@ -381,7 +381,15 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .campo { width: 100%; display: grid; gap: .35rem; margin-top: .5rem; font-size: .9rem; font-weight: 600; }
 .campo input { min-height: 48px; border: 2px solid #cfc4ae; border-radius: var(--raio); padding: 0 .85rem; font: 500 1rem var(--texto); background: #fff; color: var(--tinta); }
 .campo input:focus { border-color: var(--tinta); outline: none; }
+.contato { border: 0; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.contato legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
 .campo input:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+.campo input[aria-invalid='true'] { border-color: #b3261e; }
+.campo__erro { margin: 0; font-size: .85rem; font-weight: 600; color: #b3261e; }
+.caixa { display: grid; gap: .35rem; }
+.caixa__rotulo { display: flex; gap: .65rem; align-items: flex-start; font-size: .9rem; line-height: 1.4; cursor: pointer; }
+.caixa__rotulo input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--tinta); }
+.caixa__rotulo a { color: inherit; text-decoration: underline; }
 .previa { background: #e4dccb; border-radius: var(--raio); padding: 1rem; font-size: .95rem; }
 .previa__rotulo { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--cinza); margin-bottom: .5rem; }
 .previa p:last-child { margin: 0; background: #d9fdd3; border-radius: var(--raio); padding: .75rem .9rem; margin-left: auto; max-width: 94%; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); line-height: 1.45; }

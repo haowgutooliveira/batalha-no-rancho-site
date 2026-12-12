@@ -1,0 +1,39 @@
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  id: { type: String, required: true },
+  label: { type: String, required: true },
+  modelValue: { type: String, default: '' },
+  type: { type: String, default: 'text' },
+  name: { type: String, default: '' },
+  autocomplete: { type: String, default: undefined },
+  inputmode: { type: String, default: undefined },
+  placeholder: { type: String, default: undefined },
+  maxlength: { type: [String, Number], default: undefined },
+  erro: { type: String, default: '' },
+})
+defineEmits(['update:modelValue', 'blur'])
+const idErro = computed(() => `${props.id}-erro`)
+</script>
+
+<template>
+  <div class="campo">
+    <label :for="id">{{ label }}</label>
+    <input
+      :id="id"
+      :name="name || id"
+      :type="type"
+      :value="modelValue"
+      :autocomplete="autocomplete"
+      :inputmode="inputmode"
+      :placeholder="placeholder"
+      :maxlength="maxlength"
+      :aria-invalid="erro ? 'true' : undefined"
+      :aria-describedby="erro ? idErro : undefined"
+      @input="$emit('update:modelValue', $event.target.value)"
+      @blur="$emit('blur', $event)"
+    />
+    <p v-if="erro" :id="idErro" class="campo__erro" :data-erro="name || id">{{ erro }}</p>
+  </div>
+</template>
