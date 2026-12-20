@@ -48,12 +48,12 @@ describe('/obrigado: reforço emocional', () => {
     for (const f of fotos) expect(f.attributes('alt')).toBeTruthy()
   })
 
-  it('CF-03 mostra a nota do Google e oculta depoimentos enquanto a lista está vazia', async () => {
+  it('CF-03 mostra a nota do Google e os depoimentos reais (CF-07 da Home)', async () => {
     const { w } = await ir()
     const prova = w.find('[data-bloco="prova"]').text()
     expect(prova).toContain('4,8')
     expect(prova).toMatch(/no Google/)
-    expect(w.find('[data-bloco="depoimentos"]').exists()).toBe(false)
+    expect(w.findAll('[data-bloco="depoimentos"] .depoimento').length).toBe(9)
   })
 
   it('CF-04 diz o que acontece depois e o que levar, sem repetir o passo de enviar', async () => {

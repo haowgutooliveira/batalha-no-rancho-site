@@ -6,6 +6,7 @@ import { useSeo, SITE_URL } from '../composables/useSeo.js'
 import { track } from '../lib/tracking.js'
 import BaseButton from '../components/base/BaseButton.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
+import BaseDepoimento from '../components/base/BaseDepoimento.vue'
 import BaseEtapas from '../components/base/BaseEtapas.vue'
 import BaseNumero from '../components/base/BaseNumero.vue'
 import BasePhoto from '../components/base/BasePhoto.vue'
@@ -112,11 +113,8 @@ const faq = [
     <section v-if="depoimentos.length" class="secao" data-bloco="depoimentos">
       <div class="container">
         <h2>O que dizem quem já foi</h2>
-        <div class="cartoes cartoes--3">
-          <figure v-for="d in depoimentos" :key="d.autor + d.texto" class="cartao">
-            <blockquote>{{ d.texto }}</blockquote>
-            <figcaption class="meta">{{ d.autor }} · {{ d.origem }}</figcaption>
-          </figure>
+        <div class="depoimentos-grade">
+          <BaseDepoimento v-for="d in depoimentos" :key="d.autor + d.texto" :texto="d.texto" :autor="d.autor" :origem="d.origem" :nota="d.nota" />
         </div>
       </div>
     </section>

@@ -74,10 +74,10 @@ describe('Landing /reservar', () => {
     const botoes = w.findAll('button').filter((b) => /Reservar/.test(b.text()))
     expect(botoes.length).toBeGreaterThanOrEqual(3)
   })
-  it('CI-10 sem depoimentos cadastrados, o bloco de depoimentos não aparece (o vídeo agora é real)', async () => {
+  it('CF-07 com os depoimentos reais cadastrados, a landing mostra os 9 (o vídeo continua)', async () => {
     const { w } = await ir('/reservar')
     expect(w.find('[data-bloco="video"]').exists()).toBe(true)
-    expect(w.find('[data-bloco="depoimentos"]').exists()).toBe(false)
+    expect(w.findAll('[data-bloco="depoimentos"] .depoimento').length).toBe(9)
   })
   it('CF-10 não publica marcadores internos nem promessas indevidas', async () => {
     const { w } = await ir('/reservar')

@@ -11,6 +11,7 @@ import ReserveButton from '../components/base/ReserveButton.vue'
 import ProofBar from '../components/base/ProofBar.vue'
 import IncludedList from '../components/base/IncludedList.vue'
 import BaseDetails from '../components/base/BaseDetails.vue'
+import BaseDepoimento from '../components/base/BaseDepoimento.vue'
 import BasePhoto from '../components/base/BasePhoto.vue'
 import BaseVideo from '../components/base/BaseVideo.vue'
 import logo from '../assets/icone-horizontal.svg'
@@ -182,11 +183,8 @@ useSeo({
     <section v-if="depoimentos.length" class="secao" data-bloco="depoimentos">
       <div class="container">
         <h2>O que dizem quem já foi</h2>
-        <div class="cartoes cartoes--3">
-          <figure v-for="d in depoimentos" :key="d.autor + d.texto" class="cartao">
-            <blockquote>{{ d.texto }}</blockquote>
-            <figcaption class="meta">{{ d.autor }} · {{ d.origem }}</figcaption>
-          </figure>
+        <div class="depoimentos-grade">
+          <BaseDepoimento v-for="d in depoimentos" :key="d.autor + d.texto" :texto="d.texto" :autor="d.autor" :origem="d.origem" :nota="d.nota" />
         </div>
       </div>
     </section>

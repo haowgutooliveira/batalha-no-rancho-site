@@ -759,3 +759,5 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .depoimento--destaque blockquote { color: var(--papel); font-size: clamp(1.8rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
 .depoimento--destaque .depoimento__origem { color: #cfc8b8; }
 .depoimento--destaque .depoimento__avatar { background: var(--amarelo); color: var(--tinta); }
+.depoimentos-grade { columns: 3 280px; column-gap: 16px; }
+.depoimentos-grade .depoimento { margin-bottom: 16px; }
