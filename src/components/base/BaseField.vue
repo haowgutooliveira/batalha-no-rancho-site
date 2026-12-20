@@ -12,8 +12,15 @@ const props = defineProps({
   placeholder: { type: String, default: undefined },
   maxlength: { type: [String, Number], default: undefined },
   erro: { type: String, default: '' },
+  // máscara/filtro opcional: recebe o texto digitado e devolve o texto que fica no campo
+  formatar: { type: Function, default: null },
 })
-defineEmits(['update:modelValue', 'blur'])
+const emit = defineEmits(['update:modelValue', 'blur'])
+function aoDigitar(e) {
+  const v = props.formatar ? props.formatar(e.target.value) : e.target.value
+  if (v !== e.target.value) e.target.value = v
+  emit('update:modelValue', v)
+}
 const idErro = computed(() => `${props.id}-erro`)
 </script>
 
@@ -31,7 +38,7 @@ const idErro = computed(() => `${props.id}-erro`)
       :maxlength="maxlength"
       :aria-invalid="erro ? 'true' : undefined"
       :aria-describedby="erro ? idErro : undefined"
-      @input="$emit('update:modelValue', $event.target.value)"
+      @input="aoDigitar"
       @blur="$emit('blur', $event)"
     />
     <p v-if="erro" :id="idErro" class="campo__erro" :data-erro="name || id">{{ erro }}</p>

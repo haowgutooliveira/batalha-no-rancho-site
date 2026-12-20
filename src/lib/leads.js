@@ -10,6 +10,19 @@ export function normalizarWhatsapp(valor) {
   return d.length > 11 && d.startsWith('55') ? d.slice(2) : d
 }
 
+// máscara de telefone enquanto digita: só dígitos, no máximo 11, no formato (DD) 9XXXX-XXXX
+// (fixo com 10 dígitos: (DD) XXXX-XXXX). Colar com +55 tira o código do país.
+export function mascararWhatsapp(valor) {
+  const d = normalizarWhatsapp(valor).slice(0, 11)
+  if (!d) return ''
+  if (d.length <= 2) return `(${d}`
+  const corte = d.length > 10 ? 7 : 6
+  const resto = d.slice(2)
+  const cabeca = resto.slice(0, corte - 2)
+  const cauda = resto.slice(corte - 2)
+  return `(${d.slice(0, 2)}) ${cabeca}${cauda ? `-${cauda}` : ''}`
+}
+
 export function validarContato({ nome, whatsapp, aceite }) {
   const erros = {}
   const n = String(nome || '').trim()

@@ -6,7 +6,7 @@ import { proximosDiasAbertos, formatarRotulo, formatarRotuloCompleto, validarOut
 import { montarMensagem, montarUrl, validarReserva } from '../lib/whatsapp.js'
 import { lerOrigem } from '../lib/origem.js'
 import { track } from '../lib/tracking.js'
-import { montarLead, salvarLead, validarContato } from '../lib/leads.js'
+import { montarLead, salvarLead, validarContato, mascararWhatsapp } from '../lib/leads.js'
 import { negocio } from '../data/negocio.js'
 import { feriados, diasFechados } from '../data/feriados.js'
 import BaseButton from './base/BaseButton.vue'
@@ -284,7 +284,7 @@ async function copiar() {
       <fieldset class="contato">
         <legend>Seus dados</legend>
         <BaseField id="nome" v-model="nome" label="Seu nome" autocomplete="name" maxlength="80" :erro="erroCampo('nome')" @blur="tocou.nome = true" />
-        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" type="tel" inputmode="tel" autocomplete="tel" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
+        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" type="tel" inputmode="tel" autocomplete="tel" :formatar="mascararWhatsapp" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
         <BaseCheckbox id="aceite" v-model="aceite" :erro="erroCampo('aceite')" @update:model-value="tocou.aceite = true">
           Autorizo a equipe a guardar meu nome e WhatsApp para falar sobre esta reserva. Veja a <RouterLink to="/privacidade" @click="fechar">política de privacidade</RouterLink>.
         </BaseCheckbox>

@@ -116,3 +116,9 @@ Data: 2026-12-20
 - Lead: mesma coluna `idades`, sem migração.
 - [x] Testes: `seletor.spec.js` (CF-15, CI-03) e `whatsapp.spec.js` (CF-03, CI-11). Conferido em 375px.
 - **Campo compacto e numérico:** só dígitos, até 14 (acima disso descarta o último dígito), no máximo 2 caracteres, largura de 5rem, placeholder "Idade" (rótulo acessível "Idade do mais novo (opcional)"). Teste: `seletor.spec.js` CF-17.
+
+---
+
+# Rodada 4: máscara no WhatsApp (mesma branch)
+- O campo "Seu WhatsApp, com DDD" tem máscara de telefone (DD) 9XXXX-XXXX (fixo: (DD) XXXX-XXXX): só dígitos, no máximo 11, colar com +55 tira o código do país. O lead continua gravando só os dígitos.
+- Implementação: `mascararWhatsapp` em `src/lib/leads.js` e prop genérica `formatar` no `BaseField`. Testes: `leads.spec.js`, `base-field.spec.js`, `seletor.spec.js` (CF-18).
