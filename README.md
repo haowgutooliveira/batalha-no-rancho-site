@@ -12,6 +12,8 @@ npm run test:unit    # testes
 npm run build        # gera dist/ (HTML pré-renderizado, sitemap, robots, 404)
 ```
 
+Atalho de terminal (derruba e sobe o site em http://localhost:4200): `site-batalha` · só derrubar: `site-batalha stop` · ver se está no ar: `site-batalha status`.
+
 ## Onde mexer
 
 | O quê | Onde |

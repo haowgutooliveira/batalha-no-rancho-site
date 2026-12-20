@@ -9,7 +9,7 @@ import logo from '../assets/icone-horizontal.svg'
       <div>
         <img class="rodape__logo" :src="logo" alt="Batalha no Rancho" width="156" height="52" />
         <p>{{ negocio.endereco.fazenda }}<br />{{ negocio.endereco.linha }}<br />{{ negocio.endereco.cidade }}</p>
-        <p>Sábados, domingos e feriados, das 9h às 17h</p>
+        <p>Sexta a domingo, feriados e férias, das 10h às 16h</p>
       </div>
       <div>
         <h2>Site</h2>

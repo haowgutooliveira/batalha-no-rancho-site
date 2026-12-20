@@ -88,7 +88,7 @@ Num campo em mata, o terreno faz parte do jogo. Os times atravessam clareiras, s
 
 ### Equipamento, regras e cuidado com a mata
 
-No Batalha no Rancho, máscara, colete, marcador, macacão e bolinhas já vêm incluídos, e a equipe explica as regras antes do primeiro jogo. A operação funciona aos sábados, domingos e feriados, das 9h às 17h, informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores, e trabalha com ecoturismo desde 1999, legalizada há mais de 15 anos.
+No Batalha no Rancho, máscara, colete, marcador, macacão e bolinhas já vêm incluídos, e a equipe explica as regras antes do primeiro jogo. A operação funciona de sexta a domingo, feriados e férias, das 10h às 16h, informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores, e trabalha com ecoturismo desde 1999, legalizada há mais de 15 anos.
 
 Se a sua preocupação é o cuidado com a floresta, pergunte à operação como o campo é delimitado, onde os participantes podem circular e como a equipe trata a área depois dos jogos. Atividade em mata nativa só combina com conservação quando o visitante fica dentro do que foi combinado.
 
@@ -109,7 +109,7 @@ Visitar a floresta com cuidado significa ficar nos percursos permitidos, não re
 Um dia no lado do Horto funciona bem com três blocos: uma parada para entender a floresta, uma atividade para entrar nela e um fechamento leve na cidade. A ordem muda conforme a época, e a conferência de horários e regras de cada local continua sendo sua.
 
 1. **Manhã, para entender a mata.** Parque Estadual ou Parque da Lagoinha, com a Casaraucária, para ver as araucárias de perto e ler o que a espécie enfrenta.
-2. **Meio do dia, para entrar nela.** Uma atividade em grupo na mata nativa, como o paintball do Batalha no Rancho, que funciona aos sábados, domingos e feriados.
+2. **Meio do dia, para entrar nela.** Uma atividade em grupo na mata nativa, como o paintball do Batalha no Rancho, que funciona de sexta a domingo, feriados e férias.
 3. **Fim da tarde, para fechar.** Um pinhão cozido, um café ou a Vila Capivari, se o grupo quiser o clássico da cidade.
 
 A divisão evita o vai e vem entre pontos distantes e deixa o programa de aventura com o grupo ainda descansado. Em feriados e férias, reserve com antecedência.

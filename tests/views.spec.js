@@ -45,11 +45,12 @@ describe('Landing /reservar', () => {
     const topo = w.find('[data-bloco="topo"]').text()
     expect(topo).not.toContain('R$')
     expect(topo).toMatch(/tudo incluso/i)
-    expect(topo).toMatch(/sábados, domingos e feriados/i)
+    expect(topo).toMatch(/sexta a domingo, feriados e férias/i)
+    expect(topo).toMatch(/10h às 16h/)
   })
-  it('CF-10 mostra o próximo dia de jogo calculado (quinta → sábado)', async () => {
+  it('CF-10 mostra o próximo dia de jogo calculado (quinta → sexta)', async () => {
     const { w } = await ir('/reservar')
-    expect(w.find('[data-testid="proximo-jogo"]').text()).toContain('sáb, 12/12')
+    expect(w.find('[data-testid="proximo-jogo"]').text()).toContain('sex, 11/12')
   })
   it('CF-10 não tem menu de navegação (um objetivo só)', async () => {
     const { w } = await ir('/reservar')

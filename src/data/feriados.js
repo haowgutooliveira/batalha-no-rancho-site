@@ -29,7 +29,8 @@ export const feriados = [
 ]
 
 // Datas em que NÃO haverá jogo, mesmo sendo sábado, domingo ou feriado (YYYY-MM-DD).
-export const diasFechados = []
+// 01/01 é o único dia do ano em que o Batalha não abre (informado pelo Iago, 2026-12-20).
+export const diasFechados = ['2027-01-01', '2028-01-01']
 
 // Pontos facultativos (Carnaval, Corpus Christi): não entram até a operação confirmar.
 export const aConfirmar = [

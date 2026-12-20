@@ -59,19 +59,19 @@ afterEach(() => {
 })
 
 describe('ReservaSeletor', () => {
-  it('CF-09 só oferece dias de jogo: quinta à noite começa no sábado', async () => {
+  it('CF-07 só oferece dias de jogo: quinta à noite começa na sexta', async () => {
     const { w } = await montar()
     const v = dias(w).map((i) => i.element.value)
-    expect(v[0]).toBe('2026-12-12')
-    expect(v).not.toContain('2026-12-11')
+    expect(v.slice(0, 3)).toEqual(['2026-12-11', '2026-12-12', '2026-12-13'])
+    expect(v).not.toContain('2026-12-10')
     expect(v.length).toBe(6)
   })
-  it('CI-01 nenhuma opção cai em dia de semana comum (só fim de semana ou feriado da lista)', async () => {
+  it('CI-01 nenhuma opção cai em dia de semana comum (só sexta a domingo ou feriado da lista)', async () => {
     const { w } = await montar()
     for (const i of dias(w)) {
       const dow = new Date(`${i.element.value}T12:00:00`).getDay()
       const ehFeriado = feriados.some((f) => f.data === i.element.value)
-      expect(dow === 0 || dow === 6 || ehFeriado).toBe(true)
+      expect(dow === 0 || dow === 5 || dow === 6 || ehFeriado).toBe(true)
     }
   })
   it('CF-09 oferece 2 a 10 pessoas e "Mais de 10"', async () => {
@@ -88,13 +88,13 @@ describe('ReservaSeletor', () => {
     window.open = vi.fn(() => aba)
     await escolher(w, dias, 0)
     await escolher(w, pessoas, 2) // 4 pessoas
-    expect(w.text()).toContain('Dia: sáb, 12/12')
+    expect(w.text()).toContain('Dia: sex, 11/12')
     expect(btnAbrir(w).attributes('disabled')).toBeDefined() // falta contato
     await preencherContato(w)
     expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
     await btnAbrir(w).trigger('click')
     await flushPromises()
-    const msg = montarMensagem({ origem: null, dia: 'sáb, 12/12', pessoas: 4, temMenor: false, idades: '' })
+    const msg = montarMensagem({ origem: null, dia: 'sex, 11/12', pessoas: 4, temMenor: false, idades: '' })
     expect(window.open).toHaveBeenCalledWith('about:blank', '_blank')
     expect(aba.opener).toBeNull()
     expect(aba.location.href).toBe(montarUrl(msg))
@@ -119,7 +119,7 @@ describe('ReservaSeletor', () => {
     const [url, init] = f.mock.calls[0]
     expect(url).toBe('https://abc.supabase.co/rest/v1/leads')
     const lead = JSON.parse(init.body)
-    expect(lead).toMatchObject({ nome: 'Maria Silva', whatsapp: '12996367882', dia: '2026-12-12', pessoas: 4, tem_menor: false, origem: 'turma', pagina: '/' })
+    expect(lead).toMatchObject({ nome: 'Maria Silva', whatsapp: '12996367882', dia: '2026-12-11', pessoas: 4, tem_menor: false, origem: 'turma', pagina: '/' })
     expect(lead.mensagem).toContain('anúncio da turma')
     expect(new Date(lead.consentimento_em).getTime()).not.toBeNaN()
   })
@@ -134,7 +134,7 @@ describe('ReservaSeletor', () => {
     const { w } = await montar()
     await escolher(w, dias, 1)
     await escolher(w, pessoas, 0)
-    expect(w.find('[data-testid="previa"]').text()).toContain('dom, 13/12')
+    expect(w.find('[data-testid="previa"]').text()).toContain('sáb, 12/12')
     expect(w.find('[data-testid="previa"]').text()).toContain('2 pessoas')
   })
   it('CI-07 o atalho "Prefiro só abrir o WhatsApp" não existe mais', async () => {

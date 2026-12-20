@@ -108,7 +108,7 @@ Prefira calça comprida, calçado fechado e meias. Evite chinelo, sandália e ro
 
 ### Frio, chuva e horário
 
-No inverno e em dias de neblina, vale chegar mais cedo e levar uma peça extra para o fim do jogo. Chuva fina costuma não impedir a atividade, mas o campo e o terreno ficam mais escorregadios. Confirme com a equipe a política de remarcação em caso de chuva forte. O Batalha funciona aos sábados, domingos e feriados, das 9h às 17h, e feriados e inverno enchem a agenda, por isso reserve com antecedência.
+No inverno e em dias de neblina, vale chegar mais cedo e levar uma peça extra para o fim do jogo. Chuva fina costuma não impedir a atividade, mas o campo e o terreno ficam mais escorregadios. Confirme com a equipe a política de remarcação em caso de chuva forte. O Batalha funciona de sexta a domingo, feriados e férias, das 10h às 16h, e feriados e inverno enchem a agenda, por isso reserve com antecedência.
 
 ## O que perguntar antes de reservar um campo de paintball
 
@@ -134,7 +134,7 @@ O paintball encaixa em meio dia, e o resto do dia pode ser Horto, almoço ou Vil
 
 ### Manhã de jogo, tarde no Horto
 
-Quem se hospeda ou passa o dia no lado do Horto pode jogar de manhã, almoçar na região e caminhar no Parque Estadual à tarde. Como o campo abre das 9h às 17h, vale escolher um horário cedo para ter o resto do dia livre.
+Quem se hospeda ou passa o dia no lado do Horto pode jogar de manhã, almoçar na região e caminhar no Parque Estadual à tarde. Como o campo abre das 10h às 16h, vale escolher um horário cedo para ter o resto do dia livre.
 
 ### Jogo de dia, Capivari à noite
 

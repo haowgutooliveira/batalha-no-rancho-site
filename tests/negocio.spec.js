@@ -11,7 +11,8 @@ describe('negocio (fonte única de dados)', () => {
     expect(negocio.pessoas).toEqual({ min: 2, max: 10 })
     expect(negocio.jogosPorDia).toBe(8)
     expect(negocio.idadeMinima).toBe(8)
-    expect(negocio.horario).toEqual({ abre: '09:00', fecha: '17:00' })
+    expect(negocio.horario).toEqual({ abre: '10:00', fecha: '16:00' })
+    expect(negocio.diasTexto).toBe('sexta a domingo, feriados e férias')
     expect(negocio.inclui).toEqual(
       expect.arrayContaining(['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão']),
     )
