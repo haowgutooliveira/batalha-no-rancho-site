@@ -73,6 +73,9 @@ describe('IncludedList', () => {
     const t = mount(IncludedList).text()
     expect(t).toMatch(/recarga/i)
     expect(t).toMatch(/cobrada à parte/i)
+    expect(t).toContain('recarga de 50 tiros')
+    expect(t).not.toMatch(/recarga de (100|\d+ bolinhas)/i)
+    expect(t).not.toContain('R$')
   })
   it('CI-01 não diz que o tempo fica livre ou aberto', () => {
     const t = mount(IncludedList).text()

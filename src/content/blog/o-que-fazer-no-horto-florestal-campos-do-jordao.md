@@ -78,7 +78,7 @@ No caminho do Horto fica a Fazenda Rancho Santo Antônio, que tem mais de 2 milh
 
 O paintball entra no roteiro por um motivo simples: é um programa para fazer em time, em vez de olhar de longe. A mata de araucárias dá cobertura natural, o jogo depende de estratégia e de comunicação mais do que de pontaria, e o grupo sai com uma história para contar. O Rancho reúne no mesmo terreno outras atividades de aventura, como tirolesa de 800 metros e passeio a cavalo, e também oferece as Cabanas nas Árvores para quem quer dormir na fazenda. A equipe trabalha com ecoturismo desde 1999, e o Aventura no Rancho tem nota 4,8 em 315 avaliações no Google, segundo levantamento de dezembro de 2026.
 
-No Batalha, o jogo já inclui 100 bolinhas, máscara, colete, marcador e macacão, para jogar protegido, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de bolinhas é cobrada à parte. Funciona de sexta a domingo, feriados e férias, das 10h às 16h. Idade mínima, regras de segurança, disponibilidade de datas e valores das demais atividades devem ser confirmados diretamente com a operação antes de reservar.
+No Batalha, o jogo já inclui 100 bolinhas, máscara, colete, marcador e macacão, para jogar protegido, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de 50 tiros é cobrada à parte. Funciona de sexta a domingo, feriados e férias, das 10h às 16h. Idade mínima, regras de segurança, disponibilidade de datas e valores das demais atividades devem ser confirmados diretamente com a operação antes de reservar.
 
 ### Hospedagem na região
 

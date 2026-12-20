@@ -119,3 +119,15 @@ describe('Artigos: sem valores do Batalha nem tempo livre', () => {
     }
   })
 })
+
+describe('Artigos: recarga de 50 tiros', () => {
+  it('CF-03 o artigo da multidão cita a recarga de 50 tiros e nenhum cita recarga de bolinhas', async () => {
+    const { posts } = await import('../src/content/index.js')
+    const txt = (p) => `${p.titulo} ${p.resumo} ${p.html}`.replace(/<[^>]+>/g, ' ')
+    const multidao = posts.find((p) => p.slug === 'como-fugir-da-multidao-em-campos-do-jordao')
+    expect(txt(multidao)).toContain('recarga de 50 tiros')
+    for (const p of posts) {
+      expect(txt(p), p.slug).not.toMatch(/recarga de (100 )?bolinhas/i)
+    }
+  })
+})

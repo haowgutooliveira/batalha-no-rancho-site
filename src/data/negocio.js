@@ -3,7 +3,7 @@
 // Para trocar o WhatsApp pelo número business, altere só `whatsapp`.
 export const negocio = {
   nome: 'Batalha no Rancho',
-  recarga: { bolinhas: 100 },
+  recarga: { tiros: 50 },
   bolinhasInclusas: 100,
   inclui: ['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão'],
   beneficios: [
