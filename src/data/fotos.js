@@ -245,10 +245,65 @@ export const fotos = {
       960,
       1040
     ]
+  },
+  "trincheira": {
+    "origem": "I-36",
+    "alt": "Jogadores de máscara escondidos atrás de uma barricada de madeira com rede",
+    "w": 1280,
+    "h": 960,
+    "larguras": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "mira": {
+    "origem": "I-00",
+    "alt": "Criança de colete vermelho mirando o marcador entre as árvores",
+    "w": 960,
+    "h": 1280,
+    "larguras": [
+      480,
+      960
+    ]
+  },
+  "base": {
+    "origem": "I-39",
+    "alt": "Time sentado na grama dentro da base de madeira, entre uma partida e outra",
+    "w": 960,
+    "h": 1280,
+    "larguras": [
+      480,
+      960
+    ]
+  },
+  "bandeira": {
+    "origem": "I-58",
+    "alt": "Jogador junto à bandeira vermelha, no meio da mata",
+    "w": 780,
+    "h": 1040,
+    "larguras": [
+      480,
+      780
+    ]
   }
 }
 
 export const videos = {
+  "loop-corrida": {
+    "arquivo": "media/loop-corrida.mp4",
+    "poster": "media/loop-corrida.jpg",
+    "titulo": "Time correndo pela mata",
+    "w": 432,
+    "h": 768
+  },
+  "loop-familia": {
+    "arquivo": "media/loop-familia.mp4",
+    "poster": "media/loop-familia.jpg",
+    "titulo": "Criança equipada no campo",
+    "w": 480,
+    "h": 600
+  },
   "pov-jogo": {
     "arquivo": "media/pov-jogo.mp4",
     "poster": "media/pov-jogo.jpg",
