@@ -35,7 +35,7 @@ Atalho de terminal (derruba e sobe o site em http://localhost:4200): `site-batal
 
 ## Rastreio (opcional)
 
-Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. O Google Tag Manager (GTM-PXCBVSC2, fixo no `index.html`) carrega em toda visita; o Pixel e o GA4 só carregam depois que o visitante aceita os cookies. Eventos: `page_view`, `reserva_iniciada`, `seletor_concluido`.
+Defina as variáveis de repositório `VITE_META_PIXEL_ID` e `VITE_GA4_ID`. O Google Tag Manager (GTM-PXCBVSC2, fixo no `index.html`) carrega em toda visita; o Pixel e o GA4 só carregam depois que o visitante aceita os cookies. Eventos: `page_view`, `reserva_iniciada`, `seletor_concluido`, `obrigado_visto` (página /obrigado, sem dados pessoais).
 
 O Pixel da Meta recebe `PageView` (a cada rota), `Lead` em `reserva_iniciada` (`content_name: reserva`) e `Lead` em `seletor_concluido` (`content_name: seletor`). O ID do Pixel é numérico; qualquer outro valor é ignorado.
 
