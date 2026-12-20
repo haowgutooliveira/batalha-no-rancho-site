@@ -34,3 +34,13 @@ describe('mapa de Como chegar aponta para a ficha oficial do Rancho', () => {
     expect(negocio.endereco.cidade).toBe('Campos do Jordão, SP')
   })
 })
+
+describe('carregamento do mapa', () => {
+  it('CF-04 o iframe do mapa carrega já na abertura da página, sem lazy', async () => {
+    const fontes = import.meta.glob('../src/views/ComoChegarView.vue', { query: '?raw', import: 'default', eager: true })
+    const src = Object.values(fontes)[0]
+    const iframe = src.match(/<iframe[^>]*>/)[0]
+    expect(iframe).toContain('negocio.mapas.embed')
+    expect(iframe).not.toMatch(/loading="lazy"/)
+  })
+})

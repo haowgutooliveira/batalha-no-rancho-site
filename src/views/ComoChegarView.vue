@@ -20,7 +20,7 @@ useSeo({
 
     <section class="mapa-grade" aria-label="Mapa e rotas">
       <div class="mapa-foto">
-        <iframe title="Mapa: Av. Pedro Paulo, 7997, Campos do Jordão" :src="negocio.mapas.embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen />
+        <iframe title="Mapa: Av. Pedro Paulo, 7997, Campos do Jordão" :src="negocio.mapas.embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen />
       </div>
       <div class="mapa-info">
         <p>O Batalha fica na {{ negocio.endereco.fazenda }}, no caminho do Horto Florestal. O estacionamento não é cobrado, e não há cobrança de entrada no Rancho.</p>
