@@ -89,6 +89,13 @@ onMounted(() => {
 })
 
 const pessoasNum = computed(() => (pessoas.value === 'mais' ? 'mais' : pessoas.value ? Number(pessoas.value) : null))
+// idade do mais novo: só dígitos, até 14 (se passar de 14, descarta o último dígito)
+function soIdade(e) {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 2)
+  if (Number(v) > 14) v = v.slice(0, 1)
+  idades.value = v
+  e.target.value = v
+}
 const temMenor = computed(() => menor.value === 'sim')
 const validacao = computed(() =>
   validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value }),
@@ -267,7 +274,7 @@ async function copiar() {
           <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
           <div v-if="temMenor" class="campo campo--idade">
             <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
-            <input id="idades" v-model="idades" name="idades" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Idade do mais novo (opcional)" />
+            <input id="idades" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Idade" @input="soIdade" />
           </div>
         </div>
       </fieldset>

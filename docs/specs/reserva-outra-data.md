@@ -115,3 +115,4 @@ Data: 2026-12-20
 - ~~Validação: obrigatório, mínimo 8 anos, menor que 14.~~ **Revisto:** a idade é opcional e nunca bloqueia nem mostra erro. Quem não puder jogar agora fica no contato (lead) e a equipe qualifica pelo WhatsApp / CRM. Sem idade: "Temos menores de 14 anos.". Mensagem do WhatsApp com idade: "Temos menores de 14 anos: o mais novo tem N anos."
 - Lead: mesma coluna `idades`, sem migração.
 - [x] Testes: `seletor.spec.js` (CF-15, CI-03) e `whatsapp.spec.js` (CF-03, CI-11). Conferido em 375px.
+- **Campo compacto e numérico:** só dígitos, até 14 (acima disso descarta o último dígito), no máximo 2 caracteres, largura de 5rem, placeholder "Idade" (rótulo acessível "Idade do mais novo (opcional)"). Teste: `seletor.spec.js` CF-17.

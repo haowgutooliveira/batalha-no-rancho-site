@@ -185,6 +185,31 @@ describe('ReservaSeletor', () => {
     await w.find('input[name="menor"][value="nao"]').setValue(true)
     expect(w.find('input[name="idades"]').exists()).toBe(false)
   })
+  it('CF-17 o campo de idade aceita só números, até 14, com no máximo 2 dígitos', async () => {
+    const { w } = await montar()
+    await w.find('input[name="menor"][value="sim"]').setValue(true)
+    const el = w.find('input[name="idades"]')
+    expect(el.attributes('inputmode')).toBe('numeric')
+    expect(el.attributes('maxlength')).toBe('2')
+    const digitar = async (txt) => {
+      await el.setValue(txt)
+      return el.element.value
+    }
+    expect(await digitar('abc')).toBe('')
+    expect(await digitar('9a')).toBe('9')
+    expect(await digitar('12')).toBe('12')
+    expect(await digitar('14')).toBe('14')
+    expect(await digitar('15')).toBe('1')
+    expect(await digitar('25')).toBe('2')
+    expect(await digitar('-3')).toBe('3')
+  })
+  it('CF-17 o campo de idade é compacto (placeholder curto, sem texto longo)', async () => {
+    const { w } = await montar()
+    await w.find('input[name="menor"][value="sim"]').setValue(true)
+    expect(w.find('input[name="idades"]').attributes('placeholder')).toBe('Idade')
+    expect(w.find('label[for="idades"]').text()).toMatch(/idade do mais novo/i)
+    expect(w.find('.campo--idade').exists()).toBe(true)
+  })
   it('CF-16 "Sim" sem informar a idade não mostra erro nem trava o envio; a idade informada vai na mensagem', async () => {
     const { w } = await montar()
     await escolher(w, dias, 0)
