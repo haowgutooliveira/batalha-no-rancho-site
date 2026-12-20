@@ -90,13 +90,11 @@ describe('Landing /reservar', () => {
 })
 
 describe('Obrigado', () => {
-  it('CF-11 explica que falta só enviar e oferece copiar a mensagem', async () => {
+  it('CF-11 confirma o pedido e mostra o número da equipe, sem pedir tarefa', async () => {
     sessionStorage.setItem('bnr_ultima_msg', 'Boa tarde! Quero reservar.\n\nDia: dom, 03/01.')
     const { w } = await ir('/obrigado')
-    expect(w.find('h1').text()).toMatch(/falta só enviar/i)
-    expect(w.text()).toContain('Boa tarde! Quero reservar.')
-    expect(w.find('.msg-linhas').exists()).toBe(true)
-    expect(w.findAll('button').some((b) => /Copiar mensagem/.test(b.text()))).toBe(true)
+    expect(w.find('h1').text()).toMatch(/recebemos|recebido|registrado/i)
+    expect(w.findAll('button').some((b) => /Copiar mensagem/.test(b.text()))).toBe(false)
     expect(w.text()).toContain('+55 12 99636-7882')
   })
   it('CF-11 sem mensagem guardada, ainda mostra o número e o caminho', async () => {
