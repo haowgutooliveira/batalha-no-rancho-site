@@ -621,3 +621,4 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .linha-menor .campo--idade input { padding: 0 1.55rem 0 .3rem; }
 .idade-passo__seta { width: 24px; }
 .linha-menor__sufixo { white-space: nowrap; }
+.linha-menor .campo--idade input { padding: 0 1.4rem; text-align: center; }
