@@ -2,13 +2,13 @@
 import { computed } from 'vue'
 
 // Número grande com legenda (prova em números). Sem valores em reais.
-// Uso: <BaseNumero numero="1999" legenda="equipe no ecoturismo desde então" variante="escuro|areia|verde" />
+// Uso: <BaseNumero numero="1999" legenda="equipe no ecoturismo desde então" variante="escuro|areia|verde|amarelo" />
 const props = defineProps({
   numero: { type: String, required: true },
   legenda: { type: String, required: true },
   variante: { type: String, default: 'areia' },
 })
-const classe = computed(() => `numero--${['escuro', 'areia', 'verde'].includes(props.variante) ? props.variante : 'areia'}`)
+const classe = computed(() => `numero--${['escuro', 'areia', 'verde', 'amarelo'].includes(props.variante) ? props.variante : 'areia'}`)
 </script>
 
 <template>

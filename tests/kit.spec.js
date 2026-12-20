@@ -270,6 +270,10 @@ describe('BaseNumero', () => {
     expect(w.find('.numero__legenda').text()).toBe('no ecoturismo')
     expect(w.classes()).toContain('numero--escuro')
   })
+  it('KIT-02 variante amarelo (para fundo escuro)', () => {
+    const w = mount(BaseNumero, { props: { numero: '1', legenda: 'x', variante: 'amarelo' } })
+    expect(w.classes()).toContain('numero--amarelo')
+  })
   it('KIT-02 variante inválida cai em areia', () => {
     const w = mount(BaseNumero, { props: { numero: '1', legenda: 'x', variante: 'roxo' } })
     expect(w.classes()).toContain('numero--areia')
