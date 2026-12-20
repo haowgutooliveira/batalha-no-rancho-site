@@ -11,6 +11,9 @@ export function formatarRotulo(iso) {
   return `${DIAS[dt.getDay()]}, ${pad(d)}/${pad(m)}`
 }
 
+// rótulo com ano, no formato dia/mês/ano: 'ter, 12/01/2027'
+export const formatarRotuloCompleto = (iso) => `${formatarRotulo(iso)}/${iso.split('-')[0]}`
+
 function horaFechada(hoje) {
   const [h, min] = negocio.horario.fecha.split(':').map(Number)
   return hoje.getHours() * 60 + hoje.getMinutes() > h * 60 + min

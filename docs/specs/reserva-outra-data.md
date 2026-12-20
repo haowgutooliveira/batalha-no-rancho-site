@@ -56,3 +56,51 @@ Infelizes:
 ## Verificação
 - `npm run test:unit` verde e `npm run build` sem erros.
 - Conferência visual em 375px e desktop (chip, campo, aviso, erro).
+
+---
+
+# Rodada 2: calendário próprio em português (mesma branch)
+Data: 2026-12-20
+
+## Contexto
+O `input type="date"` nativo mostra "dd/mm/yyyy" e nomes de mês/dia no idioma do aparelho (o código não controla isso), e ainda
+aceita digitação, o que pode dar errado. O Iago/dono pediu: o seletor abre ao clicar em "Outra data", tudo em português,
+"dd/mm/aaaa" no lugar de "dd/mm/yyyy" e nada para digitar.
+
+## Fluxo do usuário
+1. Clica no chip "Outra data": abre um **popup de calendário** (flutuante, sobre o modal) com o mês atual.
+2. Cabeçalho "dezembro de 2026" com setas de mês anterior/seguinte; semana começa no domingo (dom, seg, ter, qua, qui, sex, sáb).
+3. Dias passados, depois de 12 meses e dias fechados (01/01) ficam desabilitados. Seg a qui sem feriado são clicáveis e mostram o aviso "a confirmar".
+4. Ao tocar num dia, o popup fecha e o chip passa a mostrar "Outra data: ter, 12/01/2027" (dd/mm/aaaa). Clicar de novo reabre no mês escolhido.
+5. Esc ou clique fora fecha o popup (sem fechar o modal de reserva). Marcar um dos 6 botões limpa a data livre.
+
+## Decisões de design
+- **Componente novo `base/BaseCalendario.vue`** (genérico, sem regra de negócio): props `modelValue` (ISO), `min`, `max`, `desabilitar(iso)`; evento `update:modelValue`. Meses, dias e rótulos em pt-BR escritos no próprio componente (sem biblioteca, sem `Intl` dependente do aparelho).
+- **Sem campo de texto nem `input type="date"`**. O chip é um botão (`aria-haspopup="dialog"`, `aria-expanded`); o popup é `role="dialog"` com grade `role="grid"` e foco no dia selecionado/primeiro disponível; setas do teclado movem o dia.
+- Popup flutuante ancorado ao chip; no celular (375px) ocupa a largura do modal, sem estourar a tela.
+- Regras de validação continuam em `validarOutraData` (`datas.js`); o calendário só impede o clique. Os erros de data passam a ser raros, mas as mensagens ficam como rede de segurança.
+- Formato exibido: dd/mm/aaaa. Nenhum "yyyy" visível ao usuário em lugar algum do site.
+- Lead, mensagem do WhatsApp e "(a confirmar)" não mudam.
+
+## Casos de uso
+Felizes:
+- CF-08 Clicar em "Outra data" abre o calendário (sem `input type="date"` no modal).
+- CF-09 Meses e dias da semana aparecem em português ("dezembro de 2026", dom…sáb); setas trocam o mês.
+- CF-10 Escolher um dia fecha o popup e o chip mostra "Outra data: ter, 12/01/2027"; mensagem e lead usam a data.
+- CF-11 Clicar de novo no chip reabre o calendário no mês da data escolhida.
+- CF-12 Esc e clique fora fecham só o calendário (o modal continua aberto).
+- CF-13 Teclado: setas movem o dia, Enter escolhe; axe sem violações com o popup aberto.
+- CF-14 Escolher um dos 6 botões fecha o popup e limpa a data livre.
+
+Infelizes:
+- CI-07 Dias passados, "hoje" depois das 16h, depois de 12 meses e dias fechados estão desabilitados e não selecionam ao clicar.
+- CI-08 Seta de mês anterior desabilitada no mês atual; seguinte desabilitada no último mês permitido.
+- CI-09 Nenhum texto "yyyy" nem "dd/mm/yyyy" no `src/` e nenhum `type="date"`.
+- CI-10 Seg a qui sem feriado selecionável mostra o aviso e "(a confirmar)" (regressão).
+
+## Tarefas (fatiadas em TDD)
+- [x] [CF-09, CI-07, CI-08] `BaseCalendario.vue`: grade, rótulos pt-BR, limites e dias desabilitados — Testes: `tests/calendario.spec.js`
+- [x] [CF-13] `BaseCalendario.vue`: teclado, foco e acessibilidade (axe) — Testes: `tests/calendario.spec.js`
+- [x] [CF-08, CF-10, CF-11, CF-12, CF-14, CI-10] `ReservaSeletor.vue`: chip abre o popup, escolha, reabertura, Esc/fora, alternância — Testes: `tests/seletor.spec.js` (substitui os testes que usavam `outra-data`)
+- [x] [CI-09] Varredura: sem `type="date"` nem "yyyy" no `src/`; README — Testes: `tests/calendario.spec.js` (varredura)
+- [x] Validação final: suíte, build, conferência 375px e desktop

@@ -1,8 +1,8 @@
 <script setup>
-import { ref, computed, watch, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useReserva } from '../composables/useReserva.js'
-import { proximosDiasAbertos, formatarRotulo, validarOutraData, minOutraData, maxOutraData } from '../lib/datas.js'
+import { proximosDiasAbertos, formatarRotulo, formatarRotuloCompleto, validarOutraData, minOutraData, maxOutraData } from '../lib/datas.js'
 import { montarMensagem, montarUrl, validarReserva } from '../lib/whatsapp.js'
 import { lerOrigem } from '../lib/origem.js'
 import { track } from '../lib/tracking.js'
@@ -13,7 +13,10 @@ import BaseButton from './base/BaseButton.vue'
 import BaseAlert from './base/BaseAlert.vue'
 import BasePhoto from './base/BasePhoto.vue'
 import BaseField from './base/BaseField.vue'
+import BaseCalendario from './base/BaseCalendario.vue'
 import BaseCheckbox from './base/BaseCheckbox.vue'
+
+onBeforeUnmount(() => document.removeEventListener('mousedown', cliqueFora))
 
 const router = useRouter()
 const { aberto, fechar } = useReserva()
@@ -32,8 +35,33 @@ const validacaoData = computed(() =>
 // dia efetivo da reserva: o botão escolhido ou a data livre (vazia até ser válida)
 const diaIso = computed(() => (outra.value ? (validacaoData.value.ok ? dataLivre.value : '') : dia.value))
 const aConfirmar = computed(() => !!validacaoData.value?.aConfirmar)
+const calAberto = ref(false)
+const popup = ref(null)
+const chipOutra = ref(null)
+const bloqueada = (iso) => diasFechados.includes(iso)
+function abrirCalendario() {
+  dia.value = 'outra'
+  calAberto.value = !calAberto.value
+}
+function escolherData(iso) {
+  dataLivre.value = iso
+  calAberto.value = false
+  chipOutra.value?.focus()
+}
+function fecharCalendario() {
+  calAberto.value = false
+  chipOutra.value?.focus()
+}
+function cliqueFora(e) {
+  if (!calAberto.value) return
+  if (popup.value?.contains(e.target) || chipOutra.value?.contains(e.target)) return
+  calAberto.value = false
+}
 watch(dia, (v) => {
-  if (v !== 'outra') dataLivre.value = ''
+  if (v !== 'outra') {
+    dataLivre.value = ''
+    calAberto.value = false
+  }
 })
 const pessoas = ref('')
 const menor = ref('nao')
@@ -54,6 +82,7 @@ let gatilho = null
 const opcoesPessoas = [...Array(negocio.pessoas.max - negocio.pessoas.min + 1)].map((_, i) => negocio.pessoas.min + i)
 
 onMounted(() => {
+  document.addEventListener('mousedown', cliqueFora)
   hoje.value = new Date()
   dias.value = proximosDiasAbertos({ hoje: new Date(), quantidade: 6, feriados, fechados: diasFechados })
   origem.value = lerOrigem(window.location.search, window.sessionStorage)
@@ -195,23 +224,24 @@ async function copiar() {
           <input v-model="dia" type="radio" name="dia" :value="d.iso" />
           <span>{{ d.rotulo }}<small v-if="d.nomeFeriado"> · {{ d.nomeFeriado }}</small></span>
         </label>
-        <label v-if="dias.length" class="chip">
-          <input v-model="dia" type="radio" name="dia" value="outra" />
-          <span>Outra data</span>
-        </label>
+        <button
+          v-if="dias.length"
+          ref="chipOutra"
+          type="button"
+          class="chip chip--botao"
+          :class="{ 'chip--ativo': outra }"
+          aria-haspopup="dialog"
+          :aria-expanded="calAberto ? 'true' : 'false'"
+          data-testid="chip-outra"
+          @click="abrirCalendario"
+        >
+          <span>{{ dataLivre ? `Outra data: ${formatarRotuloCompleto(dataLivre)}` : 'Outra data' }}</span>
+        </button>
         <p v-if="!dias.length" class="chips__vazio">Carregando os próximos dias de jogo…</p>
-        <div v-if="outra" class="campo">
-          <label for="outra-data">Escolha a data</label>
-          <input
-            id="outra-data"
-            v-model="dataLivre"
-            name="outra-data"
-            type="date"
-            :min="minData"
-            :max="maxData"
-            :aria-invalid="validacaoData.erro ? 'true' : undefined"
-            :aria-describedby="validacaoData.erro ? 'outra-data-erro' : aConfirmar ? 'outra-data-aviso' : undefined"
-          />
+        <div v-if="calAberto" ref="popup" class="calendario-pop">
+          <BaseCalendario :model-value="dataLivre" :min="minData" :max="maxData" :desabilitar="bloqueada" @update:model-value="escolherData" @fechar="fecharCalendario" />
+        </div>
+        <div v-if="outra && (validacaoData.erro || aConfirmar)" class="campo">
           <p v-if="validacaoData.erro" id="outra-data-erro" class="campo__erro" data-testid="erro-data">{{ validacaoData.erro }}</p>
           <p v-else-if="aConfirmar" id="outra-data-aviso" class="campo__aviso" data-testid="aviso-data">
             Esse dia não é de jogo normal. A equipe confirma pelo WhatsApp se dá para abrir.

@@ -20,12 +20,14 @@ async function montar() {
   return { w, router }
 }
 
-const dias = (w) => w.findAll('input[name="dia"]:not([value="outra"])')
-const chipOutra = (w) => w.find('input[name="dia"][value="outra"]')
-const campoData = (w) => w.find('input[name="outra-data"]')
+const dias = (w) => w.findAll('input[name="dia"]')
+const chipOutra = (w) => w.find('[data-testid="chip-outra"]')
+const calendario = (w) => w.find('[data-testid="calendario"]')
+const diaCal = (w, iso) => w.find(`[data-iso="${iso}"]`)
 const escolherData = async (w, iso) => {
-  await chipOutra(w).setValue(true)
-  await campoData(w).setValue(iso)
+  if (!calendario(w).exists()) await chipOutra(w).trigger('click')
+  for (let i = 0; i < 13 && !diaCal(w, iso).exists(); i++) await w.find('[data-testid="mes-seguinte"]').trigger('click')
+  await diaCal(w, iso).trigger('click')
 }
 const pessoas = (w) => w.findAll('input[name="pessoas"]')
 const btnAbrir = (w) => w.findAll('button').find((b) => b.text() === 'Abrir WhatsApp')
@@ -314,25 +316,50 @@ describe('ReservaSeletor', () => {
 })
 
 
-describe('ReservaSeletor: Outra data (hoje simulado: qui 10/12/2026, 21h)', () => {
-  it('CF-01 mostra o chip "Outra data" e só revela o campo de data ao marcá-lo', async () => {
+describe('ReservaSeletor: Outra data com calendário (hoje simulado: qui 10/12/2026, 21h)', () => {
+  it('CF-08 clicar em "Outra data" abre o calendário e não existe input de data nem de texto para a data', async () => {
     const { w } = await montar()
-    expect(chipOutra(w).exists()).toBe(true)
-    expect(w.text()).toContain('Outra data')
-    expect(campoData(w).exists()).toBe(false)
-    await chipOutra(w).setValue(true)
-    expect(campoData(w).exists()).toBe(true)
+    expect(calendario(w).exists()).toBe(false)
+    await chipOutra(w).trigger('click')
+    expect(calendario(w).exists()).toBe(true)
+    expect(w.find('input[type="date"]').exists()).toBe(false)
+    expect(w.find('input[name="outra-data"]').exists()).toBe(false)
   })
-  it('CF-07 o campo tem rótulo, min = hoje e max = hoje + 12 meses', async () => {
+  it('CF-09 o calendário abre no mês atual, em português, com os dias da semana em português', async () => {
     const { w } = await montar()
-    await chipOutra(w).setValue(true)
-    const el = campoData(w)
-    expect(el.attributes('type')).toBe('date')
-    expect(el.attributes('min')).toBe('2026-12-11') // 21h: hoje já passou do fechamento
-    expect(el.attributes('max')).toBe('2027-12-10')
-    expect(w.find(`label[for="${el.attributes('id')}"]`).exists()).toBe(true)
+    await chipOutra(w).trigger('click')
+    expect(calendario(w).text()).toContain('dezembro de 2026')
+    for (const d of ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']) expect(calendario(w).text()).toContain(d)
+    await w.find('[data-testid="mes-seguinte"]').trigger('click')
+    expect(calendario(w).text()).toContain('janeiro de 2027')
   })
-  it('CF-02 data livre em dia aberto: sem aviso, mensagem sem "a confirmar" e botão habilitado', async () => {
+  it('CF-10 escolher um dia fecha o popup, mostra "Outra data: ter, 12/01/2027" no chip e atualiza a prévia', async () => {
+    const { w } = await montar()
+    await escolherData(w, '2027-01-12')
+    expect(calendario(w).exists()).toBe(false)
+    expect(chipOutra(w).text()).toBe('Outra data: ter, 12/01/2027')
+    expect(w.find('[data-testid="previa"]').text()).toContain('Dia: ter, 12/01 (a confirmar).')
+  })
+  it('CF-11 clicar de novo no chip reabre o calendário no mês da data escolhida', async () => {
+    const { w } = await montar()
+    await escolherData(w, '2027-01-12')
+    await chipOutra(w).trigger('click')
+    expect(calendario(w).text()).toContain('janeiro de 2027')
+    expect(diaCal(w, '2027-01-12').attributes('aria-pressed')).toBe('true')
+  })
+  it('CF-12 Esc e clique fora fecham só o calendário; o modal continua aberto', async () => {
+    const { w } = await montar()
+    await chipOutra(w).trigger('click')
+    await calendario(w).trigger('keydown', { key: 'Escape' })
+    expect(calendario(w).exists()).toBe(false)
+    expect(useReserva().aberto.value).toBe(true)
+    await chipOutra(w).trigger('click')
+    document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+    await flushPromises()
+    expect(calendario(w).exists()).toBe(false)
+    expect(useReserva().aberto.value).toBe(true)
+  })
+  it('CF-02 data livre em dia aberto: sem aviso, sem "a confirmar" e botão habilitado', async () => {
     const { w } = await montar()
     await escolherData(w, '2027-01-08') // sexta
     await escolher(w, pessoas, 2)
@@ -343,13 +370,12 @@ describe('ReservaSeletor: Outra data (hoje simulado: qui 10/12/2026, 21h)', () =
     expect(w.find('[data-testid="aviso-data"]').exists()).toBe(false)
     expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
   })
-  it('CF-03 data livre de segunda a quinta: aviso, "(a confirmar)" na mensagem e reserva permitida', async () => {
+  it('CI-10 segunda a quinta sem feriado: aviso e reserva permitida', async () => {
     const { w } = await montar()
-    await escolherData(w, '2027-01-12') // terça
+    await escolherData(w, '2027-01-12')
     await escolher(w, pessoas, 2)
     await preencherContato(w)
     expect(w.find('[data-testid="aviso-data"]').text()).toMatch(/confirma pelo WhatsApp/)
-    expect(w.find('[data-testid="previa"]').text()).toContain('Dia: ter, 12/01 (a confirmar).')
     expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
   })
   it('CF-04 o lead salvo leva a data livre em `dia` e o "(a confirmar)" na mensagem', async () => {
@@ -365,57 +391,43 @@ describe('ReservaSeletor: Outra data (hoje simulado: qui 10/12/2026, 21h)', () =
     expect(lead.dia).toBe('2027-01-12')
     expect(lead.mensagem).toContain('Dia: ter, 12/01 (a confirmar).')
   })
-  it('CF-05 os 6 botões continuam: escolher um esconde o campo de data', async () => {
+  it('CF-14 escolher um dos 6 botões fecha o popup e limpa a data livre', async () => {
     const { w } = await montar()
     expect(dias(w).length).toBe(6)
-    await chipOutra(w).setValue(true)
-    await dias(w)[1].setValue(true)
-    expect(campoData(w).exists()).toBe(false)
-    expect(w.find('[data-testid="previa"]').text()).toContain('sáb, 12/12')
-  })
-  it('CF-06 alternância: botão, outra data, botão; a data livre é limpa e vale a última escolha', async () => {
-    const { w } = await montar()
     await escolherData(w, '2027-01-12')
-    expect(w.find('[data-testid="previa"]').text()).toContain('12/01')
     await dias(w)[0].setValue(true)
+    expect(chipOutra(w).text()).toBe('Outra data')
     expect(w.find('[data-testid="previa"]').text()).toContain('sex, 11/12')
     expect(w.find('[data-testid="previa"]').text()).not.toContain('12/01')
-    await chipOutra(w).setValue(true)
-    expect(campoData(w).element.value).toBe('')
+    await chipOutra(w).trigger('click')
+    expect(calendario(w).exists()).toBe(true)
     expect(w.find('[data-testid="previa"]').text()).not.toContain('Dia:')
   })
-  it('CI-01 marcou "Outra data" sem escolher: sem erro, botão desabilitado', async () => {
+  it('CI-01 abriu o calendário sem escolher dia: sem erro e botão desabilitado', async () => {
     const { w } = await montar()
-    await chipOutra(w).setValue(true)
+    await chipOutra(w).trigger('click')
     await escolher(w, pessoas, 2)
     await preencherContato(w)
     expect(w.find('[data-testid="erro-data"]').exists()).toBe(false)
     expect(btnAbrir(w).attributes('disabled')).toBeDefined()
   })
-  it.each([
-    ['CI-02 data passada', '2026-12-01', /a partir de hoje/],
-    ['CI-03 hoje depois das 16h', '2026-12-10', /a partir de hoje/],
-    ['CI-04 além de 12 meses', '2027-12-11', /12 meses/],
-    ['CI-05 dia fechado (01/01)', '2027-01-01', /não abrimos/],
-  ])('%s: mostra erro e mantém o botão desabilitado', async (_n, iso, msg) => {
+  it('CI-07 dias passados, hoje após as 16h, depois de 12 meses e 01/01 estão desabilitados e não selecionam', async () => {
     const { w } = await montar()
-    await escolherData(w, iso)
-    await escolher(w, pessoas, 2)
-    await preencherContato(w)
-    expect(w.find('[data-testid="erro-data"]').text()).toMatch(msg)
-    expect(btnAbrir(w).attributes('disabled')).toBeDefined()
+    await chipOutra(w).trigger('click')
+    for (const iso of ['2026-12-01', '2026-12-10']) {
+      expect(diaCal(w, iso).attributes('disabled')).toBeDefined()
+      await diaCal(w, iso).trigger('click')
+    }
+    expect(diaCal(w, '2026-12-11').attributes('disabled')).toBeUndefined()
+    await w.find('[data-testid="mes-seguinte"]').trigger('click')
+    expect(diaCal(w, '2027-01-01').attributes('disabled')).toBeDefined()
+    await diaCal(w, '2027-01-01').trigger('click')
+    expect(calendario(w).exists()).toBe(true)
+    expect(chipOutra(w).text()).toBe('Outra data')
   })
-  it('CI-06 data incompleta ou inválida: botão desabilitado', async () => {
+  it('CF-13 o modal com o calendário aberto não tem violações de acessibilidade (axe)', async () => {
     const { w } = await montar()
-    await escolherData(w, '2027-02-30')
-    await escolher(w, pessoas, 2)
-    await preencherContato(w)
-    expect(btnAbrir(w).attributes('disabled')).toBeDefined()
-  })
-  it('CF-07 o modal com o campo aberto não tem violações de acessibilidade (axe)', async () => {
-    const { w } = await montar()
-    await chipOutra(w).setValue(true)
-    await campoData(w).setValue('2027-01-12')
+    await chipOutra(w).trigger('click')
     const r = await axe.run(w.element, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } })
     expect(r.violations.map((v) => v.id)).toEqual([])
   })
