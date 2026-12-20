@@ -112,6 +112,6 @@ Data: 2026-12-20
 
 - Ao marcar "Sim" em "Tem alguém com menos de 14 anos?", o campo da idade abre **ao lado** do "Sim" (mesma linha), não abaixo.
 - O campo pede só a **idade do mais novo** (um número, rótulo acessível "Idade do mais novo"); se vierem várias idades, vale a menor.
-- Validação: obrigatório, mínimo 8 anos, menor que 14. Mensagem do WhatsApp: "Temos menores de 14 anos: o mais novo tem N anos."
+- ~~Validação: obrigatório, mínimo 8 anos, menor que 14.~~ **Revisto:** a idade é opcional e nunca bloqueia nem mostra erro. Quem não puder jogar agora fica no contato (lead) e a equipe qualifica pelo WhatsApp / CRM. Sem idade: "Temos menores de 14 anos.". Mensagem do WhatsApp com idade: "Temos menores de 14 anos: o mais novo tem N anos."
 - Lead: mesma coluna `idades`, sem migração.
 - [x] Testes: `seletor.spec.js` (CF-15, CI-03) e `whatsapp.spec.js` (CF-03, CI-11). Conferido em 375px.

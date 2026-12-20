@@ -52,23 +52,25 @@ describe('whatsapp: validação', () => {
     expect(r.ok).toBe(false)
     expect(r.erros.pessoas).toMatch(/dois jogos/i)
   })
-  it('CI-03 menor sem idades bloqueia e explica', () => {
+  it('CF-16 menor sem idade informada NÃO bloqueia: a equipe qualifica pelo WhatsApp', () => {
     const r = validarReserva({ ...ok, temMenor: true, idades: '  ' })
-    expect(r.ok).toBe(false)
-    expect(r.erros.idades).toBeTruthy()
+    expect(r.ok).toBe(true)
+    expect(r.erros.idades).toBeUndefined()
   })
-  it('CI-03 idade abaixo de 8 anos é rejeitada com a regra', () => {
-    const r = validarReserva({ ...ok, temMenor: true, idades: '6 e 10' })
-    expect(r.erros.idades).toMatch(/8 anos/)
+  it('CF-16 idade fora da faixa (abaixo de 8, 14 ou mais, ou texto) também não bloqueia o contato', () => {
+    for (const idades of ['6', '14', '20', 'abc', '6 e 10']) {
+      const r = validarReserva({ ...ok, temMenor: true, idades })
+      expect(r.ok, idades).toBe(true)
+      expect(r.erros.idades, idades).toBeUndefined()
+    }
   })
-  it('CI-03 idades válidas passam', () => {
-    expect(validarReserva({ ...ok, temMenor: true, idades: '9' }).ok).toBe(true)
-    expect(validarReserva({ ...ok, temMenor: true, idades: '9 e 12' }).ok).toBe(true)
+  it('CF-16 sem idade, a mensagem avisa que há menores e não cita idade', () => {
+    const m = montarMensagem({ ...ok, temMenor: true, idades: '' })
+    expect(m).toContain('Temos menores de 14 anos.')
+    expect(m).not.toContain('mais novo')
   })
-  it('CI-11 a idade do mais novo precisa ser menor que 14 e pedir um número', () => {
-    expect(validarReserva({ ...ok, temMenor: true, idades: '14' }).erros.idades).toMatch(/menos de 14/)
-    expect(validarReserva({ ...ok, temMenor: true, idades: 'abc' }).erros.idades).toMatch(/idade do mais novo/)
-    expect(validarReserva({ ...ok, temMenor: true, idades: '13' }).ok).toBe(true)
+  it('CF-16 idade abaixo do mínimo segue na mensagem para a equipe qualificar', () => {
+    expect(montarMensagem({ ...ok, temMenor: true, idades: '6' })).toContain('o mais novo tem 6 anos')
   })
 })
 

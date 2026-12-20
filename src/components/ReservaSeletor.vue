@@ -91,14 +91,13 @@ onMounted(() => {
 const pessoasNum = computed(() => (pessoas.value === 'mais' ? 'mais' : pessoas.value ? Number(pessoas.value) : null))
 const temMenor = computed(() => menor.value === 'sim')
 const validacao = computed(() =>
-  validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value, temMenor: temMenor.value, idades: idades.value }),
+  validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value }),
 )
 // só mostramos erros que o usuário precisa corrigir, não os campos ainda vazios
 const errosVisiveis = computed(() => {
   const e = validacao.value.erros
   const lista = []
   if (pessoas.value === 'mais' && e.pessoas) lista.push(e.pessoas)
-  if (temMenor.value && e.idades) lista.push(e.idades)
   return lista
 })
 
@@ -267,8 +266,8 @@ async function copiar() {
         <div class="linha-menor" data-testid="linha-menor">
           <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
           <div v-if="temMenor" class="campo campo--idade">
-            <label for="idades" class="sr-only">Idade do mais novo</label>
-            <input id="idades" v-model="idades" name="idades" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Idade do mais novo" :aria-description="`Idade mínima: ${negocio.idadeMinima} anos`" />
+            <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
+            <input id="idades" v-model="idades" name="idades" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Idade do mais novo (opcional)" />
           </div>
         </div>
       </fieldset>
