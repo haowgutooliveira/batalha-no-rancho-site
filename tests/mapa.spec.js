@@ -5,9 +5,11 @@ const LNG = '-45.504604'
 const FTID = '0x94cc8f31bab0341b:0x9761121052c56959'
 
 describe('mapa de Como chegar aponta para a ficha oficial do Rancho', () => {
-  it('CF-01 o embed fica centrado nas coordenadas da ficha', () => {
+  it('CF-01 o embed fica centrado na ficha, com nome e coordenadas', () => {
     const u = new URL(negocio.mapas.embed)
-    expect(u.searchParams.get('q')).toBe(`${LAT},${LNG}`)
+    expect(u.searchParams.get('ll')).toBe(`${LAT},${LNG}`)
+    // o nome do negócio faz o cartão da ficha carregar (só coordenadas dá "Não foi possível carregar")
+    expect(u.searchParams.get('q')).toMatch(/^Batalha No Rancho/)
     expect(u.searchParams.get('output')).toBe('embed')
   })
   it('CF-02 "Abrir no Google Maps" abre a ficha pelo identificador do lugar', () => {
