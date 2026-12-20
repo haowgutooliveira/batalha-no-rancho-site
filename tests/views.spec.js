@@ -104,9 +104,9 @@ describe('Obrigado', () => {
 })
 
 describe('Blog', () => {
-  it('CF-13 o hub lista os 4 artigos', async () => {
+  it('CF-13 o hub lista os 8 artigos', async () => {
     const { w } = await ir('/blog')
-    expect(w.findAll('[data-testid="post-card"]').length).toBe(4)
+    expect(w.findAll('[data-testid="post-card"]').length).toBe(8)
   })
   it('CF-13 o filtro por pilar reduz a lista e pode ser limpo', async () => {
     const { w } = await ir('/blog')
@@ -115,7 +115,7 @@ describe('Blog', () => {
     expect(w.findAll('[data-testid="post-card"]').length).toBe(1)
     expect(chip.attributes('aria-pressed')).toBe('true')
     await w.findAll('.pilar-chip').find((c) => /Todos/.test(c.text())).trigger('click')
-    expect(w.findAll('[data-testid="post-card"]').length).toBe(4)
+    expect(w.findAll('[data-testid="post-card"]').length).toBe(8)
   })
   it('CF-15 o artigo mostra o player do YouTube direto, sem botão intermediário', async () => {
     const { w } = await ir('/blog/roteiro-campos-do-jordao')

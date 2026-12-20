@@ -437,6 +437,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .artigo__corpo table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
 .artigo__corpo th, .artigo__corpo td { border: 1px solid var(--areia-escura); padding: .6rem; text-align: left; vertical-align: top; min-width: 130px; }
 .artigo__corpo th { background: var(--areia); }
+.artigo__corpo img { display: block; max-width: 100%; height: auto; margin: 1.6rem 0; border-radius: var(--raio); }
 .artigo__corpo blockquote { margin: 1.6rem 0; padding: .2rem 0 .2rem 1.2rem; border-left: 4px solid var(--laranja); font-weight: 600; }
 .artigo__aviso { margin: 2.4em 0 .6em; font-family: var(--manuscrito); font-weight: 700; font-size: 1.9rem; color: var(--acao); transform: rotate(-1.5deg); }
 .sumario { background: #fff; border-radius: var(--raio); padding: .4rem 1.25rem .9rem; box-shadow: 0 1px 0 var(--borda); }

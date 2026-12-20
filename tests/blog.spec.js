@@ -68,7 +68,7 @@ describe('blog', () => {
     const arquivos = import.meta.glob('../src/content/blog/*.md', { query: '?raw', import: 'default', eager: true })
     const posts = montarPosts(arquivos)
     const players = posts.reduce((n, p) => n + (p.html.match(/<iframe /g) || []).length, 0)
-    expect(players).toBe(10)
+    expect(players).toBe(23)
     for (const p of posts) {
       expect(p.html).not.toContain('Assista:')
     }
@@ -82,6 +82,13 @@ describe('blog', () => {
     const { html } = renderMarkdown('[Assista: Algo](https://exemplo.com/watch?v=abc123)')
     expect(html).not.toContain('<iframe')
     expect(html).toContain('href="https://exemplo.com/watch?v=abc123"')
+  })
+
+  it('CF-19 imagem interna do artigo recebe a base do site e carrega sob demanda', () => {
+    const { html } = renderMarkdown('![texto alternativo](/img/blog/x.svg)')
+    expect(html).toMatch(/<img src="[^"]*\/img\/blog\/x\.svg"/)
+    expect(html).toContain('alt="texto alternativo"')
+    expect(html).toContain('loading="lazy"')
   })
 
   it('CF-13 links internos recebem a base do site e abertura no mesmo site', () => {
