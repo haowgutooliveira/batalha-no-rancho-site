@@ -70,7 +70,7 @@ const prova = [
 ]
 
 const faq = [
-  ['O que está incluso?', 'Estão incluídos 100 bolinhas, máscara, colete, marcador e macacão, para você jogar protegido e sem se preocupar. Não cobramos estacionamento nem entrada no Rancho. Se quiser continuar jogando, a recarga de bolinhas é cobrada à parte.'],
+  ['O que está incluso?', 'Estão incluídos 100 bolinhas, máscara, colete, marcador e macacão, para você jogar protegido e sem se preocupar. Não cobramos estacionamento nem entrada no Rancho. Se quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.'],
   ['Quanto custa?', 'O valor é passado pela equipe no WhatsApp, junto com os horários disponíveis. É só tocar em Reservar pelo WhatsApp.'],
   ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Na reserva, informe a idade de cada participante.`],
   ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, colete e macacão estão no preço, e a pressão do marcador é ajustada para os menores.'],

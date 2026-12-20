@@ -74,7 +74,7 @@ Além do campo de paintball, o Rancho reúne tirolesa de 800 metros, passeio a c
 
 ## O que está incluso e o equipamento de proteção
 
-No paintball, o equipamento de proteção é obrigatório e vem de fábrica nos bons campos: máscara, colete e macacão. No Batalha no Rancho, o jogo já inclui 100 bolinhas, máscara, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de bolinhas é cobrada à parte.
+No paintball, o equipamento de proteção é obrigatório e vem de fábrica nos bons campos: máscara, colete e macacão. No Batalha no Rancho, o jogo já inclui 100 bolinhas, máscara, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.
 
 ### Para que serve cada item
 

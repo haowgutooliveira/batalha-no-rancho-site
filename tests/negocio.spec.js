@@ -6,7 +6,7 @@ describe('negocio (fonte única de dados)', () => {
     expect(negocio.preco).toBeUndefined()
     expect(negocio.recarga?.valor).toBeUndefined()
     expect(dados.valorGrupo).toBeUndefined()
-    expect(negocio.recarga).toEqual({ bolinhas: 100 })
+    expect(negocio.recarga).toEqual({ tiros: 50 })
     expect(negocio.bolinhasInclusas).toBe(100)
     expect(negocio.pessoas).toEqual({ min: 2, max: 10 })
     expect(negocio.jogosPorDia).toBe(8)
@@ -32,3 +32,18 @@ describe('negocio (fonte única de dados)', () => {
     expect(negocio.whatsapp).toBe('5512996367882')
   })
 })
+
+describe('recarga de 50 tiros em todo o código do site', () => {
+  it('CI-01 nenhuma view nem componente diz recarga de bolinhas ou de 100', () => {
+    const fontes = import.meta.glob(['../src/views/*.vue', '../src/components/**/*.vue'], {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    })
+    expect(Object.keys(fontes).length).toBeGreaterThan(5)
+    for (const [arq, txt] of Object.entries(fontes)) {
+      expect(txt, arq).not.toMatch(/recarga de (100 )?bolinhas|recarga de 100/i)
+    }
+  })
+})
+
