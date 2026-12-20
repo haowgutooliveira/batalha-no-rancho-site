@@ -41,14 +41,14 @@ Agora há também prova social real: 9 avaliações 5 estrelas do Google Meu Neg
     Sem texto ou sem autor não renderiza; nota fora de 1–5 vira 5.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [KIT-03] `BaseDepoimento` — Testes: figure/blockquote/figcaption; estrelas com rótulo acessível; inicial do avatar; variante destaque; sem texto ou autor não renderiza; nota inválida = 5
-- [ ] [CF-01] Dados: 9 depoimentos reais em `depoimentos.js` — Testes: 9 itens, todos com texto, autor e origem Google; nenhum com R$, "preço" ou emoji
-- [ ] [CF-02] Topo em tela cheia — Testes: `.hero.home-topo` com a foto `topo-time` prioritária, h1 e textos atuais, botão de reserva, polaroids
-- [ ] [CF-03] Cartões de jogo — Testes: os 3 links para `/reservar?p=` continuam (testes atuais)
-- [ ] [CF-04] Depoimentos na Home — Testes: `[data-bloco="depoimentos"]` com 1 destaque ("O melhor paintball de Campos do Jordão") e 8 cartões; nota 4,8 do Google
-- [ ] [CF-05] Incluso em painel — Testes: textos atuais (incluso, estacionamento) continuam
-- [ ] [CF-06] Mosaico do campo — Testes: 6 fotos com alt no `[data-bloco="campo"]`
-- [ ] [CF-07] Depoimentos na /reservar e na /obrigado com o componente — Testes: os blocos aparecem com 9 depoimentos
-- [ ] [CI-01] Sem depoimentos cadastrados, os 3 blocos somem — Testes: com a lista vazia (mock), nenhum `[data-bloco="depoimentos"]`
-- [ ] [CI-02] Copy da Home intacta — Testes: os textos atuais do h1, lead, apoio e títulos de seção continuam presentes
-- [ ] [CI-03] Regressão e acessibilidade — Testes: um h1, axe sem violações na Home, sem R$, suíte inteira verde
+- [x] [KIT-03] `BaseDepoimento` — Testes: figure/blockquote/figcaption; estrelas com rótulo acessível; inicial do avatar; variante destaque; sem texto ou autor não renderiza; nota inválida = 5
+- [x] [CF-01] Dados: 9 depoimentos reais em `depoimentos.js` — Testes: 9 itens, todos com texto, autor e origem Google; nenhum com R$, "preço" ou emoji
+- [x] [CF-02] Topo em tela cheia — Testes: `.hero.home-topo` com a foto `topo-time` prioritária, h1 e textos atuais, botão de reserva, polaroids
+- [x] [CF-03] Cartões de jogo — Testes: os 3 links para `/reservar?p=` continuam (testes atuais)
+- [x] [CF-04] Depoimentos na Home — Testes: `[data-bloco="depoimentos"]` com 1 destaque ("O melhor paintball de Campos do Jordão") e 8 cartões; nota 4,8 do Google
+- [x] [CF-05] Incluso em painel — Testes: textos atuais (incluso, estacionamento) continuam
+- [x] [CF-06] Mosaico do campo — Testes: 6 fotos com alt no `[data-bloco="campo"]`
+- [x] [CF-07] Depoimentos na /reservar e na /obrigado com o componente — Testes: os blocos aparecem com 9 depoimentos
+- [x] [CI-01] Sem depoimentos cadastrados, os 3 blocos somem — Testes: com a lista vazia (mock), nenhum `[data-bloco="depoimentos"]`
+- [x] [CI-02] Copy da Home intacta — Testes: os textos atuais do h1, lead, apoio e títulos de seção continuam presentes
+- [x] [CI-03] Regressão e acessibilidade — Testes: um h1, axe sem violações na Home, sem R$, suíte inteira verde
