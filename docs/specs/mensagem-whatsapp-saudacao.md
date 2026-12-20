@@ -48,3 +48,6 @@ Infelizes:
 
 ## Verificação
 - `npm run test:unit` verde, `npm run build` ok, prévia conferida em 375px e desktop.
+
+## Rodada 2: setas na idade do mais novo
+- O campo "Idade" ganhou setas para cima e para baixo (botões, funcionam no celular) e as setas do teclado. Vazio: seta para cima começa em 8 (idade mínima do jogo) e para baixo em 13; teto 14, piso 1. Testes: `seletor.spec.js` CF-20.

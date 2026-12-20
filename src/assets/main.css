@@ -607,3 +607,13 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .linha-menor__sufixo { margin-left: -.4rem; font-size: .85rem; font-weight: 600; line-height: 1.15; flex: 1 1 auto; min-width: 0; }
 
 .msg-linhas { white-space: pre-line; }
+
+.linha-menor .campo--idade { flex: 0 0 6rem; }
+.idade-passo { position: relative; }
+.idade-passo input { padding-right: 1.9rem; }
+.idade-passo__seta { position: absolute; right: 2px; width: 28px; height: 22px; padding: 0; border: 0; background: transparent; color: var(--tinta); font-size: .7rem; line-height: 1; cursor: pointer; border-radius: 4px; }
+.idade-passo__seta--mais { top: 3px; }
+.idade-passo__seta--menos { bottom: 3px; }
+.idade-passo__seta:hover:not(:disabled) { background: #efe6d2; }
+.idade-passo__seta:disabled { opacity: .3; cursor: not-allowed; }
+.idade-passo__seta:focus-visible { outline: 3px solid var(--acao); outline-offset: 1px; }

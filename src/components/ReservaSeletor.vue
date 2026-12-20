@@ -96,6 +96,20 @@ function soIdade(e) {
   idades.value = v
   e.target.value = v
 }
+const IDADE_MAX = 14
+const IDADE_MIN = 1
+const idadeNum = computed(() => (idades.value === '' ? null : Number(idades.value)))
+// seta para cima: vazio começa na idade mínima do jogo; seta para baixo: vazio começa em 13
+function ajustarIdade(delta) {
+  const atual = idadeNum.value
+  if (atual === null) idades.value = String(delta > 0 ? negocio.idadeMinima : IDADE_MAX - 1)
+  else idades.value = String(Math.min(IDADE_MAX, Math.max(IDADE_MIN, atual + delta)))
+}
+function tecladoIdade(e) {
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
+  e.preventDefault()
+  ajustarIdade(e.key === 'ArrowUp' ? 1 : -1)
+}
 const temMenor = computed(() => menor.value === 'sim')
 const validacao = computed(() =>
   validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value }),
@@ -276,7 +290,11 @@ async function copiar() {
           <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
           <div v-if="temMenor" class="campo campo--idade">
             <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
-            <input id="idades" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Idade" @input="soIdade" />
+            <div class="idade-passo">
+              <input id="idades" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Idade" @input="soIdade" @keydown="tecladoIdade" />
+              <button type="button" class="idade-passo__seta idade-passo__seta--mais" aria-label="Aumentar idade" data-testid="idade-mais" :disabled="idadeNum === IDADE_MAX" @click="ajustarIdade(1)">▲</button>
+              <button type="button" class="idade-passo__seta idade-passo__seta--menos" aria-label="Diminuir idade" data-testid="idade-menos" :disabled="idadeNum !== null && idadeNum <= IDADE_MIN" @click="ajustarIdade(-1)">▼</button>
+            </div>
           </div>
           <span v-if="temMenor" class="linha-menor__sufixo" data-testid="sufixo-idade" aria-hidden="true">do mais novo</span>
         </div>
