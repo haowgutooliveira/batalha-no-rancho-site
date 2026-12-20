@@ -41,7 +41,7 @@ O Pixel da Meta recebe `PageView` (a cada rota), `Lead` em `reserva_iniciada` (`
 
 ## Leads (Supabase)
 
-O seletor de reserva grava cada lead na tabela `public.leads` do Supabase **antes** de abrir o WhatsApp (se não gravar, o WhatsApp não abre). O esquema está em `supabase/migrations/`. A chave pública (anon) só consegue inserir; a leitura é pelo painel do Supabase (Table Editor).
+O seletor de reserva (6 botões de dia mais "Outra data": qualquer data até 12 meses; seg a qui sem feriado vai como "a confirmar") grava cada lead na tabela `public.leads` do Supabase **antes** de abrir o WhatsApp (se não gravar, o WhatsApp não abre). O esquema está em `supabase/migrations/`. A chave pública (anon) só consegue inserir; a leitura é pelo painel do Supabase (Table Editor).
 
 Defina as variáveis de repositório `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (Settings → Secrets and variables → Actions → Variables). Nunca coloque a chave `service_role` no site nem no repositório.
 

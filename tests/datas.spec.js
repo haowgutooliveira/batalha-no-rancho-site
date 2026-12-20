@@ -1,4 +1,4 @@
-import { proximosDiasAbertos, proximoJogo, formatarRotulo } from '../src/lib/datas.js'
+import { proximosDiasAbertos, proximoJogo, formatarRotulo, validarOutraData } from '../src/lib/datas.js'
 
 const d = (s) => new Date(s) // horário local: 'YYYY-MM-DDTHH:mm:00'
 
@@ -82,5 +82,33 @@ describe('datas: dias de jogo', () => {
     expect(dias.map((x) => x.iso)).toEqual(['2027-01-02', '2027-01-03', '2027-01-08'])
     const outro = proximosDiasAbertos({ hoje: d('2027-12-27T10:00:00'), quantidade: 4, feriados, fechados: diasFechados })
     expect(outro.map((x) => x.iso)).not.toContain('2028-01-01')
+  })
+})
+
+describe('datas: validarOutraData (hoje = qui 10/12/2026 às 10h)', () => {
+  const hoje = new Date('2026-12-10T10:00:00')
+  const v = (iso, h = hoje) => validarOutraData({ iso, hoje: h, feriados, fechados: diasFechados })
+  it('sexta futura é válida e não precisa confirmar', () => {
+    expect(v('2026-12-11')).toEqual({ ok: true, erro: '', aConfirmar: false })
+  })
+  it('terça sem feriado é válida, mas a confirmar', () => {
+    expect(v('2027-01-12')).toMatchObject({ ok: true, aConfirmar: true })
+  })
+  it('feriado em dia de semana não precisa confirmar', () => {
+    expect(v('2026-12-25')).toMatchObject({ ok: true, aConfirmar: false }) // Natal, sexta
+    expect(v('2027-04-21')).toMatchObject({ ok: true, aConfirmar: false }) // Tiradentes, quarta
+  })
+  it('hoje antes das 16h vale; depois das 16h é passado', () => {
+    expect(v('2026-12-10')).toMatchObject({ ok: true, aConfirmar: true })
+    expect(v('2026-12-10', new Date('2026-12-10T16:30:00')).ok).toBe(false)
+  })
+  it('data passada, vazia, inválida, fechada e além de 12 meses são recusadas', () => {
+    expect(v('2026-12-09')).toMatchObject({ ok: false, erro: expect.stringMatching(/a partir de hoje/) })
+    expect(v('')).toEqual({ ok: false, erro: '', aConfirmar: false })
+    expect(v('2027-02-30').ok).toBe(false)
+    expect(v('abc').ok).toBe(false)
+    expect(v('2027-01-01')).toMatchObject({ ok: false, erro: expect.stringMatching(/não abrimos/) })
+    expect(v('2027-12-10').ok).toBe(true)
+    expect(v('2027-12-11')).toMatchObject({ ok: false, erro: expect.stringMatching(/12 meses/) })
   })
 })

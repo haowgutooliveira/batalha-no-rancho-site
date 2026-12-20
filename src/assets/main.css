@@ -385,6 +385,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .contato legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
 .campo input:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
 .campo input[aria-invalid='true'] { border-color: #b3261e; }
+.campo__aviso { margin: 0; font-size: .85rem; font-weight: 600; color: var(--tinta); background: #f6ecd0; border-radius: var(--raio); padding: .5rem .7rem; }
 .campo__erro { margin: 0; font-size: .85rem; font-weight: 600; color: #b3261e; }
 .caixa { display: grid; gap: .35rem; }
 .caixa__rotulo { display: flex; gap: .65rem; align-items: flex-start; font-size: .9rem; line-height: 1.4; cursor: pointer; }

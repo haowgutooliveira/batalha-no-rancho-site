@@ -7,9 +7,9 @@ const ABERTURA = {
 }
 const ABERTURA_PADRAO = 'Oi! Quero reservar um horário no Batalha no Rancho.'
 
-export function montarMensagem({ origem, dia, pessoas, temMenor, idades }) {
+export function montarMensagem({ origem, dia, pessoas, temMenor, idades, aConfirmar }) {
   const partes = [ABERTURA[origem] || ABERTURA_PADRAO]
-  if (dia) partes.push(`Dia: ${dia}.`)
+  if (dia) partes.push(`Dia: ${dia}${aConfirmar ? ' (a confirmar)' : ''}.`)
   if (pessoas) partes.push(`Somos ${pessoas} pessoas.`)
   if (temMenor && idades && idades.trim()) partes.push(`Temos menores de 14 anos, com idades: ${idades.trim()}.`)
   partes.push('Quais horários estão livres?')

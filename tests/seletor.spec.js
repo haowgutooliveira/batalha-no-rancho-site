@@ -5,6 +5,7 @@ import ReservaSeletor from '../src/components/ReservaSeletor.vue'
 import { useReserva } from '../src/composables/useReserva.js'
 import { feriados } from '../src/data/feriados.js'
 import { montarMensagem, montarUrl } from '../src/lib/whatsapp.js'
+import axe from 'axe-core'
 
 async function montar() {
   const router = createRouter({
@@ -19,7 +20,13 @@ async function montar() {
   return { w, router }
 }
 
-const dias = (w) => w.findAll('input[name="dia"]')
+const dias = (w) => w.findAll('input[name="dia"]:not([value="outra"])')
+const chipOutra = (w) => w.find('input[name="dia"][value="outra"]')
+const campoData = (w) => w.find('input[name="outra-data"]')
+const escolherData = async (w, iso) => {
+  await chipOutra(w).setValue(true)
+  await campoData(w).setValue(iso)
+}
 const pessoas = (w) => w.findAll('input[name="pessoas"]')
 const btnAbrir = (w) => w.findAll('button').find((b) => b.text() === 'Abrir WhatsApp')
 const campo = (w, nome) => w.find(`input[name="${nome}"]`)
@@ -303,5 +310,113 @@ describe('ReservaSeletor', () => {
     await flushPromises()
     expect(writeText).toHaveBeenCalled()
     expect(w.find('[role="status"]').text()).toMatch(/copiada/i)
+  })
+})
+
+
+describe('ReservaSeletor: Outra data (hoje simulado: qui 10/12/2026, 21h)', () => {
+  it('CF-01 mostra o chip "Outra data" e só revela o campo de data ao marcá-lo', async () => {
+    const { w } = await montar()
+    expect(chipOutra(w).exists()).toBe(true)
+    expect(w.text()).toContain('Outra data')
+    expect(campoData(w).exists()).toBe(false)
+    await chipOutra(w).setValue(true)
+    expect(campoData(w).exists()).toBe(true)
+  })
+  it('CF-07 o campo tem rótulo, min = hoje e max = hoje + 12 meses', async () => {
+    const { w } = await montar()
+    await chipOutra(w).setValue(true)
+    const el = campoData(w)
+    expect(el.attributes('type')).toBe('date')
+    expect(el.attributes('min')).toBe('2026-12-11') // 21h: hoje já passou do fechamento
+    expect(el.attributes('max')).toBe('2027-12-10')
+    expect(w.find(`label[for="${el.attributes('id')}"]`).exists()).toBe(true)
+  })
+  it('CF-02 data livre em dia aberto: sem aviso, mensagem sem "a confirmar" e botão habilitado', async () => {
+    const { w } = await montar()
+    await escolherData(w, '2027-01-08') // sexta
+    await escolher(w, pessoas, 2)
+    await preencherContato(w)
+    const previa = w.find('[data-testid="previa"]').text()
+    expect(previa).toContain('Dia: sex, 08/01.')
+    expect(previa).not.toContain('a confirmar')
+    expect(w.find('[data-testid="aviso-data"]').exists()).toBe(false)
+    expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
+  })
+  it('CF-03 data livre de segunda a quinta: aviso, "(a confirmar)" na mensagem e reserva permitida', async () => {
+    const { w } = await montar()
+    await escolherData(w, '2027-01-12') // terça
+    await escolher(w, pessoas, 2)
+    await preencherContato(w)
+    expect(w.find('[data-testid="aviso-data"]').text()).toMatch(/confirma pelo WhatsApp/)
+    expect(w.find('[data-testid="previa"]').text()).toContain('Dia: ter, 12/01 (a confirmar).')
+    expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
+  })
+  it('CF-04 o lead salvo leva a data livre em `dia` e o "(a confirmar)" na mensagem', async () => {
+    const f = supabaseOk()
+    vi.stubGlobal('fetch', f)
+    const { w } = await montar()
+    await escolherData(w, '2027-01-12')
+    await escolher(w, pessoas, 2)
+    await preencherContato(w)
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    const lead = JSON.parse(f.mock.calls[0][1].body)
+    expect(lead.dia).toBe('2027-01-12')
+    expect(lead.mensagem).toContain('Dia: ter, 12/01 (a confirmar).')
+  })
+  it('CF-05 os 6 botões continuam: escolher um esconde o campo de data', async () => {
+    const { w } = await montar()
+    expect(dias(w).length).toBe(6)
+    await chipOutra(w).setValue(true)
+    await dias(w)[1].setValue(true)
+    expect(campoData(w).exists()).toBe(false)
+    expect(w.find('[data-testid="previa"]').text()).toContain('sáb, 12/12')
+  })
+  it('CF-06 alternância: botão, outra data, botão; a data livre é limpa e vale a última escolha', async () => {
+    const { w } = await montar()
+    await escolherData(w, '2027-01-12')
+    expect(w.find('[data-testid="previa"]').text()).toContain('12/01')
+    await dias(w)[0].setValue(true)
+    expect(w.find('[data-testid="previa"]').text()).toContain('sex, 11/12')
+    expect(w.find('[data-testid="previa"]').text()).not.toContain('12/01')
+    await chipOutra(w).setValue(true)
+    expect(campoData(w).element.value).toBe('')
+    expect(w.find('[data-testid="previa"]').text()).not.toContain('Dia:')
+  })
+  it('CI-01 marcou "Outra data" sem escolher: sem erro, botão desabilitado', async () => {
+    const { w } = await montar()
+    await chipOutra(w).setValue(true)
+    await escolher(w, pessoas, 2)
+    await preencherContato(w)
+    expect(w.find('[data-testid="erro-data"]').exists()).toBe(false)
+    expect(btnAbrir(w).attributes('disabled')).toBeDefined()
+  })
+  it.each([
+    ['CI-02 data passada', '2026-12-01', /a partir de hoje/],
+    ['CI-03 hoje depois das 16h', '2026-12-10', /a partir de hoje/],
+    ['CI-04 além de 12 meses', '2027-12-11', /12 meses/],
+    ['CI-05 dia fechado (01/01)', '2027-01-01', /não abrimos/],
+  ])('%s: mostra erro e mantém o botão desabilitado', async (_n, iso, msg) => {
+    const { w } = await montar()
+    await escolherData(w, iso)
+    await escolher(w, pessoas, 2)
+    await preencherContato(w)
+    expect(w.find('[data-testid="erro-data"]').text()).toMatch(msg)
+    expect(btnAbrir(w).attributes('disabled')).toBeDefined()
+  })
+  it('CI-06 data incompleta ou inválida: botão desabilitado', async () => {
+    const { w } = await montar()
+    await escolherData(w, '2027-02-30')
+    await escolher(w, pessoas, 2)
+    await preencherContato(w)
+    expect(btnAbrir(w).attributes('disabled')).toBeDefined()
+  })
+  it('CF-07 o modal com o campo aberto não tem violações de acessibilidade (axe)', async () => {
+    const { w } = await montar()
+    await chipOutra(w).setValue(true)
+    await campoData(w).setValue('2027-01-12')
+    const r = await axe.run(w.element, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } })
+    expect(r.violations.map((v) => v.id)).toEqual([])
   })
 })

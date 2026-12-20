@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useReserva } from '../composables/useReserva.js'
-import { proximosDiasAbertos, formatarRotulo } from '../lib/datas.js'
+import { proximosDiasAbertos, formatarRotulo, validarOutraData, minOutraData, maxOutraData } from '../lib/datas.js'
 import { montarMensagem, montarUrl, validarReserva } from '../lib/whatsapp.js'
 import { lerOrigem } from '../lib/origem.js'
 import { track } from '../lib/tracking.js'
@@ -21,6 +21,20 @@ const { aberto, fechar } = useReserva()
 const dlg = ref(null)
 const dias = ref([])
 const dia = ref('')
+const dataLivre = ref('')
+const hoje = ref(new Date())
+const outra = computed(() => dia.value === 'outra')
+const minData = computed(() => minOutraData(hoje.value))
+const maxData = computed(() => maxOutraData(hoje.value))
+const validacaoData = computed(() =>
+  outra.value ? validarOutraData({ iso: dataLivre.value, hoje: hoje.value, feriados, fechados: diasFechados }) : null,
+)
+// dia efetivo da reserva: o botão escolhido ou a data livre (vazia até ser válida)
+const diaIso = computed(() => (outra.value ? (validacaoData.value.ok ? dataLivre.value : '') : dia.value))
+const aConfirmar = computed(() => !!validacaoData.value?.aConfirmar)
+watch(dia, (v) => {
+  if (v !== 'outra') dataLivre.value = ''
+})
 const pessoas = ref('')
 const menor = ref('nao')
 const idades = ref('')
@@ -40,6 +54,7 @@ let gatilho = null
 const opcoesPessoas = [...Array(negocio.pessoas.max - negocio.pessoas.min + 1)].map((_, i) => negocio.pessoas.min + i)
 
 onMounted(() => {
+  hoje.value = new Date()
   dias.value = proximosDiasAbertos({ hoje: new Date(), quantidade: 6, feriados, fechados: diasFechados })
   origem.value = lerOrigem(window.location.search, window.sessionStorage)
 })
@@ -47,7 +62,7 @@ onMounted(() => {
 const pessoasNum = computed(() => (pessoas.value === 'mais' ? 'mais' : pessoas.value ? Number(pessoas.value) : null))
 const temMenor = computed(() => menor.value === 'sim')
 const validacao = computed(() =>
-  validarReserva({ dia: dia.value, pessoas: pessoasNum.value, temMenor: temMenor.value, idades: idades.value }),
+  validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value, temMenor: temMenor.value, idades: idades.value }),
 )
 // só mostramos erros que o usuário precisa corrigir, não os campos ainda vazios
 const errosVisiveis = computed(() => {
@@ -66,7 +81,8 @@ const podeEnviar = computed(() => validacao.value.ok && contato.value.ok && !sal
 const mensagem = computed(() =>
   montarMensagem({
     origem: origem.value,
-    dia: dia.value ? formatarRotulo(dia.value) : '',
+    dia: diaIso.value ? formatarRotulo(diaIso.value) : '',
+    aConfirmar: aConfirmar.value,
     pessoas: pessoasNum.value === 'mais' ? '' : pessoasNum.value,
     temMenor: temMenor.value,
     idades: idades.value,
@@ -115,7 +131,7 @@ async function abrir() {
   const lead = montarLead({
     nome: nome.value,
     whatsapp: whatsapp.value,
-    dia: dia.value,
+    dia: diaIso.value,
     pessoas: pessoasNum.value,
     temMenor: temMenor.value,
     idades: idades.value,
@@ -131,7 +147,7 @@ async function abrir() {
     salvando.value = false
     return
   }
-  track('seletor_concluido', { pessoas: pessoasNum.value, tem_menor: temMenor.value, dia: dia.value, origem: origem.value || 'direto' })
+  track('seletor_concluido', { pessoas: pessoasNum.value, tem_menor: temMenor.value, dia: diaIso.value, origem: origem.value || 'direto' })
   try {
     window.sessionStorage.setItem('bnr_ultima_msg', msg)
   } catch {
@@ -179,7 +195,28 @@ async function copiar() {
           <input v-model="dia" type="radio" name="dia" :value="d.iso" />
           <span>{{ d.rotulo }}<small v-if="d.nomeFeriado"> · {{ d.nomeFeriado }}</small></span>
         </label>
+        <label v-if="dias.length" class="chip">
+          <input v-model="dia" type="radio" name="dia" value="outra" />
+          <span>Outra data</span>
+        </label>
         <p v-if="!dias.length" class="chips__vazio">Carregando os próximos dias de jogo…</p>
+        <div v-if="outra" class="campo">
+          <label for="outra-data">Escolha a data</label>
+          <input
+            id="outra-data"
+            v-model="dataLivre"
+            name="outra-data"
+            type="date"
+            :min="minData"
+            :max="maxData"
+            :aria-invalid="validacaoData.erro ? 'true' : undefined"
+            :aria-describedby="validacaoData.erro ? 'outra-data-erro' : aConfirmar ? 'outra-data-aviso' : undefined"
+          />
+          <p v-if="validacaoData.erro" id="outra-data-erro" class="campo__erro" data-testid="erro-data">{{ validacaoData.erro }}</p>
+          <p v-else-if="aConfirmar" id="outra-data-aviso" class="campo__aviso" data-testid="aviso-data">
+            Esse dia não é de jogo normal. A equipe confirma pelo WhatsApp se dá para abrir.
+          </p>
+        </div>
       </fieldset>
 
       <fieldset class="chips">

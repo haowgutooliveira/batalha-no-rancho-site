@@ -62,3 +62,15 @@ describe('whatsapp: validação', () => {
     expect(validarReserva({ ...ok, temMenor: true, idades: '9 e 12' }).ok).toBe(true)
   })
 })
+
+describe('montarMensagem: dia a confirmar', () => {
+  it('acrescenta "(a confirmar)" ao dia quando aConfirmar é verdadeiro', () => {
+    const m = montarMensagem({ origem: null, dia: 'ter, 12/01', pessoas: 4, temMenor: false, idades: '', aConfirmar: true })
+    expect(m).toContain('Dia: ter, 12/01 (a confirmar).')
+  })
+  it('sem aConfirmar a mensagem não muda', () => {
+    const m = montarMensagem({ origem: null, dia: 'sex, 08/01', pessoas: 4, temMenor: false, idades: '' })
+    expect(m).toContain('Dia: sex, 08/01.')
+    expect(m).not.toContain('confirmar)')
+  })
+})

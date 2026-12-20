@@ -40,3 +40,40 @@ export function proximosDiasAbertos({ hoje = new Date(), quantidade = 6, feriado
 }
 
 export const proximoJogo = (opts = {}) => proximosDiasAbertos({ ...opts, quantidade: 1 })[0]
+
+const PRAZO_MESES = 12
+
+function isoValido(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '')
+  if (!m) return false
+  const [a, mes, d] = [Number(m[1]), Number(m[2]), Number(m[3])]
+  const dt = new Date(a, mes - 1, d)
+  return dt.getFullYear() === a && dt.getMonth() === mes - 1 && dt.getDate() === d
+}
+
+// primeiro dia que a data livre aceita: hoje, ou amanhã se o Batalha já fechou
+export function minOutraData(hoje = new Date()) {
+  const dt = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())
+  if (horaFechada(hoje)) dt.setDate(dt.getDate() + 1)
+  return toIso(dt)
+}
+
+// último dia aceito: hoje + 12 meses
+export function maxOutraData(hoje = new Date()) {
+  return toIso(new Date(hoje.getFullYear(), hoje.getMonth() + PRAZO_MESES, hoje.getDate()))
+}
+
+// valida a data livre do modal; seg a qui sem feriado é aceita, mas a confirmar pelo WhatsApp
+export function validarOutraData({ iso, hoje = new Date(), feriados = [], fechados = [] } = {}) {
+  if (!iso) return { ok: false, erro: '', aConfirmar: false }
+  const falha = (erro) => ({ ok: false, erro, aConfirmar: false })
+  if (!isoValido(iso)) return falha('Informe uma data válida.')
+  if (iso < minOutraData(hoje)) return falha('Escolha uma data a partir de hoje.')
+  if (iso > maxOutraData(hoje)) return falha('Escolha uma data em até 12 meses.')
+  if ((fechados || []).includes(iso)) return falha('Nesse dia não abrimos. Escolha outra data.')
+  const [a, m, d] = iso.split('-').map(Number)
+  const dow = new Date(a, m - 1, d).getDay()
+  const feriado = (feriados || []).some((f) => f.data === iso)
+  const aberto = dow === 0 || dow === 5 || dow === 6 || feriado
+  return { ok: true, erro: '', aConfirmar: !aberto }
+}
