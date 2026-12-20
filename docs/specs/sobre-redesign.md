@@ -26,10 +26,10 @@ mostrar os 9 depoimentos reais do Google (`src/data/depoimentos.js`).
 - Reutilizados: BaseDepoimento, BaseNumero, BasePhoto, BasePolaroid, GaleriaFotos, ReserveButton. Nenhum componente novo.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [CF-01] Topo em tela cheia — Testes: `.sobre-topo` com a foto `passo-chegada` prioritária de fundo, h1, logo e polaroid
-- [ ] [CF-02] História com números — Testes: os 2 parágrafos atuais + 3 `.numero` (4,8 / 1999 / 2 mi m²)
-- [ ] [CF-03] Parede de avaliações — Testes: `[data-bloco="depoimentos"]` com 1 destaque ("O melhor paintball de Campos do Jordão.") e 8 cartões; nota 4,8 do Google
-- [ ] [CF-04] Galeria e segurança — Testes: galeria com zoom (teste atual) e bloco de segurança com o texto atual e o botão de reserva
-- [ ] [CI-01] Sem depoimentos cadastrados, o bloco some — Testes: `/sobre` entra em `depoimentos-vazio.spec.js`
-- [ ] [CI-02] Copy da /sobre intacta — Testes: h1, lead, os 2 parágrafos da história, "O campo e a turma" e o texto de segurança presentes
-- [ ] [CI-03] Regressão e acessibilidade — Testes: um h1, axe sem violações, sem R$, suíte inteira verde
+- [x] [CF-01] Topo em tela cheia — Testes: `.sobre-topo` com a foto `passo-chegada` prioritária de fundo, h1, logo e polaroid
+- [x] [CF-02] História com números — Testes: os 2 parágrafos atuais + 3 `.numero` (4,8 / 1999 / 2 mi m²)
+- [x] [CF-03] Parede de avaliações — Testes: `[data-bloco="depoimentos"]` com 1 destaque ("O melhor paintball de Campos do Jordão.") e 8 cartões; nota 4,8 do Google
+- [x] [CF-04] Galeria e segurança — Testes: galeria com zoom (teste atual) e bloco de segurança com o texto atual e o botão de reserva
+- [x] [CI-01] Sem depoimentos cadastrados, o bloco some — Testes: `/sobre` entra em `depoimentos-vazio.spec.js`
+- [x] [CI-02] Copy da /sobre intacta — Testes: h1, lead, os 2 parágrafos da história, "O campo e a turma" e o texto de segurança presentes
+- [x] [CI-03] Regressão e acessibilidade — Testes: um h1, axe sem violações, sem R$, suíte inteira verde

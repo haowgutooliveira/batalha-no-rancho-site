@@ -653,7 +653,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .numero--escuro { background: var(--tinta); color: var(--papel); }
 .numero--escuro .numero__valor { color: var(--amarelo); }
 .numero--escuro .numero__legenda { color: #e6e0d2; }
-.numero--areia { background: var(--areia); }
+.numero--areia { background: var(--areia); color: var(--tinta); }
 .numero--areia .numero__valor { color: var(--acao); }
 .numero--verde { background: var(--verde-claro); color: var(--verde); }
 @media (prefers-reduced-motion: reduce) { .etapas__item--atual .etapas__marca { animation: none; } }
@@ -819,3 +819,34 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 @media (max-width: 899px) { .home-topo__fundo::after { background: linear-gradient(180deg, rgba(20, 26, 16, .9) 0%, rgba(20, 26, 16, .82) 60%, rgba(20, 26, 16, .55) 100%); } }
 /* Home: faixas escuras de largura total (sem o recuo lateral herdado de .secao--clara/.hero) */
 .home-topo, .home-incluso { margin: 0; border-radius: 0; }
+.numero--amarelo { background: var(--amarelo); color: var(--tinta); }
+.numero--amarelo .numero__valor { color: var(--tinta); }
+
+/* /sobre: redesign (topo em tela cheia, história com números, parede de avaliações) */
+.sobre-topo { position: relative; overflow: hidden; display: block; padding: 0; background: var(--tinta); color: var(--papel); min-height: min(88svh, 720px); }
+.sobre-topo__fundo { position: absolute; inset: 0; }
+.sobre-topo__fundo .foto, .sobre-topo__fundo .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.sobre-topo__fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 26, 16, .92) 0%, rgba(20, 26, 16, .72) 50%, rgba(20, 26, 16, .25) 100%), linear-gradient(0deg, rgba(20, 26, 16, .75) 0%, rgba(20, 26, 16, 0) 45%); }
+.sobre-topo__grade { position: relative; display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; min-height: inherit; padding: clamp(64px, 9vw, 120px) 0; }
+@media (min-width: 900px) { .sobre-topo__grade { grid-template-columns: 1.3fr 1fr; } }
+.sobre-topo h1 { font-weight: 900; max-width: 11ch; }
+.sobre-topo img.logo { filter: brightness(0) invert(.94) sepia(.15); }
+.sobre-topo .lead { color: #e6e0d2; }
+.sobre-topo__foto { position: relative; display: flex; justify-content: center; }
+.sobre-topo__polaroid { position: relative; width: min(340px, 72%); transform: rotate(5deg); }
+.sobre-topo__polaroid img { aspect-ratio: 4 / 3; }
+.sobre-topo__polaroid:hover { transform: rotate(2deg) scale(1.03); }
+@media (max-width: 899px) { .sobre-topo__fundo::after { background: linear-gradient(180deg, rgba(20, 26, 16, .9) 0%, rgba(20, 26, 16, .8) 60%, rgba(20, 26, 16, .6) 100%); } }
+.sobre-historia { margin: 0; border-radius: 0; padding-bottom: clamp(40px, 6vw, 80px); }
+.sobre-historia .historia { padding-bottom: clamp(24px, 4vw, 48px); }
+.sobre-numeros { display: grid; gap: 16px; }
+@media (min-width: 640px) { .sobre-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sobre-citacao { margin-bottom: 16px; }
+.sobre-citacao blockquote { max-width: 22ch; }
+.parede-avaliacoes { columns: 4 230px; column-gap: 16px; }
+.parede-avaliacoes .depoimento { margin-bottom: 16px; }
+.sobre-galeria { padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 4vw, 40px); }
+.sobre-seguranca { padding-bottom: clamp(40px, 6vw, 72px); }
+.seguranca__texto { display: flex; gap: 20px; align-items: flex-start; }
+.seguranca__icone { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--tinta); color: var(--amarelo); display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 520px) { .seguranca__texto { flex-direction: column; } }

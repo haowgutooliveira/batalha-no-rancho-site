@@ -7,7 +7,7 @@ import { routes } from '../src/router/routes.js'
 vi.mock('../src/data/depoimentos.js', () => ({ depoimentos: [] }))
 
 describe('Sem depoimentos cadastrados', () => {
-  it.each(['/', '/reservar', '/obrigado'])('CI-01 %s não mostra o bloco de depoimentos', async (rota) => {
+  it.each(['/', '/reservar', '/obrigado', '/sobre'])('CI-01 %s não mostra o bloco de depoimentos', async (rota) => {
     const router = createRouter({ history: createMemoryHistory(), routes })
     router.push(rota)
     await router.isReady()
