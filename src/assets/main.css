@@ -817,3 +817,5 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .mosaico-home .moldura img { transition: none; } }
 @media (max-width: 899px) { .home-topo__fundo::after { background: linear-gradient(180deg, rgba(20, 26, 16, .9) 0%, rgba(20, 26, 16, .82) 60%, rgba(20, 26, 16, .55) 100%); } }
+/* Home: faixas escuras de largura total (sem o recuo lateral herdado de .secao--clara/.hero) */
+.home-topo, .home-incluso { margin: 0; border-radius: 0; }
