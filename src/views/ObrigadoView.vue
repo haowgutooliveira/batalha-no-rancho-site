@@ -46,7 +46,7 @@ async function copiar() {
 
       <div v-if="msg" class="guia-bloco">
         <p class="meta">Sua mensagem</p>
-        <p>{{ msg }}</p>
+        <p class="msg-linhas">{{ msg }}</p>
       </div>
       <p>Se o WhatsApp não abriu, copie a mensagem e envie para <strong>{{ negocio.whatsappTexto }}</strong>.</p>
       <BaseButton variant="secundario" @click="copiar">Copiar mensagem</BaseButton>

@@ -1,11 +1,12 @@
 import { negocio } from '../data/negocio.js'
 
-const ABERTURA = {
-  casal: 'Oi! Vi o Duelo de Casais e quero reservar.',
-  turma: 'Oi! Vi o anúncio da turma e quero reservar.',
-  familia: 'Oi! Vi o anúncio da família e quero reservar.',
+// saudação pela hora do aparelho: 5h00-11h59 bom dia, 12h00-17h59 boa tarde, 18h00-4h59 boa noite
+export function saudacao(agora = new Date()) {
+  const h = agora.getHours()
+  if (h >= 5 && h < 12) return 'Bom dia'
+  if (h >= 12 && h < 18) return 'Boa tarde'
+  return 'Boa noite'
 }
-const ABERTURA_PADRAO = 'Oi! Quero reservar um horário no Batalha no Rancho.'
 
 // idade do mais novo: se vierem várias idades no texto, vale a menor
 const maisNovo = (idades) => {
@@ -13,16 +14,23 @@ const maisNovo = (idades) => {
   return nums.length ? Math.min(...nums) : null
 }
 
-export function montarMensagem({ origem, dia, pessoas, temMenor, idades, aConfirmar }) {
-  const partes = [ABERTURA[origem] || ABERTURA_PADRAO]
-  if (dia) partes.push(`Dia: ${dia}${aConfirmar ? ' (a confirmar)' : ''}.`)
-  if (pessoas) partes.push(`Somos ${pessoas} pessoas.`)
+// Modelo:
+//   Boa tarde! Meu nome é Maria. Quero reservar um horário no Batalha no Rancho
+//
+//   Dia: dom, 03/01.
+//   Somos 8 pessoas. Quais horários estão livres?
+//   Temos menores de 14 anos: o mais novo tem 13 anos.
+// A origem do anúncio não entra no texto (continua gravada no lead).
+export function montarMensagem({ nome, dia, pessoas, temMenor, idades, aConfirmar, agora = new Date() }) {
+  const n = String(nome || '').trim().split(/\s+/)[0] // só o primeiro nome
+  const linhas = [`${saudacao(agora)}! ${n ? `Meu nome é ${n}. ` : ''}Quero reservar um horário no Batalha no Rancho`, '']
+  if (dia) linhas.push(`Dia: ${dia}${aConfirmar ? ' (a confirmar)' : ''}.`)
+  linhas.push(`${pessoas ? `Somos ${pessoas} pessoas. ` : ''}Quais horários estão livres?`)
   if (temMenor) {
     const novo = maisNovo(idades)
-    partes.push(novo === null ? 'Temos menores de 14 anos.' : `Temos menores de 14 anos: o mais novo tem ${novo} anos.`)
+    linhas.push(novo === null ? 'Temos menores de 14 anos.' : `Temos menores de 14 anos: o mais novo tem ${novo} anos.`)
   }
-  partes.push('Quais horários estão livres?')
-  return partes.join(' ')
+  return linhas.join('\n')
 }
 
 export const montarUrl = (mensagem, numero = negocio.whatsapp) =>

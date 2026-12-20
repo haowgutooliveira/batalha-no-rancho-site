@@ -113,16 +113,18 @@ const contato = computed(() => validarContato({ nome: nome.value, whatsapp: what
 const erroCampo = (campo) => (tocou.value[campo] || (campo !== 'aceite' && !!{ nome: nome.value, whatsapp: whatsapp.value }[campo]) ? contato.value.erros[campo] || '' : '')
 const podeEnviar = computed(() => validacao.value.ok && contato.value.ok && !salvando.value && !salvo.value)
 
-const mensagem = computed(() =>
+// a hora entra na saudação: gerar de novo no envio evita "Boa tarde" velho se o modal ficou aberto
+const gerarMensagem = () =>
   montarMensagem({
-    origem: origem.value,
+    nome: nome.value,
     dia: diaIso.value ? formatarRotulo(diaIso.value) : '',
     aConfirmar: aConfirmar.value,
     pessoas: pessoasNum.value === 'mais' ? '' : pessoasNum.value,
     temMenor: temMenor.value,
     idades: idades.value,
-  }),
-)
+    agora: new Date(),
+  })
+const mensagem = computed(gerarMensagem)
 
 watch(
   aberto,
@@ -162,7 +164,7 @@ async function abrir() {
       /* ignora */
     }
   }
-  const msg = mensagem.value
+  const msg = gerarMensagem()
   const lead = montarLead({
     nome: nome.value,
     whatsapp: whatsapp.value,
@@ -293,7 +295,7 @@ async function copiar() {
 
       <div class="previa" data-testid="previa">
         <p class="previa__rotulo">Sua mensagem</p>
-        <p>{{ mensagem }}</p>
+        <p class="msg-linhas">{{ mensagem }}</p>
       </div>
 
       <BaseAlert v-if="falhou" tipo="erro">
