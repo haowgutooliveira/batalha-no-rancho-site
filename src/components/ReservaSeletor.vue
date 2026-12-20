@@ -244,7 +244,7 @@ async function copiar() {
         <div v-if="outra && (validacaoData.erro || aConfirmar)" class="campo">
           <p v-if="validacaoData.erro" id="outra-data-erro" class="campo__erro" data-testid="erro-data">{{ validacaoData.erro }}</p>
           <p v-else-if="aConfirmar" id="outra-data-aviso" class="campo__aviso" data-testid="aviso-data">
-            Essa data é fora da nossa agenda normal de jogos, mas vale tentar! Siga com a reserva e o time do Batalha no Rancho confere pelo WhatsApp se consegue abrir o campo para o seu jogo.
+            Dia fora do calendário de jogos, mas a gente pode abrir para você. Siga com a reserva e o time confirma pelo WhatsApp se é possível.
           </p>
         </div>
       </fieldset>
