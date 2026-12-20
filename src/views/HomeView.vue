@@ -11,6 +11,8 @@ import BasePhoto from '../components/base/BasePhoto.vue'
 import BasePolaroid from '../components/base/BasePolaroid.vue'
 import MarqueeBand from '../components/base/MarqueeBand.vue'
 import { capas } from '../data/capas.js'
+import { depoimentos } from '../data/depoimentos.js'
+import BaseDepoimento from '../components/base/BaseDepoimento.vue'
 import { RouterLink } from 'vue-router'
 
 useSeo({
@@ -20,6 +22,18 @@ useSeo({
   jsonld: [schemaNegocio()],
 })
 const destaques = posts.slice(0, 3)
+// depoimentos reais do Google: o marcado com destaque vira a citação grande, os demais vão para a grade
+const citacao = depoimentos.find((d) => d.destaque)
+const outros = depoimentos.filter((d) => d !== citacao)
+// mosaico do campo: posição de cada foto no grid
+const campo = [
+  { id: 'campo-1', classe: 'mosaico-home__a' },
+  { id: 'campo-2', classe: 'mosaico-home__b' },
+  { id: 'mata-1', classe: 'mosaico-home__c' },
+  { id: 'conta', classe: 'mosaico-home__d' },
+  { id: 'passo-chegada', classe: 'mosaico-home__e' },
+  { id: 'capa-passeios', classe: 'mosaico-home__f' },
+]
 const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
 const faixa = [...negocio.inclui, 'Sexta a domingo, feriados e férias', `${h(negocio.horario.abre)} às ${h(negocio.horario.fecha)}`, `Idade mínima de ${negocio.idadeMinima} anos`]
 
@@ -32,20 +46,20 @@ onMounted(() => {
 
 <template>
   <div>
-    <section class="hero">
-      <div class="container hero__grade">
-        <div>
+    <section class="hero home-topo">
+      <div class="home-topo__fundo"><BasePhoto id="topo-time" eager decorativa sizes="100vw" /></div>
+      <div class="container home-topo__grade">
+        <div class="home-topo__texto">
           <p class="etiqueta">Campos do Jordão · Caminho do Horto Florestal</p>
-          <h1>Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
+          <h1 class="anima-sobe">Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
           <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, pescoceira, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
           <div class="hero__acoes"><ReserveButton local="topo" /></div>
           <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
         </div>
-        <div class="colagem">
-          <div class="colagem__principal"><BasePhoto id="topo-time" eager sizes="(min-width: 900px) 40vw, 90vw" /></div>
-          <BasePolaroid id="pais-filhos" legenda="Pais x Filhos" decorativa class="polaroid--a" sizes="(min-width: 900px) 18vw, 38vw" />
-          <BasePolaroid id="selfie-time" decorativa class="polaroid--b" sizes="(min-width: 900px) 12vw, 28vw" />
-          <div v-if="proximo" class="selo-proximo" data-testid="proximo-jogo-home"><div><span>Próximo jogo</span><strong>{{ proximo.rotulo }}</strong></div></div>
+        <div class="home-topo__fotos">
+          <BasePolaroid id="pais-filhos" legenda="Pais x Filhos" decorativa class="home-topo__polaroid-a" sizes="(min-width: 900px) 22vw, 48vw" />
+          <BasePolaroid id="selfie-time" decorativa class="home-topo__polaroid-b" sizes="(min-width: 900px) 16vw, 36vw" />
+          <div v-if="proximo" class="selo-proximo anima-pop" data-testid="proximo-jogo-home"><div><span>Próximo jogo</span><strong>{{ proximo.rotulo }}</strong></div></div>
         </div>
       </div>
     </section>
@@ -75,7 +89,25 @@ onMounted(() => {
       </div>
     </section>
 
-    <section class="secao--clara" aria-labelledby="incluso-titulo">
+    <section v-if="depoimentos.length" class="secao home-depoimentos" data-bloco="depoimentos">
+      <div class="container">
+        <div class="home-depoimentos__cabeca">
+          <h2>O que dizem quem já foi</h2>
+          <p class="home-depoimentos__nota">★ 4,8 no Google (315 avaliações do Aventura no Rancho)</p>
+        </div>
+        <div class="home-depoimentos__grade">
+          <div class="home-depoimentos__lado">
+            <BaseDepoimento v-if="citacao" :texto="citacao.texto" :autor="citacao.autor" :origem="citacao.origem" :nota="citacao.nota" destaque />
+            <div class="moldura home-depoimentos__foto"><BasePhoto id="passo-times" decorativa sizes="(min-width: 900px) 36vw, 100vw" /></div>
+          </div>
+          <div class="depoimentos-grade depoimentos-grade--2">
+            <BaseDepoimento v-for="d in outros" :key="d.autor + d.texto" :texto="d.texto" :autor="d.autor" :origem="d.origem" :nota="d.nota" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao--clara home-incluso" data-bloco="incluso" aria-labelledby="incluso-titulo">
       <div class="preco-painel">
         <div>
           <h2 id="incluso-titulo">O que está incluso no jogo</h2>
@@ -102,20 +134,15 @@ onMounted(() => {
       </div>
     </section>
 
-    <section class="secao" style="padding-top: clamp(72px, 10vw, 140px)">
+    <section class="secao" data-bloco="campo" style="padding-top: clamp(72px, 10vw, 140px)">
       <div class="container">
         <div class="secao-titulo secao-titulo--dividido">
           <h2>O campo: barricadas no meio da mata</h2>
           <p class="lead">Troncos, barricadas de madeira e araucárias fazem a cobertura do jogo.</p>
         </div>
-        <div class="mosaico">
-          <div class="moldura"><BasePhoto id="campo-1" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura"><BasePhoto id="campo-2" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura"><BasePhoto id="conta" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura"><BasePhoto id="mata-1" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura"><BasePhoto id="passo-chegada" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-          <div class="moldura"><BasePhoto id="capa-passeios" sizes="(min-width: 760px) 33vw, 100vw" /></div>
-        </div>
+        <ul class="mosaico-home">
+          <li v-for="f in campo" :key="f.id" class="moldura" :class="f.classe"><BasePhoto :id="f.id" sizes="(min-width: 760px) 33vw, 50vw" /></li>
+        </ul>
       </div>
     </section>
 

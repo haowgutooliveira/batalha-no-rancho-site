@@ -13,6 +13,9 @@ import BatalhaCard from '../src/components/base/BatalhaCard.vue'
 import StickyReserveBar from '../src/components/base/StickyReserveBar.vue'
 import BasePolaroid from '../src/components/base/BasePolaroid.vue'
 import MarqueeBand from '../src/components/base/MarqueeBand.vue'
+import BaseEtapas from '../src/components/base/BaseEtapas.vue'
+import BaseNumero from '../src/components/base/BaseNumero.vue'
+import BaseDepoimento from '../src/components/base/BaseDepoimento.vue'
 import { useReserva } from '../src/composables/useReserva.js'
 
 beforeEach(() => {
@@ -222,5 +225,89 @@ describe('BaseButton seta', () => {
     const w = mount(BaseButton, { props: { seta: true }, slots: { default: 'Ir' } })
     expect(w.classes()).toContain('btn--seta')
     expect(w.text()).toBe('Ir')
+  })
+})
+
+describe('BaseEtapas', () => {
+  const etapas = [
+    { titulo: 'Pedido enviado', texto: 'Feito.', estado: 'feito' },
+    { titulo: 'Resposta no WhatsApp', texto: 'Agora.', estado: 'atual' },
+    { titulo: 'Horário confirmado', texto: 'Depois.', estado: 'pendente' },
+  ]
+  it('KIT-01 renderiza uma lista ordenada com uma etapa por item, título e texto', () => {
+    const w = mount(BaseEtapas, { props: { etapas } })
+    expect(w.element.tagName).toBe('OL')
+    expect(w.findAll('li').length).toBe(3)
+    expect(w.findAll('li')[0].text()).toContain('Pedido enviado')
+    expect(w.findAll('li')[0].text()).toContain('Feito.')
+  })
+  it('KIT-01 só a etapa atual tem aria-current="step" e classe de estado', () => {
+    const w = mount(BaseEtapas, { props: { etapas } })
+    const li = w.findAll('li')
+    expect(li.map((l) => l.attributes('aria-current'))).toEqual([undefined, 'step', undefined])
+    expect(li[0].classes()).toContain('etapas__item--feito')
+    expect(li[2].classes()).toContain('etapas__item--pendente')
+  })
+  it('KIT-01 etapa feita é anunciada como concluída para leitor de tela', () => {
+    const w = mount(BaseEtapas, { props: { etapas } })
+    expect(w.findAll('li')[0].find('.sr-only').text()).toMatch(/concluída/i)
+  })
+  it('KIT-01 estado inválido vira pendente', () => {
+    const w = mount(BaseEtapas, { props: { etapas: [{ titulo: 'X', estado: 'qualquer' }] } })
+    expect(w.find('li').classes()).toContain('etapas__item--pendente')
+    expect(w.find('li').attributes('aria-current')).toBeUndefined()
+  })
+  it('KIT-01 lista vazia não renderiza nada', () => {
+    const w = mount(BaseEtapas, { props: { etapas: [] } })
+    expect(w.find('ol').exists()).toBe(false)
+  })
+})
+
+describe('BaseNumero', () => {
+  it('KIT-02 mostra o número e a legenda na variante pedida', () => {
+    const w = mount(BaseNumero, { props: { numero: '1999', legenda: 'no ecoturismo', variante: 'escuro' } })
+    expect(w.find('.numero__valor').text()).toBe('1999')
+    expect(w.find('.numero__legenda').text()).toBe('no ecoturismo')
+    expect(w.classes()).toContain('numero--escuro')
+  })
+  it('KIT-02 variante amarelo (para fundo escuro)', () => {
+    const w = mount(BaseNumero, { props: { numero: '1', legenda: 'x', variante: 'amarelo' } })
+    expect(w.classes()).toContain('numero--amarelo')
+  })
+  it('KIT-02 variante inválida cai em areia', () => {
+    const w = mount(BaseNumero, { props: { numero: '1', legenda: 'x', variante: 'roxo' } })
+    expect(w.classes()).toContain('numero--areia')
+  })
+})
+
+describe('BaseDepoimento', () => {
+  const props = { texto: 'Experiência muito bacana.', autor: 'Rodrigo Fontenele', origem: 'Avaliação no Google' }
+  it('KIT-03 mostra o texto em blockquote e autor e origem na legenda', () => {
+    const w = mount(BaseDepoimento, { props })
+    expect(w.element.tagName).toBe('FIGURE')
+    expect(w.find('blockquote').text()).toBe('Experiência muito bacana.')
+    expect(w.find('figcaption').text()).toContain('Rodrigo Fontenele')
+    expect(w.find('figcaption').text()).toContain('Avaliação no Google')
+  })
+  it('KIT-03 estrelas com rótulo acessível e avatar com a inicial', () => {
+    const w = mount(BaseDepoimento, { props })
+    expect(w.find('[role="img"]').attributes('aria-label')).toBe('5 de 5 estrelas')
+    expect(w.find('.depoimento__avatar').text()).toBe('R')
+    expect(w.find('.depoimento__avatar').attributes('aria-hidden')).toBe('true')
+  })
+  it('KIT-03 variante destaque', () => {
+    const w = mount(BaseDepoimento, { props: { ...props, destaque: true } })
+    expect(w.classes()).toContain('depoimento--destaque')
+  })
+  it('KIT-03 nota fora de 1 a 5 vira 5', () => {
+    for (const nota of [0, 9, 'x']) {
+      const w = mount(BaseDepoimento, { props: { ...props, nota } })
+      expect(w.find('[role="img"]').attributes('aria-label')).toBe('5 de 5 estrelas')
+    }
+    expect(mount(BaseDepoimento, { props: { ...props, nota: 4 } }).find('[role="img"]').attributes('aria-label')).toBe('4 de 5 estrelas')
+  })
+  it('KIT-03 sem texto ou sem autor não renderiza', () => {
+    expect(mount(BaseDepoimento, { props: { ...props, texto: '' } }).find('figure').exists()).toBe(false)
+    expect(mount(BaseDepoimento, { props: { ...props, autor: '  ' } }).find('figure').exists()).toBe(false)
   })
 })
