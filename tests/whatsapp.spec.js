@@ -1,22 +1,62 @@
-import { montarMensagem, montarUrl, validarReserva } from '../src/lib/whatsapp.js'
+import { montarMensagem, montarUrl, validarReserva, saudacao } from '../src/lib/whatsapp.js'
 
 describe('whatsapp: mensagem', () => {
   const base = { dia: 'sáb, 12/12', pessoas: 4, temMenor: false, idades: '' }
 
-  it('CF-03 sem origem usa a abertura padrão e leva dia e pessoas', () => {
-    const m = montarMensagem({ ...base })
-    expect(m).toContain('Quero reservar um horário no Batalha no Rancho')
-    expect(m).toContain('sáb, 12/12')
-    expect(m).toContain('4 pessoas')
-    expect(m).toContain('Quais horários estão livres?')
+  const tarde = new Date('2026-12-20T15:00:00')
+  it('CF-01 modelo completo: saudação, nome, pedido, linha em branco, dia, pessoas + pergunta e menores', () => {
+    const m = montarMensagem({ nome: 'Maria Silva', dia: 'dom, 03/01', pessoas: 8, temMenor: true, idades: '13', agora: tarde })
+    expect(m).toBe(
+      [
+        'Boa tarde! Meu nome é Maria. Quero reservar um horário no Batalha no Rancho',
+        '',
+        'Dia: dom, 03/01.',
+        'Somos 8 pessoas. Quais horários estão livres?',
+        'Temos menores de 14 anos: o mais novo tem 13 anos.',
+      ].join('\n'),
+    )
   })
-  it('CF-03 cada origem muda só a abertura', () => {
-    expect(montarMensagem({ ...base, origem: 'casal' })).toContain('Duelo de Casais')
-    expect(montarMensagem({ ...base, origem: 'turma' })).toContain('anúncio da turma')
-    expect(montarMensagem({ ...base, origem: 'familia' })).toContain('anúncio da família')
+  it.each([
+    ['04:59', 'Boa noite'],
+    ['05:00', 'Bom dia'],
+    ['11:59', 'Bom dia'],
+    ['12:00', 'Boa tarde'],
+    ['17:59', 'Boa tarde'],
+    ['18:00', 'Boa noite'],
+    ['00:00', 'Boa noite'],
+  ])('CF-02 às %s a saudação é "%s"', (hora, texto) => {
+    expect(saudacao(new Date(`2026-12-20T${hora}:00`))).toBe(texto)
+  })
+  it('CF-08 só o primeiro nome entra na mensagem (sobrenome e espaços extras ficam de fora)', () => {
+    for (const nome of ['Maria Silva', '  Maria   da Silva Souza ', 'Maria']) {
+      expect(montarMensagem({ ...base, nome, agora: tarde }).split('\n')[0]).toBe('Boa tarde! Meu nome é Maria. Quero reservar um horário no Batalha no Rancho')
+    }
+  })
+  it('CF-03 sem nome (ou só espaços) omite "Meu nome é"', () => {
+    for (const nome of [undefined, '', '   ']) {
+      const m = montarMensagem({ ...base, nome, agora: tarde })
+      expect(m.split('\n')[0]).toBe('Boa tarde! Quero reservar um horário no Batalha no Rancho')
+    }
+  })
+  it('CF-04 sem menores não há linha de menores; com menores sem idade só avisa', () => {
+    expect(montarMensagem({ ...base, agora: tarde })).not.toContain('menores')
+    const m = montarMensagem({ ...base, temMenor: true, idades: '', agora: tarde })
+    expect(m.split('\n').pop()).toBe('Temos menores de 14 anos.')
+  })
+  it('CF-05 a origem do anúncio não aparece na mensagem', () => {
+    const m = montarMensagem({ ...base, origem: 'casal', agora: tarde })
+    expect(m).not.toMatch(/Duelo de Casais|anúncio|Oi!/)
+  })
+  it('CF-07 dia a confirmar fica na linha do dia', () => {
+    expect(montarMensagem({ ...base, dia: 'ter, 12/01', aConfirmar: true, agora: tarde })).toContain('\nDia: ter, 12/01 (a confirmar).\n')
+  })
+  it('CI-02 sem dia a linha "Dia" some; sem pessoas fica só a pergunta', () => {
+    expect(montarMensagem({ nome: 'Ana', dia: '', pessoas: 4, agora: tarde })).not.toContain('Dia:')
+    const so = montarMensagem({ nome: 'Ana', agora: tarde })
+    expect(so.split('\n')).toEqual(['Boa tarde! Meu nome é Ana. Quero reservar um horário no Batalha no Rancho', '', 'Quais horários estão livres?'])
   })
   it('CF-03 informa a idade do mais novo quando há menores', () => {
-    const m = montarMensagem({ ...base, temMenor: true, idades: '9' })
+    const m = montarMensagem({ ...base, temMenor: true, idades: '9', agora: tarde })
     expect(m).toContain('menores de 14 anos')
     expect(m).toContain('o mais novo tem 9 anos')
   })
@@ -29,8 +69,9 @@ describe('whatsapp: mensagem', () => {
     expect(url).toContain('Oi!%20Quero')
     expect(url).toContain('hor%C3%A1rios%3F')
   })
-  it('CF-03 uma pessoa a mais usa singular/plural corretos', () => {
-    expect(montarMensagem({ ...base, pessoas: 2 })).toContain('2 pessoas')
+  it('CF-06 a URL do WhatsApp leva as quebras de linha (%0A)', () => {
+    const url = montarUrl(montarMensagem({ ...base, agora: tarde }), '5512996367882')
+    expect(url).toContain('%0A%0ADia')
   })
 })
 
@@ -83,5 +124,22 @@ describe('montarMensagem: dia a confirmar', () => {
     const m = montarMensagem({ origem: null, dia: 'sex, 08/01', pessoas: 4, temMenor: false, idades: '' })
     expect(m).toContain('Dia: sex, 08/01.')
     expect(m).not.toContain('confirmar)')
+  })
+})
+
+describe('varredura: frases antigas da mensagem', () => {
+  it('CI-04 nenhum texto antigo da mensagem sobra no src/', async () => {
+    const { readdirSync, readFileSync, statSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const arquivos = (dir) =>
+      readdirSync(dir).flatMap((n) => {
+        const p = join(dir, n)
+        return statSync(p).isDirectory() ? arquivos(p) : /\.(vue|js)$/.test(p) ? [p] : []
+      })
+    for (const f of arquivos('src')) {
+      const t = readFileSync(f, 'utf8')
+      expect(t, f).not.toMatch(/Oi! (Vi|Quero)/)
+      expect(t, f).not.toMatch(/Duelo de Casais e quero reservar/)
+    }
   })
 })
