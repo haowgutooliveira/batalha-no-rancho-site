@@ -31,7 +31,7 @@ export const negocio = {
   // Ponto OFICIAL: ficha "Batalha No Rancho" no Google Maps. Não use o texto do endereço
   // (a geocodificação cai ~480 m à frente, num restaurante).
   mapas: {
-    embed: 'https://www.google.com/maps?q=Batalha+No+Rancho,+Campos+do+Jord%C3%A3o&ll=-22.68984,-45.504604&z=17&output=embed',
+    embed: 'https://www.google.com/maps?q=Batalha+No+Rancho,+Campos+do+Jord%C3%A3o&ll=-22.68984,-45.504604&z=17&t=k&output=embed',
     google: 'https://www.google.com/maps?ftid=0x94cc8f31bab0341b:0x9761121052c56959',
     waze: 'https://waze.com/ul?ll=-22.68984,-45.504604&navigate=yes',
   },

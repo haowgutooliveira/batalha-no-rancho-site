@@ -11,6 +11,7 @@ describe('mapa de Como chegar aponta para a ficha oficial do Rancho', () => {
     // o nome do negócio faz o cartão da ficha carregar (só coordenadas dá "Não foi possível carregar")
     expect(u.searchParams.get('q')).toMatch(/^Batalha No Rancho/)
     expect(u.searchParams.get('output')).toBe('embed')
+    expect(u.searchParams.get('t')).toBe('k') // satélite por padrão
   })
   it('CF-02 "Abrir no Google Maps" abre a ficha pelo identificador do lugar', () => {
     const u = new URL(negocio.mapas.google)
