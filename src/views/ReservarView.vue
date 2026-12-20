@@ -75,7 +75,7 @@ const faq = [
   ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. A pressão do marcador é mais baixa que a normal e igual para todos. Na reserva, informe a idade de cada participante.`],
   ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, pescoceira, colete e macacão estão no preço, e a pressão do marcador é mais baixa que a normal, igual para todos.'],
   ['Nunca joguei. Posso ir mesmo assim?', 'Pode. Avise na reserva que é a primeira vez do grupo.'],
-  ['Que roupa devo usar?', 'Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.'],
+  ['Que roupa devo usar?', 'Venha como estiver. O macacão é a roupa certa para jogar com conforto, e o Batalha o fornece sem custo adicional. Só pedimos sapato fechado.'],
   ['E se chover ou fizer muito frio?', 'A política de chuva e remarcação é combinada com a equipe pelo WhatsApp na hora da reserva.'],
   ['Quais dias e horários vocês abrem?', 'De sexta a domingo, feriados e férias, das 10h às 16h. Reservas pelo WhatsApp.'],
   ['Quanto tempo dura?', 'Cada jogo dura cerca de 30 minutos.'],

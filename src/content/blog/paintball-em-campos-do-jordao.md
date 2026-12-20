@@ -100,11 +100,11 @@ Quem busca um passeio de aventura além do paintball pode ler o guia sobre [pass
 
 ## O que vestir e como se preparar para jogar na serra
 
-Para jogar paintball em Campos do Jordão, vá de roupa confortável e em camadas, calçado fechado com boa aderência e agasalho para esperar entre uma partida e outra. A serra tem clima frio e variável, e o macacão cobre a roupa, mas não substitui o agasalho.
+Para jogar paintball em Campos do Jordão, o essencial é o calçado fechado com boa aderência. No Batalha no Rancho, o macacão é a roupa de jogo, fornecido sem custo adicional, e garante conforto durante toda a partida.
 
 ### Roupa, calçado e o que deixar de lado
 
-Prefira calça comprida, calçado fechado e meias. Evite chinelo, sandália e roupa que prenda no movimento. Deixe objetos de valor guardados e use óculos de grau com cuidado: pergunte à equipe se a máscara comporta o seu modelo antes de entrar em campo.
+Prefira calçado fechado e meias. Evite chinelo e sandália. Deixe objetos de valor guardados e use óculos de grau com cuidado: pergunte à equipe se a máscara comporta o seu modelo antes de entrar em campo.
 
 ### Frio, chuva e horário
 
@@ -154,7 +154,7 @@ A idade mínima depende de cada campo. No Batalha no Rancho, a idade mínima é 
 
 ### Paintball dói?
 
-O paintball pode causar uma sensação de beliscão quando a bolinha atinge o corpo, e em alguns casos deixa uma marca no local. O equipamento de proteção e a roupa em camadas reduzem o desconforto. Se o seu receio é dor, jogue com macacão e agasalho por baixo e siga as regras do campo.
+O paintball pode causar uma sensação de beliscão quando a bolinha atinge o corpo, e em alguns casos deixa uma marca no local. O equipamento de proteção, com o macacão, reduz o desconforto. Se o seu receio é dor, converse com a equipe antes do jogo e siga as regras do campo.
 
 ### Quanto tempo dura uma partida de paintball?
 
@@ -162,7 +162,7 @@ No Batalha no Rancho, o jogo dura cerca de 30 minutos. A duração e o número d
 
 ### Que roupa usar para jogar paintball?
 
-Use roupa confortável, calça comprida, calçado fechado e agasalho, porque a serra é fria e variável. O macacão fornecido cobre a roupa, e a máscara protege o rosto. Evite chinelo, roupa solta que prenda e objetos de valor. Em dias frios, leve uma peça extra para trocar depois do jogo.
+Use calçado fechado. No Batalha no Rancho, o macacão é a roupa de jogo e é fornecido sem custo adicional, e a máscara protege o rosto. Evite chinelo e deixe objetos de valor guardados.
 
 ### Pode jogar paintball na chuva?
 

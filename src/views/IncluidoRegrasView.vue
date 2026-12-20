@@ -65,7 +65,7 @@ const indice = [
         <article id="roupa" class="regra regra--areia">
           <span class="regra__destaque">Sapato fechado</span>
           <h2>O que vestir</h2>
-          <p>Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.</p>
+          <p>Venha como estiver. O macacão é a roupa certa para jogar com conforto, e o Batalha o fornece sem custo adicional. Só pedimos sapato fechado.</p>
         </article>
         <article id="chuva" class="regra regra--musgo">
           <span class="regra__destaque">Pelo WhatsApp</span>
