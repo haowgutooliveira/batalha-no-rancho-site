@@ -744,3 +744,18 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .anima-pop { animation: anima-pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
 .anima-sobe { animation: anima-sobe .8s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .anima-pop, .anima-sobe { animation: none; } .obrigado-convite__polaroid:hover { transform: rotate(4deg); } }
+
+/* kit: depoimento real (estrelas, texto, avatar, autor, origem) */
+.depoimento { margin: 0; background: #fffdf8; border: 1px solid var(--borda); border-radius: var(--raio); padding: clamp(20px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 14px; break-inside: avoid; }
+.depoimento__estrelas { display: inline-flex; gap: 2px; color: #b7791f; }
+.depoimento__estrela--vazia { color: var(--areia-escura); }
+.depoimento blockquote { margin: 0; font-size: 1.02rem; line-height: 1.55; color: var(--tinta); text-wrap: pretty; }
+.depoimento figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: .92rem; line-height: 1.3; }
+.depoimento figcaption strong { display: block; }
+.depoimento__origem { display: block; color: var(--cinza); font-size: .84rem; }
+.depoimento__avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--verde); color: var(--papel); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+.depoimento--destaque { background: var(--tinta); border-color: var(--tinta); color: var(--papel); padding: clamp(28px, 4vw, 48px); }
+.depoimento--destaque .depoimento__estrelas { color: var(--amarelo); }
+.depoimento--destaque blockquote { color: var(--papel); font-size: clamp(1.8rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+.depoimento--destaque .depoimento__origem { color: #cfc8b8; }
+.depoimento--destaque .depoimento__avatar { background: var(--amarelo); color: var(--tinta); }
