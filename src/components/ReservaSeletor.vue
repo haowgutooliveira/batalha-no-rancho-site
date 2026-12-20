@@ -111,6 +111,18 @@ function tecladoIdade(e) {
   ajustarIdade(e.key === 'ArrowUp' ? 1 : -1)
 }
 const temMenor = computed(() => menor.value === 'sim')
+// o botão "Idade" vira o input no clique; com idade já preenchida o input fica sempre visível
+const editandoIdade = ref(false)
+const mostrarInputIdade = computed(() => editandoIdade.value || idades.value !== '')
+const inputIdade = ref(null)
+async function abrirIdade() {
+  editandoIdade.value = true
+  await nextTick()
+  inputIdade.value?.focus()
+}
+watch(temMenor, (v) => {
+  if (!v) editandoIdade.value = false
+})
 const validacao = computed(() =>
   validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value }),
 )
@@ -133,7 +145,8 @@ const gerarMensagem = () =>
     nome: nome.value,
     dia: diaIso.value ? formatarRotulo(diaIso.value) : '',
     aConfirmar: aConfirmar.value,
-    pessoas: pessoasNum.value === 'mais' ? '' : pessoasNum.value,
+    feriado: feriados.find((f) => f.data === diaIso.value)?.nome || '',
+    pessoas: pessoasNum.value,
     temMenor: temMenor.value,
     idades: idades.value,
     agora: new Date(),
@@ -239,9 +252,10 @@ async function copiar() {
         <button type="button" class="seletor__fechar" aria-label="Fechar" @click="dlg.close()">×</button>
       </header>
       <p class="seletor__lead">Escolha, deixe seu contato e a mensagem sai pronta. O horário é confirmado pelo WhatsApp. Sem sinal.</p>
+      <p class="seletor__nota" data-testid="nota-obrigatorio"><span class="obrigatorio" aria-hidden="true">*</span> Campo obrigatório</p>
 
       <fieldset class="chips">
-        <legend>Qual dia?</legend>
+        <legend>Qual dia? <span class="obrigatorio" aria-hidden="true">*</span></legend>
         <label v-for="d in dias" :key="d.iso" class="chip">
           <input v-model="dia" type="radio" name="dia" :value="d.iso" />
           <span>{{ d.rotulo }}<small v-if="d.nomeFeriado"> · {{ d.nomeFeriado }}</small></span>
@@ -272,7 +286,7 @@ async function copiar() {
       </fieldset>
 
       <fieldset class="chips">
-        <legend>Quantas pessoas vão jogar?</legend>
+        <legend>Quantas pessoas vão jogar? <span class="obrigatorio" aria-hidden="true">*</span></legend>
         <label v-for="n in opcoesPessoas" :key="n" class="chip">
           <input v-model="pessoas" type="radio" name="pessoas" :value="String(n)" />
           <span>{{ n }}</span>
@@ -289,12 +303,15 @@ async function copiar() {
         <div class="linha-menor" data-testid="linha-menor">
           <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
           <div v-if="temMenor" class="campo campo--idade">
-            <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
-            <div class="idade-passo">
-              <input id="idades" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Idade" @input="soIdade" @keydown="tecladoIdade" />
-              <button type="button" class="idade-passo__seta idade-passo__seta--mais" aria-label="Aumentar idade" data-testid="idade-mais" :disabled="idadeNum === IDADE_MAX" @click="ajustarIdade(1)">▲</button>
-              <button type="button" class="idade-passo__seta idade-passo__seta--menos" aria-label="Diminuir idade" data-testid="idade-menos" :disabled="idadeNum !== null && idadeNum <= IDADE_MIN" @click="ajustarIdade(-1)">▼</button>
-            </div>
+            <button v-if="!mostrarInputIdade" type="button" class="idade-botao" data-testid="idade-botao" aria-label="Idade do mais novo (opcional)" @click="abrirIdade">Idade</button>
+            <template v-else>
+              <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
+              <div class="idade-passo">
+                <input id="idades" ref="inputIdade" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" @input="soIdade" @keydown="tecladoIdade" />
+                <button type="button" class="idade-passo__seta idade-passo__seta--mais" aria-label="Aumentar idade" data-testid="idade-mais" :disabled="idadeNum === IDADE_MAX" @click="ajustarIdade(1)">▲</button>
+                <button type="button" class="idade-passo__seta idade-passo__seta--menos" aria-label="Diminuir idade" data-testid="idade-menos" :disabled="idadeNum !== null && idadeNum <= IDADE_MIN" @click="ajustarIdade(-1)">▼</button>
+              </div>
+            </template>
           </div>
           <span v-if="temMenor" class="linha-menor__sufixo" data-testid="sufixo-idade" aria-hidden="true">do mais novo</span>
         </div>
@@ -304,9 +321,9 @@ async function copiar() {
 
       <fieldset class="contato">
         <legend>Seus dados</legend>
-        <BaseField id="nome" v-model="nome" label="Seu nome" autocomplete="name" maxlength="80" :erro="erroCampo('nome')" @blur="tocou.nome = true" />
-        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" type="tel" inputmode="tel" autocomplete="tel" :formatar="mascararWhatsapp" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
-        <BaseCheckbox id="aceite" v-model="aceite" :erro="erroCampo('aceite')" @update:model-value="tocou.aceite = true">
+        <BaseField id="nome" v-model="nome" label="Seu nome" obrigatorio autocomplete="name" maxlength="80" :erro="erroCampo('nome')" @blur="tocou.nome = true" />
+        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" obrigatorio type="tel" inputmode="tel" autocomplete="tel" :formatar="mascararWhatsapp" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
+        <BaseCheckbox id="aceite" v-model="aceite" obrigatorio :erro="erroCampo('aceite')" @update:model-value="tocou.aceite = true">
           Autorizo a equipe a guardar meu nome e WhatsApp para falar sobre esta reserva. Veja a <RouterLink to="/privacidade" @click="fechar">política de privacidade</RouterLink>.
         </BaseCheckbox>
       </fieldset>

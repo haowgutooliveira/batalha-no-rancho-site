@@ -622,3 +622,10 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .idade-passo__seta { width: 24px; }
 .linha-menor__sufixo { white-space: nowrap; }
 .linha-menor .campo--idade input { padding: 0 1.4rem; text-align: center; }
+
+/* botão "Idade" que vira input; asterisco de campo obrigatório */
+.idade-botao { width: 100%; min-height: 48px; padding: 0 .5rem; border: 2px solid #cfc4ae; border-radius: var(--raio); background: #fff; color: var(--tinta); font: 700 1rem var(--texto); cursor: pointer; }
+.idade-botao:hover { border-color: var(--tinta); }
+.idade-botao:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+.obrigatorio { color: #b3261e; font-weight: 700; }
+.seletor__nota { margin: 0; font-size: .85rem; color: var(--tinta-suave); }

@@ -19,6 +19,11 @@ const cfg = { url: 'https://abc.supabase.co', chave: 'anon-teste' }
 afterEach(() => vi.useRealTimers())
 
 describe('leads: montarLead', () => {
+  it('CF-28 "mais de 10" grava pessoas = 10 (limite do banco) e a mensagem guarda o texto real', () => {
+    const l = montarLead({ ...form, pessoas: 'mais', mensagem: 'Somos mais de 10 pessoas.' })
+    expect(l.pessoas).toBe(10)
+    expect(l.mensagem).toContain('mais de 10')
+  })
   it('CF-02 junta formulário, origem, UTMs, página, mensagem e consentimento', () => {
     expect(montarLead(form)).toEqual({
       nome: 'Maria Silva',
