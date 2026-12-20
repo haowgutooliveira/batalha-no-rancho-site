@@ -617,3 +617,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .idade-passo__seta:hover:not(:disabled) { background: #efe6d2; }
 .idade-passo__seta:disabled { opacity: .3; cursor: not-allowed; }
 .idade-passo__seta:focus-visible { outline: 3px solid var(--acao); outline-offset: 1px; }
+.linha-menor .campo--idade { flex: 0 0 4.4rem; }
+.linha-menor .campo--idade input { padding: 0 1.55rem 0 .3rem; }
+.idade-passo__seta { width: 24px; }
+.linha-menor__sufixo { white-space: nowrap; }
