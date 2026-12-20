@@ -603,3 +603,5 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 
 .linha-menor .campo--idade { flex: 0 0 5rem; }
 .linha-menor .campo--idade input { text-align: center; padding: 0 .5rem; }
+
+.linha-menor__sufixo { font-size: .85rem; font-weight: 600; line-height: 1.15; flex: 1 1 auto; min-width: 0; }

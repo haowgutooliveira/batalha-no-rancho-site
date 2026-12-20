@@ -122,3 +122,4 @@ Data: 2026-12-20
 # Rodada 4: máscara no WhatsApp (mesma branch)
 - O campo "Seu WhatsApp, com DDD" tem máscara de telefone (DD) 9XXXX-XXXX (fixo: (DD) XXXX-XXXX): só dígitos, no máximo 11, colar com +55 tira o código do país. O lead continua gravando só os dígitos.
 - Implementação: `mascararWhatsapp` em `src/lib/leads.js` e prop genérica `formatar` no `BaseField`. Testes: `leads.spec.js`, `base-field.spec.js`, `seletor.spec.js` (CF-18).
+- Texto visível "do mais novo" à direita do input Idade (só com menores; decorativo, o rótulo acessível continua no label). Teste: `seletor.spec.js` CF-19.

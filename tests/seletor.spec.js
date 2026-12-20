@@ -227,6 +227,17 @@ describe('ReservaSeletor', () => {
     expect(await digitar('25')).toBe('2')
     expect(await digitar('-3')).toBe('3')
   })
+  it('CF-19 mostra "do mais novo" à direita do input Idade, só quando há menores', async () => {
+    const { w } = await montar()
+    expect(w.find('[data-testid="linha-menor"]').text()).not.toContain('do mais novo')
+    await w.find('input[name="menor"][value="sim"]').setValue(true)
+    const linha = w.find('[data-testid="linha-menor"]')
+    const html = linha.html()
+    expect(linha.find('[data-testid="sufixo-idade"]').text()).toBe('do mais novo')
+    expect(html.indexOf('data-testid="sufixo-idade"')).toBeGreaterThan(html.indexOf('name="idades"'))
+    await w.find('input[name="menor"][value="nao"]').setValue(true)
+    expect(w.find('[data-testid="sufixo-idade"]').exists()).toBe(false)
+  })
   it('CF-17 o campo de idade é compacto (placeholder curto, sem texto longo)', async () => {
     const { w } = await montar()
     await w.find('input[name="menor"][value="sim"]').setValue(true)

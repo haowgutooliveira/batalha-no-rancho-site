@@ -276,6 +276,7 @@ async function copiar() {
             <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
             <input id="idades" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Idade" @input="soIdade" />
           </div>
+          <span v-if="temMenor" class="linha-menor__sufixo" data-testid="sufixo-idade" aria-hidden="true">do mais novo</span>
         </div>
       </fieldset>
 
