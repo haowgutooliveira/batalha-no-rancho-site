@@ -48,4 +48,15 @@ describe('BaseCheckbox', () => {
     expect(w.find('input').attributes('aria-invalid')).toBe('true')
     expect(w.text()).toContain('Precisamos do seu aceite.')
   })
+  it('CF-25 com obrigatorio, o rótulo ganha asterisco aria-hidden e o input aria-required', () => {
+    const w = mount(BaseField, { props: { id: 'nome', label: 'Seu nome', modelValue: '', obrigatorio: true } })
+    expect(w.find('label .obrigatorio').text()).toBe('*')
+    expect(w.find('label .obrigatorio').attributes('aria-hidden')).toBe('true')
+    expect(w.find('input').attributes('aria-required')).toBe('true')
+  })
+  it('CF-25 sem obrigatorio, não há asterisco nem aria-required', () => {
+    const w = mount(BaseField, { props: { id: 'nome', label: 'Seu nome', modelValue: '' } })
+    expect(w.find('.obrigatorio').exists()).toBe(false)
+    expect(w.find('input').attributes('aria-required')).toBeUndefined()
+  })
 })

@@ -88,10 +88,15 @@ describe('whatsapp: validação', () => {
     expect(validarReserva({ ...ok, pessoas: 1 }).erros.pessoas).toBeTruthy()
     expect(validarReserva({ ...ok, pessoas: 11 }).erros.pessoas).toBeTruthy()
   })
-  it('CI-02 "mais de 10" devolve orientação para dividir em dois jogos', () => {
+  it('CF-28 "mais de 10" não bloqueia nem gera erro', () => {
     const r = validarReserva({ ...ok, pessoas: 'mais' })
-    expect(r.ok).toBe(false)
-    expect(r.erros.pessoas).toMatch(/dois jogos/i)
+    expect(r.ok).toBe(true)
+    expect(r.erros.pessoas).toBeUndefined()
+    expect(r.erros).toEqual({})
+  })
+  it('CF-28 a mensagem diz "mais de 10 pessoas" quando o grupo passa do máximo', () => {
+    const m = montarMensagem({ nome: 'Ana', dia: 'sex, 25/12', pessoas: 'mais', agora: new Date('2026-12-20T15:00:00') })
+    expect(m).toContain('Somos mais de 10 pessoas. Quais horários estão livres?')
   })
   it('CF-16 menor sem idade informada NÃO bloqueia: a equipe qualifica pelo WhatsApp', () => {
     const r = validarReserva({ ...ok, temMenor: true, idades: '  ' })
@@ -124,6 +129,19 @@ describe('montarMensagem: dia a confirmar', () => {
     const m = montarMensagem({ origem: null, dia: 'sex, 08/01', pessoas: 4, temMenor: false, idades: '' })
     expect(m).toContain('Dia: sex, 08/01.')
     expect(m).not.toContain('confirmar)')
+  })
+})
+
+describe('montarMensagem: feriado', () => {
+  const b = { nome: 'Ana', dia: 'sex, 25/12', pessoas: 4, temMenor: false, idades: '', agora: new Date('2026-12-20T15:00:00') }
+  it('CF-26 feriado aparece na linha do dia, como no botão "Qual dia?"', () => {
+    expect(montarMensagem({ ...b, feriado: 'Natal' })).toContain('\nDia: sex, 25/12 (Natal).\n')
+  })
+  it('CF-27 feriado e dia a confirmar convivem na mesma linha', () => {
+    expect(montarMensagem({ ...b, feriado: 'Natal', aConfirmar: true })).toContain('Dia: sex, 25/12 (Natal) (a confirmar).')
+  })
+  it('CI-11 sem feriado a linha do dia não muda', () => {
+    expect(montarMensagem(b)).toContain('\nDia: sex, 25/12.\n')
   })
 })
 

@@ -1,5 +1,6 @@
 // Leads do seletor de reserva: montagem do registro, validação do contato e gravação no Supabase.
 // A gravação usa o PostgREST direto (fetch) com a chave pública (anon); o banco só aceita INSERT.
+import { negocio } from '../data/negocio.js'
 
 const TIMEOUT_MS = 8000
 const UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
@@ -42,7 +43,8 @@ export function montarLead({ nome, whatsapp, dia, pessoas, temMenor, idades, ori
     nome: String(nome || '').trim(),
     whatsapp: normalizarWhatsapp(whatsapp),
     dia,
-    pessoas,
+    // "mais de 10" grava o teto do banco (2–10); o texto real fica em `mensagem`
+    pessoas: pessoas === 'mais' ? negocio.pessoas.max : pessoas,
     tem_menor: !!temMenor,
     idades: temMenor && idades ? String(idades).trim() : null,
     origem: origem || null,

@@ -12,6 +12,7 @@ const props = defineProps({
   placeholder: { type: String, default: undefined },
   maxlength: { type: [String, Number], default: undefined },
   erro: { type: String, default: '' },
+  obrigatorio: { type: Boolean, default: false },
   // máscara/filtro opcional: recebe o texto digitado e devolve o texto que fica no campo
   formatar: { type: Function, default: null },
 })
@@ -26,7 +27,7 @@ const idErro = computed(() => `${props.id}-erro`)
 
 <template>
   <div class="campo">
-    <label :for="id">{{ label }}</label>
+    <label :for="id">{{ label }}<span v-if="obrigatorio" class="obrigatorio" aria-hidden="true"> *</span></label>
     <input
       :id="id"
       :name="name || id"
@@ -36,6 +37,7 @@ const idErro = computed(() => `${props.id}-erro`)
       :inputmode="inputmode"
       :placeholder="placeholder"
       :maxlength="maxlength"
+      :aria-required="obrigatorio ? 'true' : undefined"
       :aria-invalid="erro ? 'true' : undefined"
       :aria-describedby="erro ? idErro : undefined"
       @input="aoDigitar"
