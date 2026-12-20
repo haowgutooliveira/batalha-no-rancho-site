@@ -37,7 +37,7 @@ onMounted(() => {
         <div>
           <p class="etiqueta">Campos do Jordão · Caminho do Horto Florestal</p>
           <h1>Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
-          <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
+          <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, pescoceira, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
           <div class="hero__acoes"><ReserveButton local="topo" /></div>
           <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
         </div>

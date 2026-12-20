@@ -14,7 +14,7 @@ describe('negocio (fonte única de dados)', () => {
     expect(negocio.horario).toEqual({ abre: '10:00', fecha: '16:00' })
     expect(negocio.diasTexto).toBe('sexta a domingo, feriados e férias')
     expect(negocio.inclui).toEqual(
-      expect.arrayContaining(['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão']),
+      expect.arrayContaining(['100 bolinhas', 'máscara', 'pescoceira', 'colete', 'marcador', 'macacão']),
     )
   })
   it('CF-01 cada item incluso tem um benefício ou cuidado de segurança descrito', () => {
@@ -47,3 +47,29 @@ describe('recarga de 50 tiros em todo o código do site', () => {
   })
 })
 
+
+describe('pescoceira no equipamento incluso', () => {
+  it('CF-01 a pescoceira vem logo após a máscara, com a explicação do Iago', () => {
+    expect(negocio.inclui).toEqual(['100 bolinhas', 'máscara', 'pescoceira', 'colete', 'marcador', 'macacão'])
+    const b = negocio.beneficios.find((x) => x.item === 'pescoceira')
+    expect(b?.texto).toBe('Protetor de pescoço para não machucar.')
+    expect(negocio.beneficios.map((x) => x.item)).toEqual(negocio.inclui)
+  })
+  it('CF-03 nenhuma lista de equipamento de view, componente ou dado deixa a pescoceira de fora', () => {
+    const fontes = import.meta.glob(['../src/views/*.vue', '../src/components/**/*.vue', '../src/data/negocio.js'], {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    })
+    expect(Object.keys(fontes).length).toBeGreaterThan(5)
+    for (const [arq, txt] of Object.entries(fontes)) {
+      // legendas de foto descrevem o que se vê na imagem e não mudam
+      const limpo = txt.replace(/legenda="[^"]*"/g, '')
+      expect(limpo, arq).not.toMatch(/m[áa]scara['"]?,?\s+(['"]?colete|e colete)/i)
+    }
+  })
+  it('CI-01 ninguém escreve percoceira', () => {
+    const fontes = import.meta.glob(['../src/**/*.{vue,js,md}'], { query: '?raw', import: 'default', eager: true })
+    for (const [arq, txt] of Object.entries(fontes)) expect(txt, arq).not.toMatch(/percoceira/i)
+  })
+})

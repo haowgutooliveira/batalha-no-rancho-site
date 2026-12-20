@@ -127,7 +127,7 @@ Algumas informações práticas:
 
 - **Dias e horários.** Funciona de sexta a domingo, feriados e férias, das 10 h às 16 h.
 - **Idade mínima.** A operação informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores.
-- **O que está incluso.** Máscara, colete, marcador, macacão e bolinhas vêm incluídos, e a recarga de 50 tiros é cobrada à parte. Não há cobrança de estacionamento nem de entrada no Rancho. Veja a lista completa em [o que está incluso e as regras](/incluso-e-regras).
+- **O que está incluso.** Máscara, pescoceira, colete, marcador, macacão e bolinhas vêm incluídos, e a recarga de 50 tiros é cobrada à parte. Não há cobrança de estacionamento nem de entrada no Rancho. Veja a lista completa em [o que está incluso e as regras](/incluso-e-regras).
 - **Equipe.** Quem conduz o jogo trabalha com ecoturismo desde 1999.
 - **Valores e horários disponíveis.** São passados pela equipe no WhatsApp, na hora da reserva.
 

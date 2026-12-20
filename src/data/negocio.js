@@ -5,10 +5,11 @@ export const negocio = {
   nome: 'Batalha no Rancho',
   recarga: { tiros: 50 },
   bolinhasInclusas: 100,
-  inclui: ['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão'],
+  inclui: ['100 bolinhas', 'máscara', 'pescoceira', 'colete', 'marcador', 'macacão'],
   beneficios: [
     { item: '100 bolinhas', texto: 'Munição para jogar a batalha inteira sem se preocupar.' },
     { item: 'máscara', texto: 'Protege o rosto, os olhos e as orelhas durante todo o jogo.' },
+    { item: 'pescoceira', texto: 'Protetor de pescoço para não machucar.' },
     { item: 'colete', texto: 'Protege o tronco e permite se mover com facilidade.' },
     { item: 'marcador', texto: 'Entregue pronto para jogar, com a pressão ajustada para os menores.' },
     { item: 'macacão', texto: 'Cobre o corpo e a roupa, para você jogar sem medo de sujar.' },

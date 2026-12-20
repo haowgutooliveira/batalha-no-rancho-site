@@ -36,7 +36,7 @@ useSeo({ titulo: 'Guia de componentes | Batalha no Rancho', descricao: 'Guia int
       <div class="guia-bloco"><h2>IncludedList</h2><IncludedList /></div>
       <div class="guia-bloco"><h2>BatalhaCard</h2><BatalhaCard local="guia" /></div>
       <div class="guia-bloco"><h2>BasePolaroid</h2><div style="position: relative; max-width: 260px"><BasePolaroid id="pais-filhos" legenda="Pais x Filhos" class="polaroid--solto" sizes="260px" /></div></div>
-      <div class="guia-bloco"><h2>MarqueeBand</h2><MarqueeBand :itens="['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão']" /></div>
+      <div class="guia-bloco"><h2>MarqueeBand</h2><MarqueeBand :itens="['100 bolinhas', 'máscara', 'pescoceira', 'colete', 'marcador', 'macacão']" /></div>
       <div class="guia-bloco"><h2>VideoFacade</h2><VideoFacade youtube-id="dQw4w9WgXcQ" titulo="Exemplo de vídeo" /></div>
     </div>
   </section>

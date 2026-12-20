@@ -9,7 +9,7 @@ const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
 
 useSeo({
   titulo: 'O que está incluso e regras do paintball | Batalha no Rancho',
-  descricao: 'O que está incluso no paintball do Batalha no Rancho: máscara, colete, macacão, marcador e bolinhas, com idade mínima, horários, lotação e como reservar.',
+  descricao: 'O que está incluso no paintball do Batalha no Rancho: máscara, pescoceira, colete, macacão, marcador e bolinhas, com idade mínima, horários, lotação e como reservar.',
   caminho: '/incluso-e-regras',
 })
 

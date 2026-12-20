@@ -46,7 +46,7 @@ useSeo({
       <div class="seguranca secao--amarela" style="margin-inline: 0">
         <div>
           <h2 id="seguranca-titulo">Segurança</h2>
-          <p>Máscara, colete e macacão estão incluídos. A idade mínima é de {{ negocio.idadeMinima }} anos e, para os menores, a pressão do marcador é ajustada.</p>
+          <p>Máscara, pescoceira, colete e macacão estão incluídos. A idade mínima é de {{ negocio.idadeMinima }} anos e, para os menores, a pressão do marcador é ajustada.</p>
         </div>
         <ReserveButton local="pagina" variant="escuro" />
       </div>

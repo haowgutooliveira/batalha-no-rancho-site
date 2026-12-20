@@ -72,7 +72,7 @@ No campo, troncos e relevo da mata servem de cobertura, e cada time precisa mont
 
 ### O que está incluído
 
-O jogo já inclui bolinhas, máscara, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. Valores e condições de recarga ficam com a equipe, então confirme a tabela atual antes de reservar. A página [o que está incluído e as regras](/incluso-e-regras) detalha o que entra no preço.
+O jogo já inclui bolinhas, máscara, pescoceira, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. Valores e condições de recarga ficam com a equipe, então confirme a tabela atual antes de reservar. A página [o que está incluído e as regras](/incluso-e-regras) detalha o que entra no preço.
 
 ### Dias, horários e idade mínima
 

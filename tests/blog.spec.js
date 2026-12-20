@@ -131,3 +131,29 @@ describe('Artigos: recarga de 50 tiros', () => {
     }
   })
 })
+
+describe('Artigos: pescoceira nos trechos do Batalha', () => {
+  it('CF-04 os artigos que listam o equipamento do Batalha citam a pescoceira', async () => {
+    const { posts } = await import('../src/content/index.js')
+    const txt = (p) => `${p.titulo} ${p.resumo} ${p.html}`.replace(/<[^>]+>/g, ' ')
+    const slugs = [
+      'o-que-fazer-em-campos-do-jordao-alem-de-tirar-foto',
+      'paintball-em-campos-do-jordao',
+      'como-fugir-da-multidao-em-campos-do-jordao',
+      'floresta-de-araucarias-em-campos-do-jordao',
+      'passeios-de-aventura-campos-do-jordao',
+      'o-que-fazer-no-horto-florestal-campos-do-jordao',
+      'roteiro-campos-do-jordao',
+    ]
+    for (const s of slugs) expect(txt(posts.find((p) => p.slug === s)), s).toMatch(/pescoceira/i)
+  })
+  it('CI-01 nenhum artigo escreve percoceira nem lista o equipamento do Batalha sem a pescoceira', async () => {
+    const { posts } = await import('../src/content/index.js')
+    for (const p of posts) {
+      const t = `${p.titulo} ${p.resumo} ${p.html}`.replace(/<[^>]+>/g, ' ')
+      expect(t, p.slug).not.toMatch(/percoceira/i)
+      expect(t, p.slug).not.toMatch(/Batalha[^.]*?m[áa]scara, colete/i)
+      expect(t, p.slug).not.toMatch(/m[áa]scara, colete, marcador/i)
+    }
+  })
+})
