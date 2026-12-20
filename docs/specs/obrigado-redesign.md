@@ -39,14 +39,14 @@ certeza sobre o próximo passo, prova em números, fotos de famílias jogando e 
   - `BaseNumero`: número grande + legenda, variantes de cor `escuro|areia|verde`; variante inválida cai em `areia`.
 
 ## Tarefas (fatiadas em TDD)
-- [ ] [KIT-01] `BaseEtapas` — Testes: `<ol>` com N `<li>`; `aria-current="step"` só na atual; feito mostra ✓ acessível ("concluída"); estado inválido = pendente; lista vazia não renderiza
-- [ ] [KIT-02] `BaseNumero` — Testes: número e legenda; classe da variante; variante inválida = areia
-- [ ] [CF-09] Topo em tela cheia — Testes: `[data-bloco="confirmacao"]` com loop de fundo, selo, `role="status"`, h1, frase manuscrita
-- [ ] [CF-10] Etapas do pedido — Testes: `[data-bloco="depois"]` usa BaseEtapas com 4 etapas, a 2ª é a atual; "Não cobramos sinal"; número do WhatsApp
-- [ ] [CF-11] Prova em números + inclusos — Testes: `[data-bloco="prova"]` com 3 BaseNumero (4,8 / 1999 / 2 mi m²), menção a Google e 315 avaliações, e os 6 itens de `negocio.inclui`
-- [ ] [CF-12] Mosaico de fotos com legendas — Testes: 4 a 6 fotos com alt (já existe) + legendas manuscritas presentes
-- [ ] [CF-13] Vídeo POV em bloco escuro — Testes: `[data-bloco="video"]` é seção escura com `video[controls][preload=none]`
-- [ ] [CF-14] Para o dia do jogo com pôr do sol — Testes: foto `chegar` com alt; sapato fechado; endereço; Maps/Waze oficiais (já existe)
-- [ ] [CF-15] Compartilhar em bloco laranja com polaroid do mascote — Testes: primeiro link é wa.me sem dados do lead (já existe); polaroid `mascote` com legenda
-- [ ] [CI-05] Movimento reduzido — Testes: as classes animadas existem e `main.css` desliga as animações em `prefers-reduced-motion: reduce`
-- [ ] [CI-06] Regressão — Testes: todos os testes de `obrigado.spec.js`, `obrigado-depoimentos.spec.js` e `views.spec.js` continuam verdes (sem R$, axe sem violações, 1 h1)
+- [x] [KIT-01] `BaseEtapas` — Testes: `<ol>` com N `<li>`; `aria-current="step"` só na atual; feito mostra ✓ acessível ("concluída"); estado inválido = pendente; lista vazia não renderiza
+- [x] [KIT-02] `BaseNumero` — Testes: número e legenda; classe da variante; variante inválida = areia
+- [x] [CF-09] Topo em tela cheia — Testes: `[data-bloco="confirmacao"]` com loop de fundo, selo, `role="status"`, h1, frase manuscrita
+- [x] [CF-10] Etapas do pedido — Testes: `[data-bloco="depois"]` usa BaseEtapas com 4 etapas, a 2ª é a atual; "Não cobramos sinal"; número do WhatsApp
+- [x] [CF-11] Prova em números + inclusos — Testes: `[data-bloco="prova"]` com 3 BaseNumero (4,8 / 1999 / 2 mi m²), menção a Google e 315 avaliações, e os 6 itens de `negocio.inclui`
+- [x] [CF-12] Mosaico de fotos com legendas — Testes: 4 a 6 fotos com alt (já existe) + legendas manuscritas presentes
+- [x] [CF-13] Vídeo POV em bloco escuro — Testes: `[data-bloco="video"]` é seção escura com `video[controls][preload=none]`
+- [x] [CF-14] Para o dia do jogo com pôr do sol — Testes: foto `chegar` com alt; sapato fechado; endereço; Maps/Waze oficiais (já existe)
+- [x] [CF-15] Compartilhar em bloco laranja com polaroid do mascote — Testes: primeiro link é wa.me sem dados do lead (já existe); polaroid `mascote` com legenda
+- [x] [CI-05] Movimento reduzido — Testes: as classes animadas existem e `main.css` desliga as animações em `prefers-reduced-motion: reduce`
+- [x] [CI-06] Regressão — Testes: todos os testes de `obrigado.spec.js`, `obrigado-depoimentos.spec.js` e `views.spec.js` continuam verdes (sem R$, axe sem violações, 1 h1)

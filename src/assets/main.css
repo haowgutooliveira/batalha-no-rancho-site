@@ -657,3 +657,90 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .numero--areia .numero__valor { color: var(--acao); }
 .numero--verde { background: var(--verde-claro); color: var(--verde); }
 @media (prefers-reduced-motion: reduce) { .etapas__item--atual .etapas__marca { animation: none; } }
+
+/* /obrigado: redesign (topo cinematográfico, etapas, números, mosaico, dia do jogo, convite) */
+.manuscrito { font-family: var(--manuscrito); font-weight: 700; line-height: 1; margin: 0; }
+.btn--claro { background: #fffdf8; color: var(--tinta); }
+.btn--claro:hover { background: var(--tinta); color: var(--papel); transform: translateY(-2px); }
+.obrigado-titulo { max-width: 18ch; }
+.obrigado-topo { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: min(100svh, 800px); margin: 0 var(--folga); border-radius: var(--raio); background: var(--tinta); color: var(--papel); }
+.obrigado-topo__fundo { position: absolute; inset: 0; }
+.obrigado-topo__fundo .foto, .obrigado-topo__fundo .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.obrigado-topo__fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 26, 16, .92) 0%, rgba(20, 26, 16, .7) 45%, rgba(20, 26, 16, .15) 100%), linear-gradient(0deg, rgba(20, 26, 16, .85) 0%, rgba(20, 26, 16, 0) 45%); }
+.obrigado-topo__conteudo { position: relative; padding: clamp(96px, 12vw, 140px) 0 clamp(150px, 14vw, 190px); }
+.obrigado-topo__status { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.obrigado-topo__status .etiqueta { margin: 0; background: transparent; border-color: #4a5640; color: var(--amarelo); }
+.obrigado-selo { width: 56px; height: 56px; border-radius: 50%; background: var(--amarelo); color: var(--tinta); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.obrigado-topo h1 { max-width: 15ch; font-weight: 900; }
+.obrigado-topo__destaque { color: var(--amarelo); }
+.obrigado-topo .lead { color: #e6e0d2; max-width: 34em; }
+.obrigado-topo .proof { max-width: 52em; }
+@media (min-width: 900px) { .obrigado-topo .proof { grid-template-columns: max-content max-content; column-gap: 2rem; } }
+.obrigado-topo__bilhete { margin-top: 1.6rem; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--pessego); transform: rotate(-2deg); transform-origin: left; }
+.obrigado-etapas { position: relative; z-index: 2; margin-top: clamp(-150px, -11vw, -110px); }
+.obrigado-etapas__cartao { background: #fffdf8; border-radius: var(--raio); box-shadow: 0 30px 60px -30px rgba(29, 36, 24, .45), 0 0 0 1px var(--borda); padding: clamp(22px, 4vw, 44px); display: grid; gap: 28px; }
+.obrigado-etapas__topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.obrigado-etapas__topo .eyebrow { margin-bottom: .4rem; }
+.obrigado-etapas__topo h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.obrigado-etapas__sinal { margin: 0; display: inline-flex; align-items: center; gap: 10px; background: var(--verde-claro); color: var(--verde); font-weight: 700; font-size: .94rem; padding: 8px 14px; border-radius: var(--raio); }
+.obrigado-etapas__rodape { margin: 0; padding-top: 20px; border-top: 1px dashed var(--areia-escura); font-size: .94rem; color: var(--tinta-suave); }
+.obrigado-numeros { display: grid; gap: 16px; }
+@media (min-width: 640px) { .obrigado-numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.obrigado-inclusos { margin-top: 16px; background: #fffdf8; border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px clamp(18px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.obrigado-inclusos p { margin: 0; font-size: .94rem; }
+.obrigado-inclusos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.obrigado-inclusos li { display: inline-flex; align-items: center; gap: 8px; font-size: .94rem; font-weight: 600; color: var(--tinta-suave); }
+.obrigado-inclusos svg { color: var(--acao); }
+.obrigado-cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.obrigado-cabeca h2 { margin: 0; }
+.obrigado-cabeca__nota { font-size: 1.9rem; color: var(--acao); transform: rotate(-2deg); }
+.mosaico-obrigado { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; }
+.mosaico-obrigado .moldura { margin: 0; }
+.mosaico-obrigado__a, .mosaico-obrigado__c { grid-row: span 2; }
+.mosaico-obrigado__a .foto img, .mosaico-obrigado__c .foto img { object-position: 50% 0%; }
+.mosaico-obrigado__legenda { position: absolute; left: 12px; bottom: 12px; font-family: var(--manuscrito); font-weight: 700; font-size: 1.45rem; line-height: 1; padding: 6px 12px 8px; border-radius: var(--raio); background: var(--amarelo); color: var(--tinta); transform: rotate(-3deg); }
+.mosaico-obrigado__c .mosaico-obrigado__legenda { left: auto; bottom: auto; right: 10px; top: 12px; background: #fffdf8; transform: rotate(3deg); }
+.mosaico-obrigado__frase { grid-column: 1 / -1; display: none; align-items: center; justify-content: center; text-align: center; padding: 16px; border-radius: var(--raio); background: var(--laranja); color: #fff; font-weight: 800; font-size: 1.2rem; line-height: 1.15; }
+@media (min-width: 820px) {
+  .mosaico-obrigado { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 120px; gap: 16px; }
+  .mosaico-obrigado__a { grid-column: span 4; grid-row: span 4; }
+  .mosaico-obrigado__b, .mosaico-obrigado__d { grid-column: span 5; grid-row: span 2; }
+  .mosaico-obrigado__c { grid-column: span 3; grid-row: span 3; }
+  .mosaico-obrigado__frase { grid-column: span 3; display: flex; }
+}
+.obrigado-video { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; }
+.obrigado-video__texto { flex: 1 1 300px; }
+.obrigado-video__player { flex: 2 1 520px; min-width: 0; }
+.obrigado-video__player .midia-video { margin: 0; }
+.obrigado-video__player .meta { color: #cfc8b8; margin-top: .6rem; }
+.obrigado-dia { display: flex; flex-wrap: wrap; gap: 16px; }
+.obrigado-dia__foto { flex: 1 1 480px; position: relative; min-height: 360px; border-radius: var(--raio); overflow: hidden; background: var(--tinta); }
+.obrigado-dia__foto .foto, .obrigado-dia__foto .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.obrigado-dia__legenda { position: absolute; inset: auto 0 0; padding: 60px 28px 26px; background: linear-gradient(0deg, rgba(20, 26, 16, .85), rgba(20, 26, 16, 0)); }
+.obrigado-dia__legenda .manuscrito { font-size: 2rem; color: var(--pessego); }
+.obrigado-dia__cartao { flex: 1 1 380px; background: var(--amarelo); border-radius: var(--raio); padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 14px; }
+.obrigado-dia__cartao h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.obrigado-dia__cartao p { margin: 0; }
+.obrigado-dia__sapato { display: flex; gap: 16px; align-items: center; background: #fffdf8; border-radius: var(--raio); padding: 14px 18px; font-size: 1.1rem; line-height: 1.35; }
+.obrigado-dia__sapato svg { flex: none; }
+.obrigado-dia__cartao .hero__acoes { margin: auto 0 0; padding-top: 8px; }
+.obrigado-faq { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.obrigado-faq > :first-child { flex: 1 1 280px; }
+.obrigado-faq__lista { flex: 2 1 480px; }
+.obrigado-faq h2 { margin-bottom: .3em; }
+.obrigado-faq__nota { font-size: 1.8rem; color: var(--acao); transform: rotate(-2deg); transform-origin: left; }
+.obrigado-convite { margin: clamp(24px, 4vw, 48px) var(--folga) 0; border-radius: var(--raio); background: var(--acao); color: #fff; overflow: hidden; }
+.obrigado-convite__grade { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+.obrigado-convite__texto { flex: 1 1 420px; padding: clamp(48px, 7vw, 80px) 0; }
+.obrigado-convite h2 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 900; margin-bottom: .3em; }
+.obrigado-convite .lead { color: #ffe9dd; margin-bottom: 1.6rem; }
+.obrigado-convite :focus-visible { outline-color: var(--amarelo); }
+.obrigado-convite__polaroid { flex: 0 1 280px; width: min(220px, 64%); margin: 0 auto clamp(32px, 5vw, 56px); transform: rotate(4deg); }
+@media (min-width: 900px) { .obrigado-convite__polaroid { width: 280px; margin: 48px 24px; } }
+.obrigado-convite__polaroid img { aspect-ratio: 4 / 5; }
+.obrigado-convite__polaroid:hover { transform: rotate(1deg) scale(1.02); }
+@keyframes anima-pop { from { transform: scale(.4) rotate(-20deg); opacity: 0; } }
+@keyframes anima-sobe { from { transform: translateY(24px); opacity: 0; } }
+.anima-pop { animation: anima-pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.anima-sobe { animation: anima-sobe .8s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .anima-pop, .anima-sobe { animation: none; } .obrigado-convite__polaroid:hover { transform: rotate(4deg); } }

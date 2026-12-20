@@ -3,6 +3,7 @@ import { createRouter, createMemoryHistory } from 'vue-router'
 import { createHead } from '@unhead/vue/client'
 import { vi, beforeEach } from 'vitest'
 import axe from 'axe-core'
+import { readFileSync } from 'node:fs'
 import { routes } from '../src/router/routes.js'
 import { negocio } from '../src/data/negocio.js'
 
@@ -49,7 +50,9 @@ describe('/obrigado: reforço emocional', () => {
 
   it('CF-03 mostra a nota do Google e oculta depoimentos enquanto a lista está vazia', async () => {
     const { w } = await ir()
-    expect(w.find('[data-bloco="prova"]').text()).toMatch(/4,8 no Google/)
+    const prova = w.find('[data-bloco="prova"]').text()
+    expect(prova).toContain('4,8')
+    expect(prova).toMatch(/no Google/)
     expect(w.find('[data-bloco="depoimentos"]').exists()).toBe(false)
   })
 
@@ -135,4 +138,71 @@ describe('/obrigado: reforço emocional', () => {
     w.element.remove()
     expect(r.violations.map((v) => v.id)).toEqual([])
   }, 30000)
+})
+
+describe('/obrigado: redesign visual', () => {
+  it('CF-09 topo em tela cheia: loop de fundo, selo de confirmado e frase manuscrita', async () => {
+    const { w } = await ir()
+    const topo = w.find('[data-bloco="confirmacao"]')
+    expect(topo.classes()).toContain('obrigado-topo')
+    expect(topo.find('.obrigado-topo__fundo .midia-video--loop').exists()).toBe(true)
+    expect(topo.find('.obrigado-selo').exists()).toBe(true)
+    expect(topo.find('.manuscrito').text()).toMatch(/Boa escolha/)
+  })
+
+  it('CF-10 etapas do pedido: 4 etapas, a segunda é a atual, sem sinal e número da equipe', async () => {
+    const { w } = await ir()
+    const depois = w.find('[data-bloco="depois"]')
+    const etapas = depois.findAll('ol.etapas > li')
+    expect(etapas.length).toBe(4)
+    expect(etapas.map((e) => e.attributes('aria-current'))).toEqual([undefined, 'step', undefined, undefined])
+    expect(etapas[1].text()).toMatch(/WhatsApp/)
+    expect(depois.text()).toMatch(/Não cobramos sinal/)
+    expect(depois.text()).toContain(negocio.whatsappTexto)
+  })
+
+  it('CF-11 prova em números e os itens inclusos', async () => {
+    const { w } = await ir()
+    const prova = w.find('[data-bloco="prova"]')
+    expect(prova.findAll('.numero').length).toBe(3)
+    const txt = prova.text()
+    for (const t of ['315', '1999', '2 mi m²']) expect(txt).toContain(t)
+    for (const i of negocio.inclui) expect(txt.toLowerCase()).toContain(i.toLowerCase())
+  })
+
+  it('CF-12 mosaico com legendas manuscritas', async () => {
+    const { w } = await ir()
+    const txt = w.find('[data-bloco="fotos"]').text()
+    expect(txt).toMatch(/família inteira no time/)
+    expect(txt).toContain(`a partir de ${negocio.idadeMinima} anos`)
+  })
+
+  it('CF-13 vídeo POV em bloco escuro', async () => {
+    const { w } = await ir()
+    expect(w.find('[data-bloco="video"]').classes()).toContain('secao--escura')
+  })
+
+  it('CF-14 dia do jogo com a foto do pôr do sol na serra', async () => {
+    const { w } = await ir()
+    const img = w.find('[data-bloco="prepare"] img[data-foto="chegar"]')
+    expect(img.exists()).toBe(true)
+    expect(img.attributes('alt')).toBeTruthy()
+  })
+
+  it('CF-15 compartilhar com a polaroid do mascote', async () => {
+    const { w } = await ir()
+    const bloco = w.find('[data-bloco="compartilhar"]')
+    expect(bloco.find('.polaroid img[data-foto="mascote"]').exists()).toBe(true)
+    expect(bloco.find('.polaroid figcaption').text()).toMatch(/te esperando no Rancho/)
+  })
+
+  it('CI-05 animações da página existem e são desligadas com movimento reduzido', async () => {
+    const { w } = await ir()
+    expect(w.find('.anima-pop').exists()).toBe(true)
+    expect(w.find('.anima-sobe').exists()).toBe(true)
+    const css = readFileSync('src/assets/main.css', 'utf8')
+    const reduz = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)\s*\{([^@]*)\}/g)].map((m) => m[1]).join(' ')
+    expect(reduz).toMatch(/\.anima-pop/)
+    expect(reduz).toMatch(/\.anima-sobe/)
+  })
 })
