@@ -15,13 +15,13 @@ import { RouterLink } from 'vue-router'
 
 useSeo({
   titulo: 'Batalha no Rancho: paintball em Campos do Jordão',
-  descricao: 'Paintball em time na mata de araucárias, em Campos do Jordão. Tudo incluso para jogar, com equipamento de proteção. Sábados, domingos e feriados, das 9h às 17h.',
+  descricao: 'Paintball em time na mata de araucárias, em Campos do Jordão. Tudo incluso para jogar, com equipamento de proteção. Sexta a domingo, feriados e férias, das 10h às 16h.',
   caminho: '/',
   jsonld: [schemaNegocio()],
 })
 const destaques = posts.slice(0, 3)
 const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
-const faixa = [...negocio.inclui, 'Sábados, domingos e feriados', `${h(negocio.horario.abre)} às ${h(negocio.horario.fecha)}`, `Idade mínima de ${negocio.idadeMinima} anos`]
+const faixa = [...negocio.inclui, 'Sexta a domingo, feriados e férias', `${h(negocio.horario.abre)} às ${h(negocio.horario.fecha)}`, `Idade mínima de ${negocio.idadeMinima} anos`]
 
 // o selo "Próximo jogo" depende da data de quem acessa, então só aparece depois que a página carrega
 const proximo = ref(null)
@@ -39,7 +39,7 @@ onMounted(() => {
           <h1>Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
           <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
           <div class="hero__acoes"><ReserveButton local="topo" /></div>
-          <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
+          <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
         </div>
         <div class="colagem">
           <div class="colagem__principal"><BasePhoto id="topo-time" eager sizes="(min-width: 900px) 40vw, 90vw" /></div>
@@ -86,7 +86,7 @@ onMounted(() => {
             <li v-for="b in negocio.beneficios.slice(1, 4)" :key="b.item"><span><strong>{{ b.item }}:</strong> {{ b.texto }}</span></li>
           </ul>
           <ul class="pontos">
-            <li>Aberto aos {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
+            <li>Aberto de {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
             <li>Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores</li>
             <li>Sem estacionamento ou entrada à parte. Sem sinal.</li>
           </ul>

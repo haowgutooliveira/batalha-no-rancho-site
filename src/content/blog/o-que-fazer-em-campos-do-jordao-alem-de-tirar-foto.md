@@ -76,7 +76,7 @@ O jogo já inclui bolinhas, máscara, colete, marcador e macacão, sem cobrança
 
 ### Dias, horários e idade mínima
 
-O Batalha no Rancho funciona aos sábados, domingos e feriados, das 9h às 17h. A operação informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores de idade. Confirme regras, autorização de responsáveis e a disponibilidade da data com a equipe. Para chegar, veja a página [como chegar](/como-chegar).
+O Batalha no Rancho funciona de sexta a domingo, feriados e férias, das 10h às 16h. A operação informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores de idade. Confirme regras, autorização de responsáveis e a disponibilidade da data com a equipe. Para chegar, veja a página [como chegar](/como-chegar).
 
 ## O que levar e como se preparar para uma atividade de aventura em grupo
 
@@ -158,7 +158,7 @@ Não é preciso ter experiência. A equipe explica as regras antes do primeiro j
 
 ### Em quais dias o Batalha no Rancho funciona e qual a idade mínima?
 
-Funciona aos sábados, domingos e feriados, das 9h às 17h, e a operação informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores. Para datas específicas, como feriados prolongados e férias, confirme a disponibilidade com a equipe e reserve com antecedência.
+Funciona de sexta a domingo, feriados e férias, das 10h às 16h, e a operação informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores. Para datas específicas, como feriados prolongados e férias, confirme a disponibilidade com a equipe e reserve com antecedência.
 
 ### Dá para combinar o paintball com os passeios clássicos da cidade?
 

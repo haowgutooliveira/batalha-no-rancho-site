@@ -77,7 +77,7 @@ const faq = [
   ['Nunca joguei. Posso ir mesmo assim?', 'Pode. Avise na reserva que é a primeira vez do grupo.'],
   ['Que roupa devo usar?', 'Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.'],
   ['E se chover ou fizer muito frio?', 'A política de chuva e remarcação é combinada com a equipe pelo WhatsApp na hora da reserva.'],
-  ['Quais dias e horários vocês abrem?', 'Aos sábados, domingos e feriados, das 9h às 17h. Reservas pelo WhatsApp.'],
+  ['Quais dias e horários vocês abrem?', 'De sexta a domingo, feriados e férias, das 10h às 16h. Reservas pelo WhatsApp.'],
   ['Quanto tempo dura?', 'Cada jogo dura cerca de 30 minutos.'],
   ['Como chego? Preciso de carro?', 'O Batalha fica na Av. Pedro Paulo, 7997, no caminho do Horto Florestal. O estacionamento não é cobrado. Veja o mapa na página Como chegar.'],
   ['Preciso pagar para entrar no Rancho?', 'Não. Não cobramos entrada no Rancho nem estacionamento.'],
@@ -114,7 +114,7 @@ useSeo({
             <div class="hero__acoes">
               <ReserveButton local="topo" :label="v.botao" />
             </div>
-            <p class="apoio">Abrimos aos sábados, domingos e feriados, das 9h às 17h · Horário confirmado pelo WhatsApp · Sem sinal</p>
+            <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
             <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
             <ProofBar :itens="prova" />
           </div>
@@ -143,7 +143,7 @@ useSeo({
           <li><strong>Times.</strong> Vocês se dividem em duas equipes, 5 contra 5, e recebem a missão do jogo.<div class="passo__foto"><BasePhoto id="passo-times" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
           <li><strong>Batalha.</strong> Cada pessoa joga com 100 bolinhas. O jogo dura cerca de 30 minutos. Tudo dentro da mata de araucárias da Fazenda Rancho Santo Antônio.<div class="passo__foto"><BasePhoto id="passo-batalha" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
         </ol>
-        <p><strong>Quando e quantos:</strong> abrimos aos <strong>sábados, domingos e feriados, das 9h às 17h</strong>. Cada jogo reúne <strong>de 2 a 10 pessoas</strong>, e temos <strong>até 8 jogos por dia</strong>. Se o seu grupo for pequeno, a equipe pode propor jogar junto com outro grupo, mas só acontece se todos aceitarem.</p>
+        <p><strong>Quando e quantos:</strong> abrimos de <strong>sexta a domingo, feriados e férias, das 10h às 16h</strong>. Cada jogo reúne <strong>de 2 a 10 pessoas</strong>, e temos <strong>até 8 jogos por dia</strong>. Se o seu grupo for pequeno, a equipe pode propor jogar junto com outro grupo, mas só acontece se todos aceitarem.</p>
       </div>
     </section>
 

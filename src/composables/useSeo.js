@@ -22,7 +22,7 @@ export function schemaNegocio() {
       addressCountry: 'BR',
     },
     openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: negocio.horario.abre, closes: negocio.horario.fecha },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday', 'Sunday'], opens: negocio.horario.abre, closes: negocio.horario.fecha },
     ],
   }
 }

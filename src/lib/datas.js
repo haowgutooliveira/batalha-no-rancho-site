@@ -29,9 +29,9 @@ export function proximosDiasAbertos({ hoje = new Date(), quantidade = 6, feriado
     const ehHoje = iso === toIso(hoje)
     const passou = ehHoje && horaFechada(hoje)
     const nomeFeriado = mapaFeriados.get(iso)
-    const aberto = dow === 0 || dow === 6 || nomeFeriado
+    const aberto = dow === 0 || dow === 5 || dow === 6 || nomeFeriado
     if (aberto && !passou && !fecha.has(iso)) {
-      const motivo = nomeFeriado && dow !== 0 && dow !== 6 ? 'feriado' : dow === 6 ? 'sabado' : dow === 0 ? 'domingo' : 'feriado'
+      const motivo = nomeFeriado && dow !== 0 && dow !== 6 ? 'feriado' : dow === 5 ? 'sexta' : dow === 6 ? 'sabado' : 'domingo'
       resultado.push({ iso, rotulo: formatarRotulo(iso), motivo, nomeFeriado: nomeFeriado || null })
     }
     cursor.setDate(cursor.getDate() + 1)

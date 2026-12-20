@@ -5,6 +5,8 @@ import IncludedList from '../components/base/IncludedList.vue'
 import ReserveButton from '../components/base/ReserveButton.vue'
 import BasePhoto from '../components/base/BasePhoto.vue'
 
+const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
+
 useSeo({
   titulo: 'O que está incluso e regras do paintball | Batalha no Rancho',
   descricao: 'O que está incluso no paintball do Batalha no Rancho: máscara, colete, macacão, marcador e bolinhas, com idade mínima, horários, lotação e como reservar.',
@@ -51,9 +53,9 @@ const indice = [
           <p>A idade mínima é de {{ negocio.idadeMinima }} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Informe a idade de cada participante na reserva.</p>
         </article>
         <article id="horarios" class="regra regra--verde">
-          <span class="regra__destaque">9h às 17h</span>
+          <span class="regra__destaque">10h às 16h</span>
           <h2>Dias e horários</h2>
-          <p>Abrimos aos {{ negocio.diasTexto }}, das 9h às 17h. Temos até {{ negocio.jogosPorDia }} jogos por dia.</p>
+          <p>Abrimos de {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}. Temos até {{ negocio.jogosPorDia }} jogos por dia.</p>
         </article>
         <article id="lotacao" class="regra regra--pessego">
           <span class="regra__destaque">5 x 5</span>
