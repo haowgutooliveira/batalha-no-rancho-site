@@ -72,8 +72,8 @@ const prova = [
 const faq = [
   ['O que está incluso?', 'Estão incluídos 100 bolinhas, máscara, pescoceira, colete, marcador e macacão, para você jogar protegido e sem se preocupar. Não cobramos estacionamento nem entrada no Rancho. Se quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.'],
   ['Quanto custa?', 'O valor é passado pela equipe no WhatsApp, junto com os horários disponíveis. É só tocar em Reservar pelo WhatsApp.'],
-  ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Na reserva, informe a idade de cada participante.`],
-  ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, pescoceira, colete e macacão estão no preço, e a pressão do marcador é ajustada para os menores.'],
+  ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. A pressão do marcador é mais baixa que a normal e igual para todos. Na reserva, informe a idade de cada participante.`],
+  ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, pescoceira, colete e macacão estão no preço, e a pressão do marcador é mais baixa que a normal, igual para todos.'],
   ['Nunca joguei. Posso ir mesmo assim?', 'Pode. Avise na reserva que é a primeira vez do grupo.'],
   ['Que roupa devo usar?', 'Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.'],
   ['E se chover ou fizer muito frio?', 'A política de chuva e remarcação é combinada com a equipe pelo WhatsApp na hora da reserva.'],
@@ -115,7 +115,7 @@ useSeo({
               <ReserveButton local="topo" :label="v.botao" />
             </div>
             <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
-            <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
+            <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com pressão do marcador mais baixa que a normal, igual para todos.</p>
             <ProofBar :itens="prova" />
           </div>
           <div class="moldura moldura--hero">
@@ -175,7 +175,7 @@ useSeo({
     <section class="secao secao--clara" data-bloco="seguranca">
       <div class="container texto">
         <h2>Quem cuida de vocês</h2>
-        <p>A equipe do Rancho trabalha com ecoturismo desde 1999. O equipamento de proteção (máscara, pescoceira, colete e macacão) já está incluso. A idade mínima é de {{ negocio.idadeMinima }} anos e, para os menores, a pressão do marcador é ajustada.</p>
+        <p>A equipe do Rancho trabalha com ecoturismo desde 1999. O equipamento de proteção (máscara, pescoceira, colete e macacão) já está incluso. A idade mínima é de {{ negocio.idadeMinima }} anos e todos jogam com a mesma pressão do marcador, mais baixa que a normal.</p>
       </div>
     </section>
 

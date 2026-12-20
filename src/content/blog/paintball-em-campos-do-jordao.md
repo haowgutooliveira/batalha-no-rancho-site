@@ -78,7 +78,7 @@ No paintball, o equipamento de proteção é obrigatório e vem de fábrica nos 
 
 ### Para que serve cada item
 
-A máscara protege o rosto, os olhos e as orelhas durante todo o jogo, e não deve ser retirada dentro do campo. A pescoceira é um protetor de pescoço para não machucar. O colete protege o tronco e permite se mover com facilidade. O macacão cobre o corpo e a roupa, para jogar sem medo de sujar. O marcador é entregue pronto para jogar, e para os menores a pressão é ajustada.
+A máscara protege o rosto, os olhos e as orelhas durante todo o jogo, e não deve ser retirada dentro do campo. A pescoceira é um protetor de pescoço para não machucar. O colete protege o tronco e permite se mover com facilidade. O macacão cobre o corpo e a roupa, para jogar sem medo de sujar. O marcador é entregue pronto para jogar, e a pressão é mais baixa que a normal, igual para todos.
 
 ### Como comparar o que cada campo inclui
 
@@ -86,7 +86,7 @@ O pacote muda de um campo para outro. A página da operadora que atua no Bosque 
 
 ## Paintball para quem: idade mínima, crianças e perfis de grupo
 
-O paintball serve para famílias com crianças a partir da idade mínima, casais, turmas de amigos e grupos de empresa, desde que o campo informe a idade mínima e adapte o equipamento. No Batalha no Rancho, a idade mínima é de 8 anos, com pressão do marcador ajustada para os menores, e os grupos têm de 2 a 10 pessoas.
+O paintball serve para famílias com crianças a partir da idade mínima, casais, turmas de amigos e grupos de empresa, desde que o campo informe a idade mínima e adapte o equipamento. No Batalha no Rancho, a idade mínima é de 8 anos, com pressão do marcador mais baixa que a normal, igual para todos, e os grupos têm de 2 a 10 pessoas.
 
 ### Idade mínima e crianças
 
@@ -118,7 +118,7 @@ Antes de reservar um campo de paintball, pergunte cinco coisas: o que está incl
 
 1. **O que o valor inclui?** Máscara, colete, macacão, marcador e número de bolinhas.
 2. **Quanto dura o jogo?** Pergunte o tempo real de campo, e não só o tempo do pacote.
-3. **Qual a idade mínima e como o marcador é ajustado para menores?**
+3. **Qual a idade mínima e qual a pressão do marcador?**
 4. **Como é a segurança?** Briefing, acompanhamento da equipe e regras do campo.
 5. **E se chover?** Remarcação, cancelamento e o que fazer com o grupo.
 
@@ -150,7 +150,7 @@ Para reservar o jogo no Batalha no Rancho, [fale com a equipe pelo WhatsApp](/re
 
 ### Qual a idade mínima para jogar paintball em Campos do Jordão?
 
-A idade mínima depende de cada campo. No Batalha no Rancho, a idade mínima é de 8 anos, e para os menores a pressão do marcador é ajustada. Em outros campos da cidade, confirme a regra direto com a operação antes de reservar. Combine com a criança o que vai acontecer em campo, explique que a máscara fica o tempo todo e acompanhe o briefing de segurança com ela.
+A idade mínima depende de cada campo. No Batalha no Rancho, a idade mínima é de 8 anos, e todos jogam com a mesma pressão do marcador, mais baixa que a normal. Em outros campos da cidade, confirme a regra direto com a operação antes de reservar. Combine com a criança o que vai acontecer em campo, explique que a máscara fica o tempo todo e acompanhe o briefing de segurança com ela.
 
 ### Paintball dói?
 
@@ -178,7 +178,7 @@ No Batalha no Rancho, os jogos reúnem de 2 a 10 pessoas. Para dividir em dois t
 
 ### O Batalha no Rancho aceita crianças?
 
-Sim, a partir de 8 anos, com pressão do marcador ajustada para os menores e equipamento de proteção incluído. Pais e filhos podem jogar no mesmo time ou em times opostos. Para crianças menores de 8 anos, pergunte à equipe quais outras atividades do Rancho aceitam menores.
+Sim, a partir de 8 anos, com pressão do marcador mais baixa que a normal, igual para todos, e equipamento de proteção incluído. Pais e filhos podem jogar no mesmo time ou em times opostos. Para crianças menores de 8 anos, pergunte à equipe quais outras atividades do Rancho aceitam menores.
 
 ## Conclusão
 

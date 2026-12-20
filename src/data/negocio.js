@@ -11,7 +11,7 @@ export const negocio = {
     { item: 'máscara', texto: 'Protege o rosto, os olhos e as orelhas durante todo o jogo.' },
     { item: 'pescoceira', texto: 'Protetor de pescoço para não machucar.' },
     { item: 'colete', texto: 'Protege o tronco e permite se mover com facilidade.' },
-    { item: 'marcador', texto: 'Entregue pronto para jogar, com a pressão ajustada para os menores.' },
+    { item: 'marcador', texto: 'Entregue pronto para jogar, com a pressão mais baixa que a normal, igual para todos.' },
     { item: 'macacão', texto: 'Cobre o corpo e a roupa, para você jogar sem medo de sujar.' },
   ],
   duracaoMin: 30,

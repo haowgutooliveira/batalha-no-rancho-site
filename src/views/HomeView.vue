@@ -87,7 +87,7 @@ onMounted(() => {
           </ul>
           <ul class="pontos">
             <li>Aberto de {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
-            <li>Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores</li>
+            <li>Idade mínima de {{ negocio.idadeMinima }} anos, com pressão do marcador mais baixa que a normal, igual para todos</li>
             <li>Sem estacionamento ou entrada à parte. Sem sinal.</li>
           </ul>
           <div class="preco-painel__acoes">

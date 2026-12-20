@@ -70,10 +70,10 @@ describe('IncludedList', () => {
     expect(t).toMatch(/proteg/i)
     expect(t).not.toContain('R$')
   })
-  it('CF-02 segurança cita a pescoceira junto de máscara, colete e macacão e mantém a frase da pressão', () => {
+  it('CF-02 segurança cita a pescoceira junto de máscara, colete e macacão e a pressão igual para todos', () => {
     const t = mount(IncludedList).text()
     expect(t).toContain('Máscara, pescoceira, colete e macacão protegem você do início ao fim.')
-    expect(t).toContain('Para os menores, a pressão do marcador é ajustada.')
+    expect(t).toContain('Todos jogam com a mesma pressão do marcador, mais baixa que a normal.')
   })
   it('CF-02 recarga aparece como cobrada à parte, sem valor', () => {
     const t = mount(IncludedList).text()

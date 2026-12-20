@@ -15,7 +15,7 @@ const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
     <ul class="bcard__lista">
       <li>{{ negocio.inclui.join(', ') }}, com máscara, pescoceira, colete e macacão para jogar protegido</li>
       <li>Aberto de {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
-      <li>Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores</li>
+      <li>Idade mínima de {{ negocio.idadeMinima }} anos, com pressão do marcador mais baixa que a normal, igual para todos</li>
       <li>Sem estacionamento ou entrada à parte. Sem sinal.</li>
     </ul>
     <ReserveButton :local="local" block />

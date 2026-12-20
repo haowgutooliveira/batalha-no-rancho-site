@@ -50,7 +50,7 @@ const indice = [
         <article id="idade" class="regra regra--amarela">
           <span class="regra__destaque">{{ negocio.idadeMinima }} anos</span>
           <h2>Idade mínima</h2>
-          <p>A idade mínima é de {{ negocio.idadeMinima }} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Informe a idade de cada participante na reserva.</p>
+          <p>A idade mínima é de {{ negocio.idadeMinima }} anos. A pressão do marcador é mais baixa que a normal e igual para todos. Informe a idade de cada participante na reserva.</p>
         </article>
         <article id="horarios" class="regra regra--verde">
           <span class="regra__destaque">10h às 16h</span>
