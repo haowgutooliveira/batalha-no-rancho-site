@@ -43,6 +43,10 @@ FOTOS = {
     'capa-aventura': ('I-41', 'Time de jogadores na mata sob um céu de nuvens'),
     'capa-horto': ('I-47', 'Árvores altas e barricadas no campo do Batalha'),
     'capa-passeios': ('I-57', 'Jogador entre as araucárias do campo'),
+    'trincheira': ('I-36', 'Jogadores de máscara escondidos atrás de uma barricada de madeira com rede'),
+    'mira': ('I-00', 'Criança de colete vermelho mirando o marcador entre as árvores'),
+    'base': ('I-39', 'Time sentado na grama dentro da base de madeira, entre uma partida e outra'),
+    'bandeira': ('I-58', 'Jogador junto à bandeira vermelha, no meio da mata'),
 }
 PROIBIDAS = {'I-01', 'I-63', 'I-66', 'IG-53', 'IG-68'}
 
@@ -80,10 +84,20 @@ def ff(*args):
     subprocess.run([FF, '-loglevel', 'error', '-y', *args], check=True)
 
 
+# Loops curtos e mudos cortados à parte com AVFoundation (macOS), sem ffmpeg:
+# loop-corrida = "WhatsApp Video 2026-12-10 at 08.48.55.mp4" (0 s a 4,5 s);
+# loop-familia = Instagram "batalha_no_rancho_1650048697_…mp4" (2 s a 7 s).
+# H.264 sem áudio, ~650 kbps (corrida, 432x768) e ~500 kbps (família, 480x600), dentro do orçamento de 10 MB de vídeo. Poster redimensionado para 480 px.
+VIDEOS_EXTRA = {
+    'loop-corrida': {'arquivo': 'media/loop-corrida.mp4', 'poster': 'media/loop-corrida.jpg', 'titulo': 'Time correndo pela mata', 'w': 432, 'h': 768},
+    'loop-familia': {'arquivo': 'media/loop-familia.mp4', 'poster': 'media/loop-familia.jpg', 'titulo': 'Criança equipada no campo', 'w': 480, 'h': 600},
+}
+
+
 def videos():
     out = os.path.join(RAIZ, 'public', 'media')
     if os.environ.get('SKIP_VIDEOS'):
-        return {
+        return {**VIDEOS_EXTRA,
             'pov-jogo': {'arquivo': 'media/pov-jogo.mp4', 'poster': 'media/pov-jogo.jpg', 'titulo': 'Veja de dentro do jogo', 'w': 848, 'h': 478},
             'loop-campo': {'arquivo': 'media/loop-campo.mp4', 'poster': 'media/loop-campo.jpg', 'titulo': 'O campo no meio da mata', 'w': 848, 'h': 478},
         }
@@ -99,6 +113,7 @@ def videos():
        '-movflags', '+faststart', os.path.join(out, 'loop-campo.mp4'))
     ff('-ss', '22', '-i', longo, '-frames:v', '1', '-vf', 'scale=-2:478', '-q:v', '4', os.path.join(out, 'loop-campo.jpg'))
     return {
+        **VIDEOS_EXTRA,
         'pov-jogo': {'arquivo': 'media/pov-jogo.mp4', 'poster': 'media/pov-jogo.jpg', 'titulo': 'Veja de dentro do jogo', 'w': 848, 'h': 478},
         'loop-campo': {'arquivo': 'media/loop-campo.mp4', 'poster': 'media/loop-campo.jpg', 'titulo': 'O campo no meio da mata', 'w': 848, 'h': 478},
     }
