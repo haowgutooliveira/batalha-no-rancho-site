@@ -15,6 +15,7 @@ import BasePolaroid from '../src/components/base/BasePolaroid.vue'
 import MarqueeBand from '../src/components/base/MarqueeBand.vue'
 import BaseEtapas from '../src/components/base/BaseEtapas.vue'
 import BaseNumero from '../src/components/base/BaseNumero.vue'
+import BaseDepoimento from '../src/components/base/BaseDepoimento.vue'
 import { useReserva } from '../src/composables/useReserva.js'
 
 beforeEach(() => {
@@ -272,5 +273,37 @@ describe('BaseNumero', () => {
   it('KIT-02 variante inválida cai em areia', () => {
     const w = mount(BaseNumero, { props: { numero: '1', legenda: 'x', variante: 'roxo' } })
     expect(w.classes()).toContain('numero--areia')
+  })
+})
+
+describe('BaseDepoimento', () => {
+  const props = { texto: 'Experiência muito bacana.', autor: 'Rodrigo Fontenele', origem: 'Avaliação no Google' }
+  it('KIT-03 mostra o texto em blockquote e autor e origem na legenda', () => {
+    const w = mount(BaseDepoimento, { props })
+    expect(w.element.tagName).toBe('FIGURE')
+    expect(w.find('blockquote').text()).toBe('Experiência muito bacana.')
+    expect(w.find('figcaption').text()).toContain('Rodrigo Fontenele')
+    expect(w.find('figcaption').text()).toContain('Avaliação no Google')
+  })
+  it('KIT-03 estrelas com rótulo acessível e avatar com a inicial', () => {
+    const w = mount(BaseDepoimento, { props })
+    expect(w.find('[role="img"]').attributes('aria-label')).toBe('5 de 5 estrelas')
+    expect(w.find('.depoimento__avatar').text()).toBe('R')
+    expect(w.find('.depoimento__avatar').attributes('aria-hidden')).toBe('true')
+  })
+  it('KIT-03 variante destaque', () => {
+    const w = mount(BaseDepoimento, { props: { ...props, destaque: true } })
+    expect(w.classes()).toContain('depoimento--destaque')
+  })
+  it('KIT-03 nota fora de 1 a 5 vira 5', () => {
+    for (const nota of [0, 9, 'x']) {
+      const w = mount(BaseDepoimento, { props: { ...props, nota } })
+      expect(w.find('[role="img"]').attributes('aria-label')).toBe('5 de 5 estrelas')
+    }
+    expect(mount(BaseDepoimento, { props: { ...props, nota: 4 } }).find('[role="img"]').attributes('aria-label')).toBe('4 de 5 estrelas')
+  })
+  it('KIT-03 sem texto ou sem autor não renderiza', () => {
+    expect(mount(BaseDepoimento, { props: { ...props, texto: '' } }).find('figure').exists()).toBe(false)
+    expect(mount(BaseDepoimento, { props: { ...props, autor: '  ' } }).find('figure').exists()).toBe(false)
   })
 })
