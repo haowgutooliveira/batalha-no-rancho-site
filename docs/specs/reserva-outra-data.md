@@ -11,7 +11,7 @@ fora desses botões, não tem como escolher. O ajuste adiciona uma data livre se
 1. Abre o modal. Em "Qual dia?" vê os 6 botões e, no fim, o chip **"Outra data"**.
 2. Marca "Outra data": aparece um campo de data nativo (`input type="date"`), com `min` = hoje e `max` = hoje + 12 meses.
 3. Escolhe a data. Se for sex, sáb, dom ou feriado: segue normal. Se for seg a qui sem feriado: aparece um aviso
-   "Esse dia não é de jogo normal. A equipe confirma pelo WhatsApp se dá para abrir." e a reserva continua permitida.
+   "Essa data é fora da nossa agenda normal de jogos, mas vale tentar! Siga com a reserva e o time do Batalha no Rancho confere pelo WhatsApp se consegue abrir o campo para o seu jogo." e a reserva continua permitida.
 4. A mensagem do WhatsApp (prévia ao vivo) sai com `Dia: ter, 12/01 (a confirmar).` (ou `Dia: sex, 08/01.` se for dia aberto).
 5. Marcar um dos 6 botões esconde o campo e limpa a data livre. Voltar para "Outra data" mostra o campo vazio.
 

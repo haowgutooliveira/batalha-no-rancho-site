@@ -375,7 +375,7 @@ describe('ReservaSeletor: Outra data com calendário (hoje simulado: qui 10/12/2
     await escolherData(w, '2027-01-12')
     await escolher(w, pessoas, 2)
     await preencherContato(w)
-    expect(w.find('[data-testid="aviso-data"]').text()).toMatch(/confirma pelo WhatsApp/)
+    expect(w.find('[data-testid="aviso-data"]').text()).toBe('Essa data é fora da nossa agenda normal de jogos, mas vale tentar! Siga com a reserva e o time do Batalha no Rancho confere pelo WhatsApp se consegue abrir o campo para o seu jogo.')
     expect(btnAbrir(w).attributes('disabled')).toBeUndefined()
   })
   it('CF-04 o lead salvo leva a data livre em `dia` e o "(a confirmar)" na mensagem', async () => {
