@@ -28,10 +28,12 @@ export const negocio = {
   whatsapp: '5512996367882',
   whatsappTexto: '+55 12 99636-7882',
   instagram: 'https://www.instagram.com/batalha_no_rancho/',
+  // Ponto OFICIAL: ficha "Batalha No Rancho" no Google Maps. Não use o texto do endereço
+  // (a geocodificação cai ~480 m à frente, num restaurante).
   mapas: {
-    embed: 'https://www.google.com/maps?q=Av.+Pedro+Paulo+7997+Campos+do+Jord%C3%A3o&output=embed',
-    google: 'https://www.google.com/maps/search/?api=1&query=Av.+Pedro+Paulo+7997+Campos+do+Jord%C3%A3o',
-    waze: 'https://waze.com/ul?q=Av.%20Pedro%20Paulo%207997%20Campos%20do%20Jord%C3%A3o&navigate=yes',
+    embed: 'https://www.google.com/maps?q=-22.68984,-45.504604&z=17&output=embed',
+    google: 'https://www.google.com/maps?ftid=0x94cc8f31bab0341b:0x9761121052c56959',
+    waze: 'https://waze.com/ul?ll=-22.68984,-45.504604&navigate=yes',
   },
 }
 
