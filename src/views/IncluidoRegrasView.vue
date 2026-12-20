@@ -9,7 +9,7 @@ const h = (s) => s.replace(':00', 'h').replace(/^0/, '')
 
 useSeo({
   titulo: 'O que está incluso e regras do paintball | Batalha no Rancho',
-  descricao: 'O que está incluso no paintball do Batalha no Rancho: máscara, colete, macacão, marcador e bolinhas, com idade mínima, horários, lotação e como reservar.',
+  descricao: 'O que está incluso no paintball do Batalha no Rancho: máscara, pescoceira, colete, macacão, marcador e bolinhas, com idade mínima, horários, lotação e como reservar.',
   caminho: '/incluso-e-regras',
 })
 
@@ -50,7 +50,7 @@ const indice = [
         <article id="idade" class="regra regra--amarela">
           <span class="regra__destaque">{{ negocio.idadeMinima }} anos</span>
           <h2>Idade mínima</h2>
-          <p>A idade mínima é de {{ negocio.idadeMinima }} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Informe a idade de cada participante na reserva.</p>
+          <p>A idade mínima é de {{ negocio.idadeMinima }} anos. A pressão do marcador é mais baixa que a normal e igual para todos. Informe a idade de cada participante na reserva.</p>
         </article>
         <article id="horarios" class="regra regra--verde">
           <span class="regra__destaque">10h às 16h</span>
@@ -65,7 +65,7 @@ const indice = [
         <article id="roupa" class="regra regra--areia">
           <span class="regra__destaque">Sapato fechado</span>
           <h2>O que vestir</h2>
-          <p>Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.</p>
+          <p>Venha como estiver. O macacão é a roupa certa para jogar com conforto, e o Batalha o fornece sem custo adicional. Só pedimos sapato fechado.</p>
         </article>
         <article id="chuva" class="regra regra--musgo">
           <span class="regra__destaque">Pelo WhatsApp</span>

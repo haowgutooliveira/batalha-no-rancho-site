@@ -74,11 +74,11 @@ Além do campo de paintball, o Rancho reúne tirolesa de 800 metros, passeio a c
 
 ## O que está incluso e o equipamento de proteção
 
-No paintball, o equipamento de proteção é obrigatório e vem de fábrica nos bons campos: máscara, colete e macacão. No Batalha no Rancho, o jogo já inclui 100 bolinhas, máscara, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.
+No paintball, o equipamento de proteção é obrigatório e vem de fábrica nos bons campos: máscara, colete e macacão. No Batalha no Rancho, o jogo já inclui 100 bolinhas, máscara, pescoceira, colete, marcador e macacão, sem cobrança de estacionamento nem de entrada no Rancho. Se o grupo quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.
 
 ### Para que serve cada item
 
-A máscara protege o rosto, os olhos e as orelhas durante todo o jogo, e não deve ser retirada dentro do campo. O colete protege o tronco e permite se mover com facilidade. O macacão cobre o corpo e a roupa, para jogar sem medo de sujar. O marcador é entregue pronto para jogar, e para os menores a pressão é ajustada.
+A máscara protege o rosto, os olhos e as orelhas durante todo o jogo, e não deve ser retirada dentro do campo. A pescoceira é um protetor de pescoço para não machucar. O colete protege o tronco e permite se mover com facilidade. O macacão cobre o corpo e a roupa, para jogar sem medo de sujar. O marcador é entregue pronto para jogar, e a pressão é mais baixa que a normal, igual para todos.
 
 ### Como comparar o que cada campo inclui
 
@@ -86,7 +86,7 @@ O pacote muda de um campo para outro. A página da operadora que atua no Bosque 
 
 ## Paintball para quem: idade mínima, crianças e perfis de grupo
 
-O paintball serve para famílias com crianças a partir da idade mínima, casais, turmas de amigos e grupos de empresa, desde que o campo informe a idade mínima e adapte o equipamento. No Batalha no Rancho, a idade mínima é de 8 anos, com pressão do marcador ajustada para os menores, e os grupos têm de 2 a 10 pessoas.
+O paintball serve para famílias com crianças a partir da idade mínima, casais, turmas de amigos e grupos de empresa, desde que o campo informe a idade mínima e adapte o equipamento. No Batalha no Rancho, a idade mínima é de 8 anos, com pressão do marcador mais baixa que a normal, igual para todos, e os grupos têm de 2 a 10 pessoas.
 
 ### Idade mínima e crianças
 
@@ -100,11 +100,11 @@ Quem busca um passeio de aventura além do paintball pode ler o guia sobre [pass
 
 ## O que vestir e como se preparar para jogar na serra
 
-Para jogar paintball em Campos do Jordão, vá de roupa confortável e em camadas, calçado fechado com boa aderência e agasalho para esperar entre uma partida e outra. A serra tem clima frio e variável, e o macacão cobre a roupa, mas não substitui o agasalho.
+Para jogar paintball em Campos do Jordão, o essencial é o calçado fechado com boa aderência. No Batalha no Rancho, o macacão é a roupa de jogo, fornecido sem custo adicional, e garante conforto durante toda a partida.
 
 ### Roupa, calçado e o que deixar de lado
 
-Prefira calça comprida, calçado fechado e meias. Evite chinelo, sandália e roupa que prenda no movimento. Deixe objetos de valor guardados e use óculos de grau com cuidado: pergunte à equipe se a máscara comporta o seu modelo antes de entrar em campo.
+Prefira calçado fechado e meias. Evite chinelo e sandália. Deixe objetos de valor guardados e use óculos de grau com cuidado: pergunte à equipe se a máscara comporta o seu modelo antes de entrar em campo.
 
 ### Frio, chuva e horário
 
@@ -118,7 +118,7 @@ Antes de reservar um campo de paintball, pergunte cinco coisas: o que está incl
 
 1. **O que o valor inclui?** Máscara, colete, macacão, marcador e número de bolinhas.
 2. **Quanto dura o jogo?** Pergunte o tempo real de campo, e não só o tempo do pacote.
-3. **Qual a idade mínima e como o marcador é ajustado para menores?**
+3. **Qual a idade mínima e qual a pressão do marcador?**
 4. **Como é a segurança?** Briefing, acompanhamento da equipe e regras do campo.
 5. **E se chover?** Remarcação, cancelamento e o que fazer com o grupo.
 
@@ -150,11 +150,11 @@ Para reservar o jogo no Batalha no Rancho, [fale com a equipe pelo WhatsApp](/re
 
 ### Qual a idade mínima para jogar paintball em Campos do Jordão?
 
-A idade mínima depende de cada campo. No Batalha no Rancho, a idade mínima é de 8 anos, e para os menores a pressão do marcador é ajustada. Em outros campos da cidade, confirme a regra direto com a operação antes de reservar. Combine com a criança o que vai acontecer em campo, explique que a máscara fica o tempo todo e acompanhe o briefing de segurança com ela.
+A idade mínima depende de cada campo. No Batalha no Rancho, a idade mínima é de 8 anos, e todos jogam com a mesma pressão do marcador, mais baixa que a normal. Em outros campos da cidade, confirme a regra direto com a operação antes de reservar. Combine com a criança o que vai acontecer em campo, explique que a máscara fica o tempo todo e acompanhe o briefing de segurança com ela.
 
 ### Paintball dói?
 
-O paintball pode causar uma sensação de beliscão quando a bolinha atinge o corpo, e em alguns casos deixa uma marca no local. O equipamento de proteção e a roupa em camadas reduzem o desconforto. Se o seu receio é dor, jogue com macacão e agasalho por baixo e siga as regras do campo.
+O paintball pode causar uma sensação de beliscão quando a bolinha atinge o corpo, e em alguns casos deixa uma marca no local. O equipamento de proteção, com o macacão, reduz o desconforto. Se o seu receio é dor, converse com a equipe antes do jogo e siga as regras do campo.
 
 ### Quanto tempo dura uma partida de paintball?
 
@@ -162,7 +162,7 @@ No Batalha no Rancho, o jogo dura cerca de 30 minutos. A duração e o número d
 
 ### Que roupa usar para jogar paintball?
 
-Use roupa confortável, calça comprida, calçado fechado e agasalho, porque a serra é fria e variável. O macacão fornecido cobre a roupa, e a máscara protege o rosto. Evite chinelo, roupa solta que prenda e objetos de valor. Em dias frios, leve uma peça extra para trocar depois do jogo.
+Use calçado fechado. No Batalha no Rancho, o macacão é a roupa de jogo e é fornecido sem custo adicional, e a máscara protege o rosto. Evite chinelo e deixe objetos de valor guardados.
 
 ### Pode jogar paintball na chuva?
 
@@ -178,7 +178,7 @@ No Batalha no Rancho, os jogos reúnem de 2 a 10 pessoas. Para dividir em dois t
 
 ### O Batalha no Rancho aceita crianças?
 
-Sim, a partir de 8 anos, com pressão do marcador ajustada para os menores e equipamento de proteção incluído. Pais e filhos podem jogar no mesmo time ou em times opostos. Para crianças menores de 8 anos, pergunte à equipe quais outras atividades do Rancho aceitam menores.
+Sim, a partir de 8 anos, com pressão do marcador mais baixa que a normal, igual para todos, e equipamento de proteção incluído. Pais e filhos podem jogar no mesmo time ou em times opostos. Para crianças menores de 8 anos, pergunte à equipe quais outras atividades do Rancho aceitam menores.
 
 ## Conclusão
 

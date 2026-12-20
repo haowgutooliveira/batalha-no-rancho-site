@@ -66,8 +66,14 @@ describe('IncludedList', () => {
   it('CF-02 mostra cada item incluso com seu benefício e a segurança, sem nenhum valor', () => {
     const t = mount(IncludedList).text()
     for (const i of ['bolinhas', 'máscara', 'colete', 'marcador', 'macacão']) expect(t).toContain(i)
+    expect(t).toContain('pescoceira: Protetor de pescoço para não machucar.')
     expect(t).toMatch(/proteg/i)
     expect(t).not.toContain('R$')
+  })
+  it('CF-02 segurança cita a pescoceira junto de máscara, colete e macacão e a pressão igual para todos', () => {
+    const t = mount(IncludedList).text()
+    expect(t).toContain('Máscara, pescoceira, colete e macacão protegem você do início ao fim.')
+    expect(t).toContain('Todos jogam com a mesma pressão do marcador, mais baixa que a normal.')
   })
   it('CF-02 recarga aparece como cobrada à parte, sem valor', () => {
     const t = mount(IncludedList).text()

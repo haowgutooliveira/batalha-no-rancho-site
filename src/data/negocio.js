@@ -5,12 +5,13 @@ export const negocio = {
   nome: 'Batalha no Rancho',
   recarga: { tiros: 50 },
   bolinhasInclusas: 100,
-  inclui: ['100 bolinhas', 'máscara', 'colete', 'marcador', 'macacão'],
+  inclui: ['100 bolinhas', 'máscara', 'pescoceira', 'colete', 'marcador', 'macacão'],
   beneficios: [
     { item: '100 bolinhas', texto: 'Munição para jogar a batalha inteira sem se preocupar.' },
     { item: 'máscara', texto: 'Protege o rosto, os olhos e as orelhas durante todo o jogo.' },
+    { item: 'pescoceira', texto: 'Protetor de pescoço para não machucar.' },
     { item: 'colete', texto: 'Protege o tronco e permite se mover com facilidade.' },
-    { item: 'marcador', texto: 'Entregue pronto para jogar, com a pressão ajustada para os menores.' },
+    { item: 'marcador', texto: 'Entregue pronto para jogar, com a pressão mais baixa que a normal, igual para todos.' },
     { item: 'macacão', texto: 'Cobre o corpo e a roupa, para você jogar sem medo de sujar.' },
   ],
   duracaoMin: 30,
@@ -27,10 +28,12 @@ export const negocio = {
   whatsapp: '5512996367882',
   whatsappTexto: '+55 12 99636-7882',
   instagram: 'https://www.instagram.com/batalha_no_rancho/',
+  // Ponto OFICIAL: ficha "Batalha No Rancho" no Google Maps. Não use o texto do endereço
+  // (a geocodificação cai ~480 m à frente, num restaurante).
   mapas: {
-    embed: 'https://www.google.com/maps?q=Av.+Pedro+Paulo+7997+Campos+do+Jord%C3%A3o&output=embed',
-    google: 'https://www.google.com/maps/search/?api=1&query=Av.+Pedro+Paulo+7997+Campos+do+Jord%C3%A3o',
-    waze: 'https://waze.com/ul?q=Av.%20Pedro%20Paulo%207997%20Campos%20do%20Jord%C3%A3o&navigate=yes',
+    embed: 'https://www.google.com/maps?q=Batalha+No+Rancho,+Campos+do+Jord%C3%A3o&ll=-22.68984,-45.504604&z=17&t=k&output=embed',
+    google: 'https://www.google.com/maps?ftid=0x94cc8f31bab0341b:0x9761121052c56959',
+    waze: 'https://waze.com/ul?ll=-22.68984,-45.504604&navigate=yes',
   },
 }
 

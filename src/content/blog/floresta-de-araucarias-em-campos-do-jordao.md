@@ -88,7 +88,7 @@ Num campo em mata, o terreno faz parte do jogo. Os times atravessam clareiras, s
 
 ### Equipamento, regras e cuidado com a mata
 
-No Batalha no Rancho, máscara, colete, marcador, macacão e bolinhas já vêm incluídos, e a equipe explica as regras antes do primeiro jogo. A operação funciona de sexta a domingo, feriados e férias, das 10h às 16h, informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores, e trabalha com ecoturismo desde 1999, legalizada há mais de 15 anos.
+No Batalha no Rancho, máscara, pescoceira, colete, marcador, macacão e bolinhas já vêm incluídos, e a equipe explica as regras antes do primeiro jogo. A operação funciona de sexta a domingo, feriados e férias, das 10h às 16h, informa idade mínima de 8 anos, com pressão do marcador mais baixa que a normal, igual para todos, e trabalha com ecoturismo desde 1999, legalizada há mais de 15 anos.
 
 Se a sua preocupação é o cuidado com a floresta, pergunte à operação como o campo é delimitado, onde os participantes podem circular e como a equipe trata a área depois dos jogos. Atividade em mata nativa só combina com conservação quando o visitante fica dentro do que foi combinado.
 
@@ -146,7 +146,7 @@ O Horto Florestal é o Parque Estadual de Campos do Jordão, uma unidade de cons
 
 ### Qual a idade mínima para jogar paintball no Batalha no Rancho?
 
-A operação informa idade mínima de 8 anos, com a pressão do marcador ajustada para menores. Para datas específicas, como feriados prolongados e férias, confirme a disponibilidade com a equipe e reserve com antecedência.
+A operação informa idade mínima de 8 anos, com pressão do marcador mais baixa que a normal, igual para todos. Para datas específicas, como feriados prolongados e férias, confirme a disponibilidade com a equipe e reserve com antecedência.
 
 ## Conclusão
 

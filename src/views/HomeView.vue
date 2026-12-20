@@ -37,7 +37,7 @@ onMounted(() => {
         <div>
           <p class="etiqueta">Campos do Jordão · Caminho do Horto Florestal</p>
           <h1>Paintball em time, no meio da <span class="destaque">mata de araucárias.</span></h1>
-          <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
+          <p class="lead">Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela. Máscara, pescoceira, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança.</p>
           <div class="hero__acoes"><ReserveButton local="topo" /></div>
           <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
         </div>
@@ -87,8 +87,8 @@ onMounted(() => {
           </ul>
           <ul class="pontos">
             <li>Aberto de {{ negocio.diasTexto }}, das {{ h(negocio.horario.abre) }} às {{ h(negocio.horario.fecha) }}</li>
-            <li>Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores</li>
-            <li>Sem estacionamento ou entrada à parte. Sem sinal.</li>
+            <li>Idade mínima de {{ negocio.idadeMinima }} anos, com pressão do marcador mais baixa que a normal, igual para todos</li>
+            <li>Não cobramos estacionamento nem entrada. Sem sinal.</li>
           </ul>
           <div class="preco-painel__acoes">
             <ReserveButton local="meio" variant="escuro" />

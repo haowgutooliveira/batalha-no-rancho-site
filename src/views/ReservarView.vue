@@ -36,7 +36,7 @@ const versoes = {
   base: {
     etiqueta: 'Campos do Jordão · Caminho do Horto Florestal',
     h1: 'Em Campos do Jordão todo mundo olha a paisagem. No Batalha, vocês entram nela.',
-    sub: 'Vocês viram dois times no meio da mata de araucárias. Sem fila de parque: máscara, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança, sem estacionamento nem entrada à parte.',
+    sub: 'Vocês viram dois times no meio da mata de araucárias. Sem fila de parque: máscara, pescoceira, colete, macacão, marcador e bolinhas já estão incluídos para jogar com segurança, sem estacionamento nem entrada à parte.',
     botao: 'Reservar pelo WhatsApp',
   },
   casal: {
@@ -63,19 +63,19 @@ const v = computed(() => versoes[chave.value])
 const fotoTopo = computed(() => ({ casal: 'jogo-casal', turma: 'jogo-turma', familia: 'jogo-familia' })[chave.value] || 'topo-time')
 
 const prova = [
-  'Tudo incluso para jogar: máscara, colete, macacão, marcador e bolinhas',
+  'Tudo incluso para jogar: máscara, pescoceira, colete, macacão, marcador e bolinhas',
   '★ 4,8 no Google (315 avaliações do Aventura no Rancho)',
   'Equipe no ecoturismo desde 1999',
   'Mais de 2 milhões de m² de mata e fazenda',
 ]
 
 const faq = [
-  ['O que está incluso?', 'Estão incluídos 100 bolinhas, máscara, colete, marcador e macacão, para você jogar protegido e sem se preocupar. Não cobramos estacionamento nem entrada no Rancho. Se quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.'],
+  ['O que está incluso?', 'Estão incluídos 100 bolinhas, máscara, pescoceira, colete, marcador e macacão, para você jogar protegido e sem se preocupar. Não cobramos estacionamento nem entrada no Rancho. Se quiser continuar jogando, a recarga de 50 tiros é cobrada à parte.'],
   ['Quanto custa?', 'O valor é passado pela equipe no WhatsApp, junto com os horários disponíveis. É só tocar em Reservar pelo WhatsApp.'],
-  ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. Para os menores, a pressão do marcador é ajustada para não machucar. Na reserva, informe a idade de cada participante.`],
-  ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, colete e macacão estão no preço, e a pressão do marcador é ajustada para os menores.'],
+  ['A partir de que idade pode jogar?', `A idade mínima é de ${negocio.idadeMinima} anos. A pressão do marcador é mais baixa que a normal e igual para todos. Na reserva, informe a idade de cada participante.`],
+  ['Dói?', 'Uma bolinha pode incomodar onde acerta. Por isso máscara, pescoceira, colete e macacão estão no preço, e a pressão do marcador é mais baixa que a normal, igual para todos.'],
   ['Nunca joguei. Posso ir mesmo assim?', 'Pode. Avise na reserva que é a primeira vez do grupo.'],
-  ['Que roupa devo usar?', 'Sapato fechado e roupa confortável que possa sujar. O macacão é fornecido. No frio, use camadas por baixo dele.'],
+  ['Que roupa devo usar?', 'Venha como estiver. O macacão é a roupa certa para jogar com conforto, e o Batalha o fornece sem custo adicional. Só pedimos sapato fechado.'],
   ['E se chover ou fizer muito frio?', 'A política de chuva e remarcação é combinada com a equipe pelo WhatsApp na hora da reserva.'],
   ['Quais dias e horários vocês abrem?', 'De sexta a domingo, feriados e férias, das 10h às 16h. Reservas pelo WhatsApp.'],
   ['Quanto tempo dura?', 'Cada jogo dura cerca de 30 minutos.'],
@@ -115,7 +115,7 @@ useSeo({
               <ReserveButton local="topo" :label="v.botao" />
             </div>
             <p class="apoio">Abrimos de sexta a domingo, feriados e férias, das 10h às 16h · Horário confirmado pelo WhatsApp · Sem sinal</p>
-            <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com a pressão do marcador ajustada para menores.</p>
+            <p v-if="chave === 'familia'" class="apoio">Idade mínima de {{ negocio.idadeMinima }} anos, com pressão do marcador mais baixa que a normal, igual para todos.</p>
             <ProofBar :itens="prova" />
           </div>
           <div class="moldura moldura--hero">
@@ -139,7 +139,7 @@ useSeo({
         <h2>Do portão ao fim do jogo, sem mistério</h2>
         <ol class="passos">
           <li><strong>Chegada.</strong> Fica na Av. Pedro Paulo, 7997, no caminho do Horto Florestal. Estacionamento e entrada no Rancho: sem cobrança à parte.<div class="passo__foto"><BasePhoto id="passo-chegada" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
-          <li><strong>Equipamento.</strong> Você recebe máscara, colete, marcador e macacão, tudo incluso.<div class="passo__foto"><BasePhoto id="equipamento" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
+          <li><strong>Equipamento.</strong> Você recebe máscara, pescoceira, colete, marcador e macacão, tudo incluso.<div class="passo__foto"><BasePhoto id="equipamento" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
           <li><strong>Times.</strong> Vocês se dividem em duas equipes, 5 contra 5, e recebem a missão do jogo.<div class="passo__foto"><BasePhoto id="passo-times" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
           <li><strong>Batalha.</strong> Cada pessoa joga com 100 bolinhas. O jogo dura cerca de 30 minutos. Tudo dentro da mata de araucárias da Fazenda Rancho Santo Antônio.<div class="passo__foto"><BasePhoto id="passo-batalha" sizes="(min-width: 760px) 40vw, 100vw" /></div></li>
         </ol>
@@ -175,7 +175,7 @@ useSeo({
     <section class="secao secao--clara" data-bloco="seguranca">
       <div class="container texto">
         <h2>Quem cuida de vocês</h2>
-        <p>A equipe do Rancho trabalha com ecoturismo desde 1999. O equipamento de proteção (máscara, colete e macacão) já está incluso. A idade mínima é de {{ negocio.idadeMinima }} anos e, para os menores, a pressão do marcador é ajustada.</p>
+        <p>A equipe do Rancho trabalha com ecoturismo desde 1999. O equipamento de proteção (máscara, pescoceira, colete e macacão) já está incluso. A idade mínima é de {{ negocio.idadeMinima }} anos e todos jogam com a mesma pressão do marcador, mais baixa que a normal.</p>
       </div>
     </section>
 
