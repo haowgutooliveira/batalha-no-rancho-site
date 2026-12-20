@@ -83,7 +83,7 @@ describe('Mídia nas telas', () => {
   it('CF-07 Blog: cada cartão tem capa e o link do artigo', async () => {
     const { w } = await ir('/blog')
     const cards = w.findAll('[data-testid="post-card"]')
-    expect(cards.length).toBe(4)
+    expect(cards.length).toBe(8)
     for (const c of cards) {
       expect(c.find('img').exists()).toBe(true)
       expect(c.find('a[href*="/blog/"]').exists()).toBe(true)

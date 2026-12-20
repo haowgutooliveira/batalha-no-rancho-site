@@ -17,6 +17,16 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   return linkPadrao(tokens, idx, options, env, self)
 }
 
+// Imagens internas do artigo (ex.: /img/blog/x.svg) também ganham a base do site e carregam sob demanda.
+const imagemPadrao = md.renderer.rules.image || ((t, i, o, e, s) => s.renderToken(t, i, o))
+md.renderer.rules.image = (tokens, idx, options, env, self) => {
+  const t = tokens[idx]
+  const src = t.attrGet('src') || ''
+  if (src.startsWith('/')) t.attrSet('src', BASE + src)
+  t.attrSet('loading', 'lazy')
+  return imagemPadrao(tokens, idx, options, env, self)
+}
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const facade = (_, id, titulo) =>
   `<div class="video"><button type="button" class="video__play" data-yt="${id}" data-titulo="${esc(titulo)}" aria-label="Reproduzir vídeo: ${esc(titulo)}"><span aria-hidden="true">▶</span><span class="video__titulo">${esc(titulo)}</span></button></div>`
