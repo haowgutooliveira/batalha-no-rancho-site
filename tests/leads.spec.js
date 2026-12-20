@@ -1,5 +1,5 @@
 import { vi, afterEach } from 'vitest'
-import { montarLead, salvarLead, validarContato, normalizarWhatsapp } from '../src/lib/leads.js'
+import { montarLead, salvarLead, validarContato, normalizarWhatsapp, mascararWhatsapp } from '../src/lib/leads.js'
 
 const form = {
   nome: '  Maria Silva ',
@@ -116,5 +116,32 @@ describe('leads: salvarLead', () => {
     const fetchImpl = vi.fn()
     expect(await salvarLead(lead, { url: '', chave: '', fetchImpl })).toEqual({ ok: false, motivo: 'config' })
     expect(fetchImpl).not.toHaveBeenCalled()
+  })
+})
+
+describe('mascararWhatsapp: máscara de telefone (DD) 9XXXX-XXXX', () => {
+  it.each([
+    ['', ''],
+    ['1', '(1'],
+    ['12', '(12'],
+    ['129', '(12) 9'],
+    ['1299636', '(12) 9963-6'],
+    ['1299636788', '(12) 9963-6788'],
+    ['12996367882', '(12) 99636-7882'],
+  ])('CF-18 formata %s como %s', (entrada, saida) => {
+    expect(mascararWhatsapp(entrada)).toBe(saida)
+  })
+  it('CF-18 descarta letras e símbolos e limita a 11 dígitos', () => {
+    expect(mascararWhatsapp('abc')).toBe('')
+    expect(mascararWhatsapp('(12) 99636-7882')).toBe('(12) 99636-7882')
+    expect(mascararWhatsapp('12a99636x7882999')).toBe('(12) 99636-7882')
+  })
+  it('CF-18 colar com +55 tira o código do país', () => {
+    expect(mascararWhatsapp('+55 12 99636-7882')).toBe('(12) 99636-7882')
+    expect(mascararWhatsapp('5512996367882')).toBe('(12) 99636-7882')
+  })
+  it('CF-18 o valor mascarado continua passando pela validação e vira só dígitos no lead', () => {
+    expect(validarContato({ nome: 'Maria', whatsapp: mascararWhatsapp('12996367882'), aceite: true }).ok).toBe(true)
+    expect(normalizarWhatsapp(mascararWhatsapp('12996367882'))).toBe('12996367882')
   })
 })

@@ -28,7 +28,7 @@ export const feriados = [
   { data: '2028-12-25', nome: 'Natal' },
 ]
 
-// Datas em que NÃO haverá jogo, mesmo sendo sábado, domingo ou feriado (YYYY-MM-DD).
+// Datas em que NÃO haverá jogo, mesmo sendo sábado, domingo ou feriado (formato ISO: ano-mês-dia).
 // 01/01 é o único dia do ano em que o Batalha não abre (informado pelo Iago, 2026-12-20).
 export const diasFechados = ['2027-01-01', '2028-01-01']
 

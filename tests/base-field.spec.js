@@ -2,6 +2,15 @@ import { mount } from '@vue/test-utils'
 import BaseField from '../src/components/base/BaseField.vue'
 import BaseCheckbox from '../src/components/base/BaseCheckbox.vue'
 
+describe('BaseField: formatar', () => {
+  it('CF-18 aplica a função `formatar` ao que o usuário digita, no campo e no v-model', async () => {
+    const w = mount(BaseField, { props: { id: 'tel', label: 'Tel', modelValue: '', formatar: (v) => v.replace(/\D/g, ''), 'onUpdate:modelValue': (v) => w.setProps({ modelValue: v }) } })
+    await w.find('input').setValue('a1b2')
+    expect(w.find('input').element.value).toBe('12')
+    expect(w.props('modelValue')).toBe('12')
+  })
+})
+
 describe('BaseField', () => {
   it('CF-05 liga o rótulo ao input e propaga o v-model', async () => {
     const w = mount(BaseField, { props: { id: 'nome', label: 'Seu nome', modelValue: '', 'onUpdate:modelValue': (v) => w.setProps({ modelValue: v }) } })

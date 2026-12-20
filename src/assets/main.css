@@ -385,6 +385,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .contato legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
 .campo input:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
 .campo input[aria-invalid='true'] { border-color: #b3261e; }
+.campo__aviso { margin: 0; font-size: .85rem; font-weight: 600; color: var(--tinta); background: #f6ecd0; border-radius: var(--raio); padding: .5rem .7rem; }
 .campo__erro { margin: 0; font-size: .85rem; font-weight: 600; color: #b3261e; }
 .caixa { display: grid; gap: .35rem; }
 .caixa__rotulo { display: flex; gap: .65rem; align-items: flex-start; font-size: .9rem; line-height: 1.4; cursor: pointer; }
@@ -574,3 +575,33 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
   .polaroid { transition: none; }
   .midia-video--loop video, .midia-video--loop img, .mosaico .moldura img, .galeria__item img { transition: none; }
 }
+
+.chip--botao { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.chip--botao:hover span { border-color: var(--tinta); }
+.chip--ativo span { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.chip--botao:focus-visible span { outline: 3px solid var(--acao); outline-offset: 2px; }
+.chips { position: relative; }
+.calendario-pop { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin-top: .4rem; display: flex; justify-content: center; }
+.calendario { width: min(100%, 22rem); background: #fff; color: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--raio); padding: .75rem; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); }
+.calendario__topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.calendario__titulo { margin: 0; font-weight: 800; }
+.calendario__titulo::first-letter { text-transform: uppercase; }
+.calendario__seta { min-width: 44px; min-height: 44px; border: 2px solid #cfc4ae; border-radius: var(--raio); background: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--tinta); }
+.calendario__seta:disabled { opacity: .35; cursor: not-allowed; }
+.calendario__linha { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.calendario__linha [role='gridcell'] { display: block; }
+.calendario__semana { text-align: center; font-size: .8rem; font-weight: 700; color: var(--cinza); padding: .25rem 0; }
+.calendario__dia { width: 100%; min-height: 44px; border: 0; border-radius: var(--raio); background: transparent; font: 600 1rem var(--texto); color: var(--tinta); cursor: pointer; }
+.calendario__dia:hover:not(:disabled) { background: #efe6d2; }
+.calendario__dia:disabled { color: #a79f8f; text-decoration: line-through; cursor: not-allowed; }
+.calendario__dia[aria-pressed='true'] { background: var(--tinta); color: var(--papel); }
+.calendario__dia:focus-visible, .calendario__seta:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+
+.linha-menor { display: flex; align-items: center; gap: .75rem; flex: 1 1 0; min-width: 0; }
+.linha-menor .campo { margin-top: 0; width: auto; flex: 1 1 6rem; min-width: 0; }
+.linha-menor .campo input { width: 100%; min-width: 0; }
+
+.linha-menor .campo--idade { flex: 0 0 5rem; }
+.linha-menor .campo--idade input { text-align: center; padding: 0 .5rem; }
+
+.linha-menor__sufixo { margin-left: -.4rem; font-size: .85rem; font-weight: 600; line-height: 1.15; flex: 1 1 auto; min-width: 0; }

@@ -7,11 +7,20 @@ const ABERTURA = {
 }
 const ABERTURA_PADRAO = 'Oi! Quero reservar um horário no Batalha no Rancho.'
 
-export function montarMensagem({ origem, dia, pessoas, temMenor, idades }) {
+// idade do mais novo: se vierem várias idades no texto, vale a menor
+const maisNovo = (idades) => {
+  const nums = (idades || '').match(/\d+/g)?.map(Number) || []
+  return nums.length ? Math.min(...nums) : null
+}
+
+export function montarMensagem({ origem, dia, pessoas, temMenor, idades, aConfirmar }) {
   const partes = [ABERTURA[origem] || ABERTURA_PADRAO]
-  if (dia) partes.push(`Dia: ${dia}.`)
+  if (dia) partes.push(`Dia: ${dia}${aConfirmar ? ' (a confirmar)' : ''}.`)
   if (pessoas) partes.push(`Somos ${pessoas} pessoas.`)
-  if (temMenor && idades && idades.trim()) partes.push(`Temos menores de 14 anos, com idades: ${idades.trim()}.`)
+  if (temMenor) {
+    const novo = maisNovo(idades)
+    partes.push(novo === null ? 'Temos menores de 14 anos.' : `Temos menores de 14 anos: o mais novo tem ${novo} anos.`)
+  }
   partes.push('Quais horários estão livres?')
   return partes.join(' ')
 }
@@ -19,7 +28,7 @@ export function montarMensagem({ origem, dia, pessoas, temMenor, idades }) {
 export const montarUrl = (mensagem, numero = negocio.whatsapp) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`
 
-export function validarReserva({ dia, pessoas, temMenor, idades }) {
+export function validarReserva({ dia, pessoas }) {
   const erros = {}
   if (!dia) erros.dia = 'Escolha o dia do jogo.'
   const { min, max } = negocio.pessoas
@@ -28,11 +37,6 @@ export function validarReserva({ dia, pessoas, temMenor, idades }) {
   } else if (!Number.isInteger(pessoas) || pessoas < min || pessoas > max) {
     erros.pessoas = `Escolha de ${min} a ${max} pessoas.`
   }
-  if (temMenor) {
-    const nums = (idades || '').match(/\d+/g)?.map(Number) || []
-    if (!nums.length) erros.idades = 'Informe a idade de cada menor, por exemplo: 9 e 12.'
-    else if (nums.some((n) => n < negocio.idadeMinima))
-      erros.idades = `A idade mínima é de ${negocio.idadeMinima} anos.`
-  }
+  // a idade do menor não bloqueia a reserva: quem não puder jogar agora fica no contato e a equipe qualifica pelo WhatsApp
   return { ok: Object.keys(erros).length === 0, erros }
 }

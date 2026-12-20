@@ -1,19 +1,22 @@
 <script setup>
-import { ref, computed, watch, onMounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useReserva } from '../composables/useReserva.js'
-import { proximosDiasAbertos, formatarRotulo } from '../lib/datas.js'
+import { proximosDiasAbertos, formatarRotulo, formatarRotuloCompleto, validarOutraData, minOutraData, maxOutraData } from '../lib/datas.js'
 import { montarMensagem, montarUrl, validarReserva } from '../lib/whatsapp.js'
 import { lerOrigem } from '../lib/origem.js'
 import { track } from '../lib/tracking.js'
-import { montarLead, salvarLead, validarContato } from '../lib/leads.js'
+import { montarLead, salvarLead, validarContato, mascararWhatsapp } from '../lib/leads.js'
 import { negocio } from '../data/negocio.js'
 import { feriados, diasFechados } from '../data/feriados.js'
 import BaseButton from './base/BaseButton.vue'
 import BaseAlert from './base/BaseAlert.vue'
 import BasePhoto from './base/BasePhoto.vue'
 import BaseField from './base/BaseField.vue'
+import BaseCalendario from './base/BaseCalendario.vue'
 import BaseCheckbox from './base/BaseCheckbox.vue'
+
+onBeforeUnmount(() => document.removeEventListener('mousedown', cliqueFora))
 
 const router = useRouter()
 const { aberto, fechar } = useReserva()
@@ -21,6 +24,45 @@ const { aberto, fechar } = useReserva()
 const dlg = ref(null)
 const dias = ref([])
 const dia = ref('')
+const dataLivre = ref('')
+const hoje = ref(new Date())
+const outra = computed(() => dia.value === 'outra')
+const minData = computed(() => minOutraData(hoje.value))
+const maxData = computed(() => maxOutraData(hoje.value))
+const validacaoData = computed(() =>
+  outra.value ? validarOutraData({ iso: dataLivre.value, hoje: hoje.value, feriados, fechados: diasFechados }) : null,
+)
+// dia efetivo da reserva: o botão escolhido ou a data livre (vazia até ser válida)
+const diaIso = computed(() => (outra.value ? (validacaoData.value.ok ? dataLivre.value : '') : dia.value))
+const aConfirmar = computed(() => !!validacaoData.value?.aConfirmar)
+const calAberto = ref(false)
+const popup = ref(null)
+const chipOutra = ref(null)
+const bloqueada = (iso) => diasFechados.includes(iso)
+function abrirCalendario() {
+  dia.value = 'outra'
+  calAberto.value = !calAberto.value
+}
+function escolherData(iso) {
+  dataLivre.value = iso
+  calAberto.value = false
+  chipOutra.value?.focus()
+}
+function fecharCalendario() {
+  calAberto.value = false
+  chipOutra.value?.focus()
+}
+function cliqueFora(e) {
+  if (!calAberto.value) return
+  if (popup.value?.contains(e.target) || chipOutra.value?.contains(e.target)) return
+  calAberto.value = false
+}
+watch(dia, (v) => {
+  if (v !== 'outra') {
+    dataLivre.value = ''
+    calAberto.value = false
+  }
+})
 const pessoas = ref('')
 const menor = ref('nao')
 const idades = ref('')
@@ -40,21 +82,29 @@ let gatilho = null
 const opcoesPessoas = [...Array(negocio.pessoas.max - negocio.pessoas.min + 1)].map((_, i) => negocio.pessoas.min + i)
 
 onMounted(() => {
+  document.addEventListener('mousedown', cliqueFora)
+  hoje.value = new Date()
   dias.value = proximosDiasAbertos({ hoje: new Date(), quantidade: 6, feriados, fechados: diasFechados })
   origem.value = lerOrigem(window.location.search, window.sessionStorage)
 })
 
 const pessoasNum = computed(() => (pessoas.value === 'mais' ? 'mais' : pessoas.value ? Number(pessoas.value) : null))
+// idade do mais novo: só dígitos, até 14 (se passar de 14, descarta o último dígito)
+function soIdade(e) {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 2)
+  if (Number(v) > 14) v = v.slice(0, 1)
+  idades.value = v
+  e.target.value = v
+}
 const temMenor = computed(() => menor.value === 'sim')
 const validacao = computed(() =>
-  validarReserva({ dia: dia.value, pessoas: pessoasNum.value, temMenor: temMenor.value, idades: idades.value }),
+  validarReserva({ dia: diaIso.value, pessoas: pessoasNum.value }),
 )
 // só mostramos erros que o usuário precisa corrigir, não os campos ainda vazios
 const errosVisiveis = computed(() => {
   const e = validacao.value.erros
   const lista = []
   if (pessoas.value === 'mais' && e.pessoas) lista.push(e.pessoas)
-  if (temMenor.value && e.idades) lista.push(e.idades)
   return lista
 })
 
@@ -66,7 +116,8 @@ const podeEnviar = computed(() => validacao.value.ok && contato.value.ok && !sal
 const mensagem = computed(() =>
   montarMensagem({
     origem: origem.value,
-    dia: dia.value ? formatarRotulo(dia.value) : '',
+    dia: diaIso.value ? formatarRotulo(diaIso.value) : '',
+    aConfirmar: aConfirmar.value,
     pessoas: pessoasNum.value === 'mais' ? '' : pessoasNum.value,
     temMenor: temMenor.value,
     idades: idades.value,
@@ -115,7 +166,7 @@ async function abrir() {
   const lead = montarLead({
     nome: nome.value,
     whatsapp: whatsapp.value,
-    dia: dia.value,
+    dia: diaIso.value,
     pessoas: pessoasNum.value,
     temMenor: temMenor.value,
     idades: idades.value,
@@ -131,7 +182,7 @@ async function abrir() {
     salvando.value = false
     return
   }
-  track('seletor_concluido', { pessoas: pessoasNum.value, tem_menor: temMenor.value, dia: dia.value, origem: origem.value || 'direto' })
+  track('seletor_concluido', { pessoas: pessoasNum.value, tem_menor: temMenor.value, dia: diaIso.value, origem: origem.value || 'direto' })
   try {
     window.sessionStorage.setItem('bnr_ultima_msg', msg)
   } catch {
@@ -179,7 +230,29 @@ async function copiar() {
           <input v-model="dia" type="radio" name="dia" :value="d.iso" />
           <span>{{ d.rotulo }}<small v-if="d.nomeFeriado"> · {{ d.nomeFeriado }}</small></span>
         </label>
+        <button
+          v-if="dias.length"
+          ref="chipOutra"
+          type="button"
+          class="chip chip--botao"
+          :class="{ 'chip--ativo': outra }"
+          aria-haspopup="dialog"
+          :aria-expanded="calAberto ? 'true' : 'false'"
+          data-testid="chip-outra"
+          @click="abrirCalendario"
+        >
+          <span>{{ dataLivre ? `Outra data: ${formatarRotuloCompleto(dataLivre)}` : 'Outra data' }}</span>
+        </button>
         <p v-if="!dias.length" class="chips__vazio">Carregando os próximos dias de jogo…</p>
+        <div v-if="calAberto" ref="popup" class="calendario-pop">
+          <BaseCalendario :model-value="dataLivre" :min="minData" :max="maxData" :desabilitar="bloqueada" @update:model-value="escolherData" @fechar="fecharCalendario" />
+        </div>
+        <div v-if="outra && (validacaoData.erro || aConfirmar)" class="campo">
+          <p v-if="validacaoData.erro" id="outra-data-erro" class="campo__erro" data-testid="erro-data">{{ validacaoData.erro }}</p>
+          <p v-else-if="aConfirmar" id="outra-data-aviso" class="campo__aviso" data-testid="aviso-data">
+            Dia fora do calendário de jogos, mas a gente pode abrir para você. Siga com a reserva e o time confirma pelo WhatsApp se é possível.
+          </p>
+        </div>
       </fieldset>
 
       <fieldset class="chips">
@@ -197,10 +270,13 @@ async function copiar() {
       <fieldset class="chips">
         <legend>Tem alguém com menos de 14 anos?</legend>
         <label class="chip"><input v-model="menor" type="radio" name="menor" value="nao" /><span>Não</span></label>
-        <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
-        <div v-if="temMenor" class="campo">
-          <label for="idades">Idade de cada menor (mínimo {{ negocio.idadeMinima }} anos)</label>
-          <input id="idades" v-model="idades" name="idades" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 9 e 12" />
+        <div class="linha-menor" data-testid="linha-menor">
+          <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
+          <div v-if="temMenor" class="campo campo--idade">
+            <label for="idades" class="sr-only">Idade do mais novo (opcional)</label>
+            <input id="idades" :value="idades" name="idades" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Idade" @input="soIdade" />
+          </div>
+          <span v-if="temMenor" class="linha-menor__sufixo" data-testid="sufixo-idade" aria-hidden="true">do mais novo</span>
         </div>
       </fieldset>
 
@@ -209,7 +285,7 @@ async function copiar() {
       <fieldset class="contato">
         <legend>Seus dados</legend>
         <BaseField id="nome" v-model="nome" label="Seu nome" autocomplete="name" maxlength="80" :erro="erroCampo('nome')" @blur="tocou.nome = true" />
-        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" type="tel" inputmode="tel" autocomplete="tel" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
+        <BaseField id="whatsapp" v-model="whatsapp" label="Seu WhatsApp, com DDD" type="tel" inputmode="tel" autocomplete="tel" :formatar="mascararWhatsapp" placeholder="(12) 99999-9999" :erro="erroCampo('whatsapp')" @blur="tocou.whatsapp = true" />
         <BaseCheckbox id="aceite" v-model="aceite" :erro="erroCampo('aceite')" @update:model-value="tocou.aceite = true">
           Autorizo a equipe a guardar meu nome e WhatsApp para falar sobre esta reserva. Veja a <RouterLink to="/privacidade" @click="fechar">política de privacidade</RouterLink>.
         </BaseCheckbox>

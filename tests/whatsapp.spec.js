@@ -15,10 +15,13 @@ describe('whatsapp: mensagem', () => {
     expect(montarMensagem({ ...base, origem: 'turma' })).toContain('anúncio da turma')
     expect(montarMensagem({ ...base, origem: 'familia' })).toContain('anúncio da família')
   })
-  it('CF-03 inclui as idades quando há menores', () => {
-    const m = montarMensagem({ ...base, temMenor: true, idades: '9 e 12' })
+  it('CF-03 informa a idade do mais novo quando há menores', () => {
+    const m = montarMensagem({ ...base, temMenor: true, idades: '9' })
     expect(m).toContain('menores de 14 anos')
-    expect(m).toContain('9 e 12')
+    expect(m).toContain('o mais novo tem 9 anos')
+  })
+  it('CF-03 se vierem várias idades, usa a menor como a do mais novo', () => {
+    expect(montarMensagem({ ...base, temMenor: true, idades: '12 e 9' })).toContain('o mais novo tem 9 anos')
   })
   it('CF-03 URL usa o número e codifica acentos e pontuação', () => {
     const url = montarUrl('Oi! Quero reservar. Quais horários?', '5512996367882')
@@ -49,16 +52,36 @@ describe('whatsapp: validação', () => {
     expect(r.ok).toBe(false)
     expect(r.erros.pessoas).toMatch(/dois jogos/i)
   })
-  it('CI-03 menor sem idades bloqueia e explica', () => {
+  it('CF-16 menor sem idade informada NÃO bloqueia: a equipe qualifica pelo WhatsApp', () => {
     const r = validarReserva({ ...ok, temMenor: true, idades: '  ' })
-    expect(r.ok).toBe(false)
-    expect(r.erros.idades).toBeTruthy()
+    expect(r.ok).toBe(true)
+    expect(r.erros.idades).toBeUndefined()
   })
-  it('CI-03 idade abaixo de 8 anos é rejeitada com a regra', () => {
-    const r = validarReserva({ ...ok, temMenor: true, idades: '6 e 10' })
-    expect(r.erros.idades).toMatch(/8 anos/)
+  it('CF-16 idade fora da faixa (abaixo de 8, 14 ou mais, ou texto) também não bloqueia o contato', () => {
+    for (const idades of ['6', '14', '20', 'abc', '6 e 10']) {
+      const r = validarReserva({ ...ok, temMenor: true, idades })
+      expect(r.ok, idades).toBe(true)
+      expect(r.erros.idades, idades).toBeUndefined()
+    }
   })
-  it('CI-03 idades válidas passam', () => {
-    expect(validarReserva({ ...ok, temMenor: true, idades: '9 e 12' }).ok).toBe(true)
+  it('CF-16 sem idade, a mensagem avisa que há menores e não cita idade', () => {
+    const m = montarMensagem({ ...ok, temMenor: true, idades: '' })
+    expect(m).toContain('Temos menores de 14 anos.')
+    expect(m).not.toContain('mais novo')
+  })
+  it('CF-16 idade abaixo do mínimo segue na mensagem para a equipe qualificar', () => {
+    expect(montarMensagem({ ...ok, temMenor: true, idades: '6' })).toContain('o mais novo tem 6 anos')
+  })
+})
+
+describe('montarMensagem: dia a confirmar', () => {
+  it('acrescenta "(a confirmar)" ao dia quando aConfirmar é verdadeiro', () => {
+    const m = montarMensagem({ origem: null, dia: 'ter, 12/01', pessoas: 4, temMenor: false, idades: '', aConfirmar: true })
+    expect(m).toContain('Dia: ter, 12/01 (a confirmar).')
+  })
+  it('sem aConfirmar a mensagem não muda', () => {
+    const m = montarMensagem({ origem: null, dia: 'sex, 08/01', pessoas: 4, temMenor: false, idades: '' })
+    expect(m).toContain('Dia: sex, 08/01.')
+    expect(m).not.toContain('confirmar)')
   })
 })
