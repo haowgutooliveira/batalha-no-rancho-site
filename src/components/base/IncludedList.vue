@@ -18,7 +18,7 @@ import { negocio } from '../../data/negocio.js'
       </tr>
       <tr><th scope="row">Segurança</th><td>Máscara, pescoceira, colete e macacão protegem você do início ao fim. Todos jogam com a mesma pressão do marcador, mais baixa que a normal.</td></tr>
       <tr><th scope="row">Duração</th><td>Cerca de {{ negocio.duracaoMin }} minutos por jogo.</td></tr>
-      <tr><th scope="row">Estacionamento e entrada</th><td>Sem cobrança</td></tr>
+      <tr><th scope="row">Estacionamento e entrada</th><td>Não cobramos estacionamento nem entrada</td></tr>
       <tr><th scope="row">Recarga (opcional)</th><td>Quer continuar atirando? A recarga de {{ negocio.recarga.tiros }} tiros é cobrada à parte.</td></tr>
     </tbody>
   </table>
