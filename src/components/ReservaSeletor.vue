@@ -264,10 +264,12 @@ async function copiar() {
       <fieldset class="chips">
         <legend>Tem alguém com menos de 14 anos?</legend>
         <label class="chip"><input v-model="menor" type="radio" name="menor" value="nao" /><span>Não</span></label>
-        <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
-        <div v-if="temMenor" class="campo">
-          <label for="idades">Idade de cada menor (mínimo {{ negocio.idadeMinima }} anos)</label>
-          <input id="idades" v-model="idades" name="idades" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 9 e 12" />
+        <div class="linha-menor" data-testid="linha-menor">
+          <label class="chip"><input v-model="menor" type="radio" name="menor" value="sim" /><span>Sim</span></label>
+          <div v-if="temMenor" class="campo campo--idade">
+            <label for="idades" class="sr-only">Idade do mais novo</label>
+            <input id="idades" v-model="idades" name="idades" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Idade do mais novo" :aria-description="`Idade mínima: ${negocio.idadeMinima} anos`" />
+          </div>
         </div>
       </fieldset>
 

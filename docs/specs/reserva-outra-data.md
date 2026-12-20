@@ -104,3 +104,14 @@ Infelizes:
 - [x] [CF-08, CF-10, CF-11, CF-12, CF-14, CI-10] `ReservaSeletor.vue`: chip abre o popup, escolha, reabertura, Esc/fora, alternância — Testes: `tests/seletor.spec.js` (substitui os testes que usavam `outra-data`)
 - [x] [CI-09] Varredura: sem `type="date"` nem "yyyy" no `src/`; README — Testes: `tests/calendario.spec.js` (varredura)
 - [x] Validação final: suíte, build, conferência 375px e desktop
+
+---
+
+# Rodada 3: idade do mais novo ao lado do "Sim" (mesma branch)
+Data: 2026-12-20
+
+- Ao marcar "Sim" em "Tem alguém com menos de 14 anos?", o campo da idade abre **ao lado** do "Sim" (mesma linha), não abaixo.
+- O campo pede só a **idade do mais novo** (um número, rótulo acessível "Idade do mais novo"); se vierem várias idades, vale a menor.
+- Validação: obrigatório, mínimo 8 anos, menor que 14. Mensagem do WhatsApp: "Temos menores de 14 anos: o mais novo tem N anos."
+- Lead: mesma coluna `idades`, sem migração.
+- [x] Testes: `seletor.spec.js` (CF-15, CI-03) e `whatsapp.spec.js` (CF-03, CI-11). Conferido em 375px.

@@ -596,3 +596,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; width: 100%; }
 .calendario__dia:disabled { color: #a79f8f; text-decoration: line-through; cursor: not-allowed; }
 .calendario__dia[aria-pressed='true'] { background: var(--tinta); color: var(--papel); }
 .calendario__dia:focus-visible, .calendario__seta:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+
+.linha-menor { display: flex; align-items: center; gap: .75rem; flex: 1 1 0; min-width: 0; }
+.linha-menor .campo { margin-top: 0; width: auto; flex: 1 1 6rem; min-width: 0; }
+.linha-menor .campo input { width: 100%; min-width: 0; }

@@ -7,11 +7,18 @@ const ABERTURA = {
 }
 const ABERTURA_PADRAO = 'Oi! Quero reservar um horário no Batalha no Rancho.'
 
+// idade do mais novo: se vierem várias idades no texto, vale a menor
+const maisNovo = (idades) => {
+  const nums = (idades || '').match(/\d+/g)?.map(Number) || []
+  return nums.length ? Math.min(...nums) : null
+}
+
 export function montarMensagem({ origem, dia, pessoas, temMenor, idades, aConfirmar }) {
   const partes = [ABERTURA[origem] || ABERTURA_PADRAO]
   if (dia) partes.push(`Dia: ${dia}${aConfirmar ? ' (a confirmar)' : ''}.`)
   if (pessoas) partes.push(`Somos ${pessoas} pessoas.`)
-  if (temMenor && idades && idades.trim()) partes.push(`Temos menores de 14 anos, com idades: ${idades.trim()}.`)
+  const novo = temMenor ? maisNovo(idades) : null
+  if (novo !== null) partes.push(`Temos menores de 14 anos: o mais novo tem ${novo} anos.`)
   partes.push('Quais horários estão livres?')
   return partes.join(' ')
 }
@@ -29,10 +36,10 @@ export function validarReserva({ dia, pessoas, temMenor, idades }) {
     erros.pessoas = `Escolha de ${min} a ${max} pessoas.`
   }
   if (temMenor) {
-    const nums = (idades || '').match(/\d+/g)?.map(Number) || []
-    if (!nums.length) erros.idades = 'Informe a idade de cada menor, por exemplo: 9 e 12.'
-    else if (nums.some((n) => n < negocio.idadeMinima))
-      erros.idades = `A idade mínima é de ${negocio.idadeMinima} anos.`
+    const novo = maisNovo(idades)
+    if (novo === null) erros.idades = 'Informe a idade do mais novo, por exemplo: 9.'
+    else if (novo < negocio.idadeMinima) erros.idades = `A idade mínima é de ${negocio.idadeMinima} anos.`
+    else if (novo >= 14) erros.idades = 'Informe a idade do mais novo: ele deve ter menos de 14 anos.'
   }
   return { ok: Object.keys(erros).length === 0, erros }
 }

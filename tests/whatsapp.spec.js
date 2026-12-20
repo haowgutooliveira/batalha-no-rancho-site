@@ -15,10 +15,13 @@ describe('whatsapp: mensagem', () => {
     expect(montarMensagem({ ...base, origem: 'turma' })).toContain('anúncio da turma')
     expect(montarMensagem({ ...base, origem: 'familia' })).toContain('anúncio da família')
   })
-  it('CF-03 inclui as idades quando há menores', () => {
-    const m = montarMensagem({ ...base, temMenor: true, idades: '9 e 12' })
+  it('CF-03 informa a idade do mais novo quando há menores', () => {
+    const m = montarMensagem({ ...base, temMenor: true, idades: '9' })
     expect(m).toContain('menores de 14 anos')
-    expect(m).toContain('9 e 12')
+    expect(m).toContain('o mais novo tem 9 anos')
+  })
+  it('CF-03 se vierem várias idades, usa a menor como a do mais novo', () => {
+    expect(montarMensagem({ ...base, temMenor: true, idades: '12 e 9' })).toContain('o mais novo tem 9 anos')
   })
   it('CF-03 URL usa o número e codifica acentos e pontuação', () => {
     const url = montarUrl('Oi! Quero reservar. Quais horários?', '5512996367882')
@@ -59,7 +62,13 @@ describe('whatsapp: validação', () => {
     expect(r.erros.idades).toMatch(/8 anos/)
   })
   it('CI-03 idades válidas passam', () => {
+    expect(validarReserva({ ...ok, temMenor: true, idades: '9' }).ok).toBe(true)
     expect(validarReserva({ ...ok, temMenor: true, idades: '9 e 12' }).ok).toBe(true)
+  })
+  it('CI-11 a idade do mais novo precisa ser menor que 14 e pedir um número', () => {
+    expect(validarReserva({ ...ok, temMenor: true, idades: '14' }).erros.idades).toMatch(/menos de 14/)
+    expect(validarReserva({ ...ok, temMenor: true, idades: 'abc' }).erros.idades).toMatch(/idade do mais novo/)
+    expect(validarReserva({ ...ok, temMenor: true, idades: '13' }).ok).toBe(true)
   })
 })
 
