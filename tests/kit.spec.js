@@ -13,6 +13,8 @@ import BatalhaCard from '../src/components/base/BatalhaCard.vue'
 import StickyReserveBar from '../src/components/base/StickyReserveBar.vue'
 import BasePolaroid from '../src/components/base/BasePolaroid.vue'
 import MarqueeBand from '../src/components/base/MarqueeBand.vue'
+import BaseEtapas from '../src/components/base/BaseEtapas.vue'
+import BaseNumero from '../src/components/base/BaseNumero.vue'
 import { useReserva } from '../src/composables/useReserva.js'
 
 beforeEach(() => {
@@ -222,5 +224,53 @@ describe('BaseButton seta', () => {
     const w = mount(BaseButton, { props: { seta: true }, slots: { default: 'Ir' } })
     expect(w.classes()).toContain('btn--seta')
     expect(w.text()).toBe('Ir')
+  })
+})
+
+describe('BaseEtapas', () => {
+  const etapas = [
+    { titulo: 'Pedido enviado', texto: 'Feito.', estado: 'feito' },
+    { titulo: 'Resposta no WhatsApp', texto: 'Agora.', estado: 'atual' },
+    { titulo: 'Horário confirmado', texto: 'Depois.', estado: 'pendente' },
+  ]
+  it('KIT-01 renderiza uma lista ordenada com uma etapa por item, título e texto', () => {
+    const w = mount(BaseEtapas, { props: { etapas } })
+    expect(w.element.tagName).toBe('OL')
+    expect(w.findAll('li').length).toBe(3)
+    expect(w.findAll('li')[0].text()).toContain('Pedido enviado')
+    expect(w.findAll('li')[0].text()).toContain('Feito.')
+  })
+  it('KIT-01 só a etapa atual tem aria-current="step" e classe de estado', () => {
+    const w = mount(BaseEtapas, { props: { etapas } })
+    const li = w.findAll('li')
+    expect(li.map((l) => l.attributes('aria-current'))).toEqual([undefined, 'step', undefined])
+    expect(li[0].classes()).toContain('etapas__item--feito')
+    expect(li[2].classes()).toContain('etapas__item--pendente')
+  })
+  it('KIT-01 etapa feita é anunciada como concluída para leitor de tela', () => {
+    const w = mount(BaseEtapas, { props: { etapas } })
+    expect(w.findAll('li')[0].find('.sr-only').text()).toMatch(/concluída/i)
+  })
+  it('KIT-01 estado inválido vira pendente', () => {
+    const w = mount(BaseEtapas, { props: { etapas: [{ titulo: 'X', estado: 'qualquer' }] } })
+    expect(w.find('li').classes()).toContain('etapas__item--pendente')
+    expect(w.find('li').attributes('aria-current')).toBeUndefined()
+  })
+  it('KIT-01 lista vazia não renderiza nada', () => {
+    const w = mount(BaseEtapas, { props: { etapas: [] } })
+    expect(w.find('ol').exists()).toBe(false)
+  })
+})
+
+describe('BaseNumero', () => {
+  it('KIT-02 mostra o número e a legenda na variante pedida', () => {
+    const w = mount(BaseNumero, { props: { numero: '1999', legenda: 'no ecoturismo', variante: 'escuro' } })
+    expect(w.find('.numero__valor').text()).toBe('1999')
+    expect(w.find('.numero__legenda').text()).toBe('no ecoturismo')
+    expect(w.classes()).toContain('numero--escuro')
+  })
+  it('KIT-02 variante inválida cai em areia', () => {
+    const w = mount(BaseNumero, { props: { numero: '1', legenda: 'x', variante: 'roxo' } })
+    expect(w.classes()).toContain('numero--areia')
   })
 })
