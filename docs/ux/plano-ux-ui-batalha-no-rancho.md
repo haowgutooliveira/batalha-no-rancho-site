@@ -130,7 +130,7 @@ Sem agenda ao vivo, o maior atrito é a **ida e volta** ("quais horários?" → 
 | Dia | Lista dos **próximos 6 sábados, domingos e feriados** (não um calendário livre) | Impossível escolher dia fechado |
 | Pessoas | Botões `2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10` + "Mais de 10" | Mínimo 2, máximo 10 por jogo |
 | Tem menor de 14? | Sim/Não → se "Sim", campo "idades" | Mensagem já leva as idades |
-| **[Abrir WhatsApp]** | Gera `wa.me/5512996367882?text=…` com os dados | — |
+| **[Abrir WhatsApp]** | Gera `wa.me/5512988102319?text=…` com os dados | — |
 
 - **Pular** é sempre possível: link "Prefiro só abrir o WhatsApp".
 - O texto final mostra uma **prévia** antes de abrir ("Sua mensagem: …"), para o usuário saber o que vai enviar.

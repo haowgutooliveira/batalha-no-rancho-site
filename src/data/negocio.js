@@ -1,6 +1,6 @@
 // Fonte única dos dados do negócio (operação: Iago, dez/2026).
 // O valor do jogo NÃO é divulgado no site: é passado pela equipe no WhatsApp. Não reintroduza preço aqui.
-// Para trocar o WhatsApp pelo número business, altere só `whatsapp`.
+// WhatsApp Business da operação: para trocar, altere `whatsapp` e `whatsappTexto`.
 export const negocio = {
   nome: 'Batalha no Rancho',
   recarga: { tiros: 50 },
@@ -25,8 +25,8 @@ export const negocio = {
     cidade: 'Campos do Jordão, SP',
     fazenda: 'Fazenda Rancho Santo Antônio',
   },
-  whatsapp: '5512996367882',
-  whatsappTexto: '+55 12 99636-7882',
+  whatsapp: '5512988102319',
+  whatsappTexto: '+55 12 98810-2319',
   instagram: 'https://www.instagram.com/batalha_no_rancho/',
   // Ponto OFICIAL: ficha "Batalha No Rancho" no Google Maps. Não use o texto do endereço
   // (a geocodificação cai ~480 m à frente, num restaurante).

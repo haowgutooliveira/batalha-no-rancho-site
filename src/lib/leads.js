@@ -31,7 +31,7 @@ export function validarContato({ nome, whatsapp, aceite }) {
   else if (n.length > 80) erros.nome = 'Use no máximo 80 letras no nome.'
   const d = normalizarWhatsapp(whatsapp)
   if (!d) erros.whatsapp = 'Informe seu WhatsApp com DDD.'
-  else if (d.length < 10 || d.length > 11) erros.whatsapp = 'Informe o WhatsApp com DDD, por exemplo (12) 99636-7882.'
+  else if (d.length < 10 || d.length > 11) erros.whatsapp = 'Informe o WhatsApp com DDD, por exemplo (12) 99999-9999.'
   if (!aceite) erros.aceite = 'Precisamos do seu aceite para guardar seu contato.'
   return { ok: Object.keys(erros).length === 0, erros }
 }

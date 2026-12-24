@@ -29,7 +29,7 @@ describe('negocio (fonte única de dados)', () => {
     expect(JSON.stringify(negocio)).not.toMatch(/R\$|livre|aberto até/i)
   })
   it('CF-01 o WhatsApp está só em um lugar e sem formatação', () => {
-    expect(negocio.whatsapp).toBe('5512996367882')
+    expect(negocio.whatsapp).toBe('5512988102319')
   })
 })
 
