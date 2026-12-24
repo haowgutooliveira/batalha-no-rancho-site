@@ -5,6 +5,7 @@ import { useReserva } from '../composables/useReserva.js'
 import { proximosDiasAbertos, formatarRotulo, formatarRotuloCompleto, validarOutraData, minOutraData, maxOutraData } from '../lib/datas.js'
 import { montarMensagem, montarUrl, validarReserva } from '../lib/whatsapp.js'
 import { lerOrigem } from '../lib/origem.js'
+import { lerUtms } from '../lib/utm.js'
 import { track } from '../lib/tracking.js'
 import { montarLead, salvarLead, validarContato, mascararWhatsapp } from '../lib/leads.js'
 import { negocio } from '../data/negocio.js'
@@ -86,6 +87,7 @@ onMounted(() => {
   hoje.value = new Date()
   dias.value = proximosDiasAbertos({ hoje: new Date(), quantidade: 6, feriados, fechados: diasFechados })
   origem.value = lerOrigem(window.location.search, window.sessionStorage)
+  lerUtms(window.location.search, window.sessionStorage) // guarda já na chegada
 })
 
 const pessoasNum = computed(() => (pessoas.value === 'mais' ? 'mais' : pessoas.value ? Number(pessoas.value) : null))
@@ -201,7 +203,7 @@ async function abrir() {
     idades: idades.value,
     origem: origem.value,
     mensagem: msg,
-    search: window.location.search,
+    search: lerUtms(window.location.search, window.sessionStorage),
     pagina: router.currentRoute.value.path,
   })
   const r = await salvarLead(lead)
