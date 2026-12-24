@@ -413,7 +413,7 @@ describe('ReservaSeletor', () => {
   })
   it('CI-04 após abrir, oferece copiar a mensagem e mostra o número em texto', async () => {
     const { w } = await montar()
-    expect(w.text()).toContain('+55 12 99636-7882')
+    expect(w.text()).toContain('+55 12 98810-2319')
     expect(w.findAll('button').some((b) => /Copiar mensagem/.test(b.text()))).toBe(true)
   })
   it('CI-05 sem clipboard, mostra o texto selecionável com aviso', async () => {
@@ -478,7 +478,7 @@ describe('ReservaSeletor', () => {
     expect(router.currentRoute.value.path).toBe('/')
     expect(window.dataLayer.some((e) => e.event === 'seletor_concluido')).toBe(false)
     expect(w.find('[role="alert"]').text()).toMatch(/não conseguimos salvar/i)
-    expect(w.find('[role="alert"]').text()).toContain('+55 12 99636-7882')
+    expect(w.find('[role="alert"]').text()).toContain('+55 12 98810-2319')
     expect(campo(w, 'nome').element.value).toBe('Maria Silva')
     expect(w.findAll('button').some((b) => /Tentar de novo/.test(b.text()))).toBe(true)
   })
@@ -505,7 +505,7 @@ describe('ReservaSeletor', () => {
     expect(f).toHaveBeenCalledTimes(1)
     expect(router.currentRoute.value.path).toBe('/')
     const link = w.find('a[data-testid="link-whatsapp"]')
-    expect(link.attributes('href')).toMatch(/^https:\/\/wa\.me\/5512996367882\?text=/)
+    expect(link.attributes('href')).toMatch(/^https:\/\/wa\.me\/5512988102319\?text=/)
   })
   it('CI-06 sem as variáveis do Supabase mostra erro e não abre o WhatsApp', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', '')

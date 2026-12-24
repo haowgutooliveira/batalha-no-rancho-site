@@ -95,11 +95,11 @@ describe('Obrigado', () => {
     const { w } = await ir('/obrigado')
     expect(w.find('h1').text()).toMatch(/recebemos|recebido|registrado/i)
     expect(w.findAll('button').some((b) => /Copiar mensagem/.test(b.text()))).toBe(false)
-    expect(w.text()).toContain('+55 12 99636-7882')
+    expect(w.text()).toContain('+55 12 98810-2319')
   })
   it('CF-11 sem mensagem guardada, ainda mostra o número e o caminho', async () => {
     const { w } = await ir('/obrigado')
-    expect(w.text()).toContain('+55 12 99636-7882')
+    expect(w.text()).toContain('+55 12 98810-2319')
   })
 })
 
