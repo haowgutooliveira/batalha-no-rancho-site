@@ -71,6 +71,18 @@ afterEach(() => {
 })
 
 describe('ReservaSeletor', () => {
+  it('CF-19 as UTMs do anúncio vão no lead mesmo depois de navegar para outra página', async () => {
+    const f = supabaseOk()
+    vi.stubGlobal('fetch', f)
+    window.history.replaceState({}, '', '/?utm_source=meta&utm_medium=paid&utm_campaign=vendas&utm_content=SITE+AD03&fbclid=abc')
+    const { w } = await montar()
+    window.history.replaceState({}, '', '/como-chegar')
+    await preencherTudo(w)
+    await btnAbrir(w).trigger('click')
+    await flushPromises()
+    expect(JSON.parse(f.mock.calls[0][1].body)).toMatchObject({ utm_source: 'meta', utm_medium: 'paid', utm_campaign: 'vendas', utm_content: 'SITE AD03', fbclid: 'abc' })
+    window.history.replaceState({}, '', '/')
+  })
   it('CF-07 só oferece dias de jogo: quinta à noite começa na sexta', async () => {
     const { w } = await montar()
     const v = dias(w).map((i) => i.element.value)
