@@ -98,6 +98,12 @@ describe('ReservaSeletor', () => {
       expect(dow === 0 || dow === 5 || dow === 6 || ehFeriado).toBe(true)
     }
   })
+  it('CI-02 Natal: 25/12 não vira botão e fica desabilitado no calendário', async () => {
+    const { w } = await montar()
+    expect(dias(w).map((i) => i.element.value)).not.toContain('2026-12-25')
+    await chipOutra(w).trigger('click')
+    expect(diaCal(w, '2026-12-25').attributes('disabled')).toBeDefined()
+  })
   it('CF-09 oferece 2 a 10 pessoas e "Mais de 10"', async () => {
     const { w } = await montar()
     expect(pessoas(w).map((i) => i.element.value)).toEqual(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'mais'])
@@ -293,8 +299,8 @@ describe('ReservaSeletor', () => {
     const { w } = await montar()
     await escolher(w, dias, 0)
     expect(w.find('[data-testid="previa"]').text()).not.toContain('(')
-    await escolherData(w, '2026-12-25')
-    expect(w.find('[data-testid="previa"]').text()).toContain('Dia: sex, 25/12 (Natal)')
+    await escolherData(w, '2027-04-21')
+    expect(w.find('[data-testid="previa"]').text()).toContain('Dia: qua, 21/04 (Tiradentes)')
   })
   it('CF-18 o campo WhatsApp tem máscara de telefone e não aceita letras', async () => {
     const { w } = await montar()

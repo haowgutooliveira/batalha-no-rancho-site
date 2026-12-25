@@ -77,11 +77,28 @@ describe('datas: dias de jogo', () => {
     const dias = proximosDiasAbertos({ hoje: d('2028-04-10T10:00:00'), quantidade: 3, feriados })
     expect(dias[0]).toMatchObject({ iso: '2028-04-14', motivo: 'feriado', nomeFeriado: 'Sexta-feira Santa' })
   })
-  it('CI-01 1º de janeiro nunca é oferecido: é o único dia do ano em que não abre', () => {
+  it('CI-01 1º de janeiro nunca é oferecido', () => {
     const dias = proximosDiasAbertos({ hoje: d('2026-12-28T10:00:00'), quantidade: 3, feriados, fechados: diasFechados })
     expect(dias.map((x) => x.iso)).toEqual(['2027-01-02', '2027-01-03', '2027-01-08'])
     const outro = proximosDiasAbertos({ hoje: d('2027-12-27T10:00:00'), quantidade: 4, feriados, fechados: diasFechados })
     expect(outro.map((x) => x.iso)).not.toContain('2028-01-01')
+  })
+})
+
+describe('datas: Natal fechado', () => {
+  const anos = [2026, 2027, 2028]
+  it('CF-01 25/12 não é oferecido nem como próximo jogo, em nenhum ano da lista', () => {
+    for (const a of anos) {
+      const opts = { hoje: d(`${a}-12-24T21:00:00`), feriados, fechados: diasFechados }
+      expect(proximosDiasAbertos({ ...opts, quantidade: 6 }).map((x) => x.iso)).not.toContain(`${a}-12-25`)
+      expect(proximoJogo(opts).iso).not.toBe(`${a}-12-25`)
+    }
+  })
+  it('CI-01 25/12 como data livre é recusado', () => {
+    for (const a of anos) {
+      const r = validarOutraData({ iso: `${a}-12-25`, hoje: d(`${a}-12-10T10:00:00`), feriados, fechados: diasFechados })
+      expect(r).toMatchObject({ ok: false, erro: expect.stringMatching(/não abrimos/) })
+    }
   })
 })
 
@@ -95,7 +112,6 @@ describe('datas: validarOutraData (hoje = qui 10/12/2026 às 10h)', () => {
     expect(v('2027-01-12')).toMatchObject({ ok: true, aConfirmar: true })
   })
   it('feriado em dia de semana não precisa confirmar', () => {
-    expect(v('2026-12-25')).toMatchObject({ ok: true, aConfirmar: false }) // Natal, sexta
     expect(v('2027-04-21')).toMatchObject({ ok: true, aConfirmar: false }) // Tiradentes, quarta
   })
   it('hoje antes das 16h vale; depois das 16h é passado', () => {
